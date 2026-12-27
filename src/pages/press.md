@@ -112,9 +112,9 @@ Rory Dow calls GRM Tools Atelier "an absolute tour de force".
 
 ### _Alpestres_
 
-- _Libération_ exclusive in [*Le Son du Jour*](https://next.liberation.fr/musique/2018/10/03/son-du-jour-292-culminant-comme-matthias-puech_1682646) (October 2018)
+- _Libération_ exclusive in [*Le Son du Jour*](https://www.liberation.fr/musique/2018/10/03/son-du-jour-292-culminant-comme-matthias-puech_1682646/) (October 2018)
 - New Noise, [Issue 46](http://www.noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov-Dec 2018)
-- Electonic Sound Magazine, [Issue 47](https://electronicsound.co.uk/product/issue-47-print-edition/) (December 2018)
+- Electonic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (December 2018)
 - [L'Ombre sur la Mesure](http://ombresurlamesure.com/matthias-puech-alpestres/) (December 2018)
 - [Polifonia](https://polifonia.blog.polityka.pl/2018/11/13/francuski-system-modularny/), by Bartek Chaciński, in Polityka (November 2018)
 - Benzine Mag: [Les sorties d’albums du 9 novembre 2018](https://www.benzinemag.net/2018/11/09/les-sorties-dalbums-pop-rock-electro-rap-jazz-du-9-novembre-2018/)
@@ -122,7 +122,7 @@ Rory Dow calls GRM Tools Atelier "an absolute tour de force".
 - [_Son of Marketing_](https://sonofmarketing.com/2018/10/24/streaming-matthias-puech-un-incontro-notturno/) exclusive (October 2018)
 - [_Orb Mag_](https://www.orbmag.com/music/premiere/matthias-puech-sculpte-au-fond-de-la-fontaine-un-visage-denfant/) exclusive (October 2018)
 - [_Tiny Mix Tape_](https://www.tinymixtapes.com/news/modular-mountaineer-matthias-puech-release-alpestres-premieres-track-un-incontro-notturno) exclusive (October 2018)
-- [_Self-titled_](http://www.self-titledmag.com/2018/09/26/matthias-puech-alpestres-album/) exclusive (September 2018)
+- [_Self-titled_](https://www.self-titledmag.com/matthias-puech-alpestres-album/) exclusive (September 2018)
 
 ### _Tapographic Delay_
 
@@ -137,4 +137,4 @@ Rory Dow calls GRM Tools Atelier "an absolute tour de force".
 ### _Threshold_
 
 - Revue & Corrigée (Cyrille Lanoë, October 2017)
-- [_Stray Landings_](http://straylandings.co.uk/reviews/threshold) (Georges McVicar, Feb 2017)
+- [_Stray Landings_](https://straylandings.co.uk/_content/reviews/2017-02-20-threshold/) (Georges McVicar, Feb 2017)

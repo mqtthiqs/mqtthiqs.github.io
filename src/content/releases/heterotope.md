@@ -6,7 +6,8 @@ cover: ../../assets/releases/heterotope-cover.jpg
 medium: CS, DL
 ---
 
-Split tape with [Philippe Vandal](http://www.philippevandal.com/)
+Split tape with [Philippe Vandal](https://philippevandal.bandcamp.com/)
+
 available [from Hisolat
 Records](https://hisolat.bandcamp.com/album/h-t-rotope)
 

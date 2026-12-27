@@ -47,7 +47,7 @@ couches synthétiques s'entremêlent aux field recordings et aux
 bourdonnements retentissants faisant d'_Alpestres_ un objet mouvant et
 complexe.
 
-- Electonic Sound Magazine, [Issue 47](https://electronicsound.co.uk/product/issue-47-print-edition/) (December 2018)
+- Electonic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (December 2018)
 
 > Ascending from crisp climatic ambience, Parisian Matthias Puech
   teases electronic textures that feel as though they have emerged
@@ -81,7 +81,7 @@ complexe.
   allegorical mountain vs. a soundtrack to an imaginary summit of the
   Alps (which I hear are real).
 
-- _Libération_ exclusive in [*Le Son du Jour*](https://next.liberation.fr/musique/2018/10/03/son-du-jour-292-culminant-comme-matthias-puech_1682646) (October 2018)
+- _Libération_ exclusive in [*Le Son du Jour*](https://www.liberation.fr/musique/2018/10/03/son-du-jour-292-culminant-comme-matthias-puech_1682646/) (October 2018)
 
 > Toute douce, puis d'oscillations en nappes organiques,
   l'électronique balade de synthé, dont le musicien conçoit lui-même
@@ -92,7 +92,7 @@ complexe.
   embrassons pleinement sa courbe, avalons son pic et encaissons, ivre
   de tout, son avalaison.
 
-- [_Self-titled_](http://www.self-titledmag.com/2018/09/26/matthias-puech-alpestres-album/) exclusive (September 2018)
+- [_Self-titled_](https://www.self-titledmag.com/matthias-puech-alpestres-album/) exclusive (September 2018)
 
 > Matthias Puech has signed to Hands in the Dark for his new album
   Alpestres, a deeply immersive meditation on Europe’s most stunning

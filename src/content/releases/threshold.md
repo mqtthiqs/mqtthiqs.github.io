@@ -33,7 +33,7 @@ Tracklist:
   une musique modulaire aux électroniques triées sur le volet. Un
   début encourageant.
 
-- [_Stray Landings_](http://straylandings.co.uk/reviews/threshold) (Georges McVicar, Feb 2017)
+- [_Stray Landings_](https://straylandings.co.uk/_content/reviews/2017-02-20-threshold/) (Georges McVicar, Feb 2017)
 
 > Hisolat records present Threshold, the debut 12” from Matthias
 Puech. Puech’s work has a curious genealogy. The sounds that you hear

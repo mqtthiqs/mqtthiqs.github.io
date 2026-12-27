@@ -13,7 +13,7 @@ Before that I was (in reverse chronological order):
 
 - post-doc at [Inria Saclay](http://www.inria.fr/centre/saclay) in the [Parisfal](https://team.inria.fr/parsifal/) team of [Dale Miller](http://www.lix.polytechnique.fr/Labo/Dale.Miller/) (2015-2016);
 - post-doc at [McGill University](http://cs.mcgill.ca/), Canada, working with [Brigitte Pientka](http://www.cs.mcgill.ca/~bpientka/) (2014-2015);
-- post-doc at [Aarhus University](http://cs.au.dk), Denmark, supervised by [Olivier Danvy](http://www.cs.au.dk/~danvy/) (2013-2014);
+- post-doc at [Aarhus University](http://cs.au.dk), Denmark, supervised by [Olivier Danvy](https://nusgs.nus.edu.sg/thesis-advisors/yncoghm) (2013-2014);
 - Ph.D. student and [A.T.E.R](http://fr.wikipedia.org/wiki/Attach%C3%A9_temporaire_d'enseignement_et_de_recherche) at [PPS, Université Paris Diderot](http://www.pps.univ-paris-diderot.fr/) and [Università di Bologna](http://www.cse.unibo.it/en). (2009-2012).
 
 In the past, I worked in the fields of type and proof theory, namely on _proof certificates_, _incremental type-checking_ and _sequent calculus_. I am particularily interested in:
@@ -56,7 +56,7 @@ In the past, I worked in the fields of type and proof theory, namely on _proof c
 
 #### 2015-2016 (ESIEE)
 
-I was a TA (chargé de TD) at [ESIEE](http://esiee.fr/) for [René Natowicz](http://www.esiee.fr/fr/ecole/corps-enseignant/cv-corps-professoral/ren%C3%A9-natowicz), teaching introductory Algorithmics
+I was a TA (chargé de TD) at [ESIEE](http://esiee.fr/) for [René Natowicz](https://www.esiee.fr/lecole/corps-professoral), teaching introductory Algorithmics
 
 #### 2014 (McGill)
 
@@ -84,9 +84,9 @@ During my [A.T.E.R](http://fr.wikipedia.org/wiki/Attach%C3%A9_temporaire_d'ensei
 
 #### Publications
 
-- Article accepted at [JFLA 2017](http://jfla.inria.fr/2017/): _Typeful Continuations_ (October 2016, [pdf](/academia/typeful-continuations.pdf), [code](/academia/code_typeful-continuations.ml))
+- Article accepted at [JFLA 2017](https://jfla.eu/static/old/2017/index.html): _Typeful Continuations_ (October 2016, [pdf](/academia/typeful-continuations.pdf), [code](/academia/code_typeful-continuations.ml))
 - Draft: _A Contextual Account of Staged Computations_ (March 2016, [pdf](/academia/draft_contextual.pdf))
-- Article accepted for the [TYPES 2014 post-proceedings](http://drops.dagstuhl.de/portals/extern/index.php?semnr=15017): _Typeful Normalization by Evaluation_ with [Olivier Danvy](http://cs.au.dk/~danvy/) and [Chantal Keller](http://www.lix.polytechnique.fr/~keller/index-fr.html) (February 2014, [PDF](/academia/typeful.pdf), [accompanying code](/academia/typeful.ml))
+- Article accepted for the [TYPES 2014 post-proceedings](http://drops.dagstuhl.de/portals/extern/index.php?semnr=15017): _Typeful Normalization by Evaluation_ with [Olivier Danvy](https://nusgs.nus.edu.sg/thesis-advisors/yncoghm) and [Chantal Keller](http://www.lix.polytechnique.fr/~keller/index-fr.html) (February 2014, [PDF](/academia/typeful.pdf), [accompanying code](/academia/typeful.ml))
 - Article accepted at [APLAS 2013](http://aplas2013.soic.indiana.edu/): _Proofs, upside down: a functional correspondence between natural deduction and the sequent calculus_, ([PDF](/academia/upside.pdf), [slides (PDF)](/academia/upside-slides.pdf), September 2013)
 - Draft: _Certifying, incremental type checking_ with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (June 2012, [PDF](/academia/cpp2012.pdf), [accompanying code](/academia/gasp-0.1.tgz))
 - Short paper accepted at [TLDI 2012](http://www.cis.upenn.edu/~bcpierce/tldi12/): _Safe incremental type checking_ (January 2012, [PDF](/academia/tldi2012.pdf))
@@ -102,12 +102,12 @@ During my [A.T.E.R](http://fr.wikipedia.org/wiki/Attach%C3%A9_temporaire_d'ensei
 
 #### Talks
 
-- [VALS, LRI](https://vals.lri.fr/index.html), [Deducteam, LSV Cachan](http://deducteam.gforge.inria.fr/) and [Gallium, Inria](http://gallium.inria.fr/): _A Contextual Account of Staged Computations_ (March 2016, [slides](/academia/gallium-2016_slides.pdf))
+- [VALS, LRI](https://lmf.cnrs.fr/), [Deducteam, LSV Cachan](https://www.inria.fr/en/deducteam) and [Gallium, Inria](http://gallium.inria.fr/): _A Contextual Account of Staged Computations_ (March 2016, [slides](/academia/gallium-2016_slides.pdf))
 - [Parsifal](https://team.inria.fr/parsifal/) team seminar, LIX, École Polytechnique, _Two ways to the focused sequent calculi_ (November 2015, [slides](/academia/talk_lix2015-cps.pdf))
 - [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, and for the [Parsifal](https://team.inria.fr/parsifal/) team, LIX, École Polytechnique, with [Brigitte Pientka](http://www.cs.mcgill.ca/~bpientka/): _From Staged Computations to Contextual Types_ (October 2014, [slides](/academia/lix-2014_slides.pdf))
 - Complogic seminar, McGill University: _Engineering CPS transformations_ (August 2014, [slides](/academia/engineering-cps.pdf))
-- [State Key Laboratory in Computer Science](http://english.is.cas.cn/rh/rd/200711/t20071104_25635.html), [ISCAS](http://english.is.cas.cn/), Beijing: _Proofs, upside down_ (December 2013, [PDF](/academia/sklcs.pdf))
-- [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Olivier Danvy](http://cs.au.dk/~danvy/) and [Chantal Keller](http://www.lix.polytechnique.fr/~keller/index-fr.html): _Constructing normalization by evaluation with GADTs: a tutorial_ (October 2013)
+- [State Key Laboratory in Computer Science](https://lcs.ios.ac.cn/en/), [ISCAS](http://english.is.cas.cn/), Beijing: _Proofs, upside down_ (December 2013, [PDF](/academia/sklcs.pdf))
+- [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Olivier Danvy](https://nusgs.nus.edu.sg/thesis-advisors/yncoghm) and [Chantal Keller](http://www.lix.polytechnique.fr/~keller/index-fr.html): _Constructing normalization by evaluation with GADTs: a tutorial_ (October 2013)
 - [DANSAS 2013](http://dansas.sdu.dk/2013/), Odense, Denmark: _From Natural Deduction to the Sequent Calculus by Passing an Accumulator_ ([slides](/academia/dansas13.pdf), August 2013)
 - [Workshop on Formal Meta-Theory](https://team.inria.fr/parsifal/meetings/workshop-meta/), LIX, Ecole Polytechnique: _Gasp: an OCaml library for manipulating LF objects_ (March 2013, [slides](/academia/meta_slides.pdf))
 - [Journées PPS](http://www.pps.univ-paris-diderot.fr/~kesner/journees-pps/), Trouville: _From Natural Deduction to Sequent Calculus by reversing the λ-terms_ (September 2012, [slides](/academia/journees-pps-2012_slides.pdf))
