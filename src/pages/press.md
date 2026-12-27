@@ -7,6 +7,10 @@ title: Press
 
 ---
 
+#### [4ms Podcast](https://4mscompany.com/podcast.php) (Dec 2026)
+
+Episode 10 (also on [YouTube](https://www.youtube.com/@4msCompany)), covering physics and CS background, instrument design philosophy, collaborations with 4ms (Tapographic Delay, Ensemble Oscillator), Parasites, and leading GRM Tools Atelier at INA GRM.
+
 #### [Fundación Mar Adentro](https://fundacionmaradentro.cl/en/noticias/enrique-ramirez-matthias-puech-meridien/) (Nov 2026)
 
 Interview with Enrique Ramírez and Matthias Puech about _Meridien_, sound, time, and their collaboration.
@@ -86,6 +90,8 @@ Interview from _Digital in Berlin_
 
 ### _GRM Tools Atelier_
 
+- [Sound On Sound — 2026 Gear Of The Year](https://www.soundonsound.com/reviews/2026-gear-of-the-year) (Nov 2026)
+Selected among Sound On Sound's standout software picks of 2026: "It is rare for a piece of software to feel like a work of art, but here we are."
 - [Sound On Sound](https://www.soundonsound.com/reviews/grm-tools-atelier) (Mar 2026)
 Rory Dow calls GRM Tools Atelier "an absolute tour de force".
 - [Create Digital Music](https://cdm.link/grm-atelier-sneak-peak/) (Peter Kirn, May 2025)
@@ -93,6 +99,7 @@ Rory Dow calls GRM Tools Atelier "an absolute tour de force".
 - [Data Broth](https://www.databroth.com/blog/atelier-review) (Oct 2025)
 - [Rekkerd.org](https://rekkerd.org/review-grm-tools-atelier/) (Josh Turvey, Mar 2026)
 - [Sonic Field](https://sonicfield.org/grm-tools-atelier) (eme isaza, Jul 2026)
+- [Tape Op](https://tapeop.com/reviews/gear/176/atelier-plug-in-suite/) (Beau Sorenson, Issue #176, Nov 2026)
 - [Andrew Huang](https://www.youtube.com/watch?v=XTdfmkD0jOk): Atelier featured in second place in Andrew Huang's top ten.
 
 ### _A Geography of Absence_
