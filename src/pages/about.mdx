@@ -3,6 +3,11 @@ layout: ../layouts/Layout.astro
 title: About
 ---
 
+import { Image } from 'astro:assets';
+import portrait100ecs from '../assets/images/portrait-100ecs.jpg';
+import portraitModulaire from '../assets/images/portrait-modulaire.jpg';
+import portrait2 from '../assets/images/portrait2.jpg';
+
 ## About
 
 ---
@@ -14,16 +19,16 @@ He pursues a dual interest for natural phenomena and the mathematical and comput
 His academic research and teachings, initially focused on programming languages and logic, are now focused on real time audio signal processing application and embedded programming, especially sound synthesis and creative processing. His synthesizer instruments (4ms Ensemble Oscillator & Tapographic Delay, Mutable Instruments Parasites) are available and used worldwide.
 
 <figure>
-  <img src="/images/portrait-100ecs.jpg" alt="Portrait" />
+  <Image src={portrait100ecs} alt="Portrait" width={1200} />
   <figcaption>Credit: Nils Maisonneuve</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/portrait-modulaire.jpg" alt="Portrait" />
+  <Image src={portraitModulaire} alt="Portrait" width={1200} />
   <figcaption>Credit: Nils Maisonneuve</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/portrait2.jpg" alt="Portrait" />
+  <Image src={portrait2} alt="Portrait" width={1200} />
   <figcaption>Credit: jjgfree</figcaption>
 </figure>

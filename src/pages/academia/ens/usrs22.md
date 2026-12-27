@@ -1,5 +1,5 @@
 ---
-layout: ../../../../layouts/Layout.astro
+layout: ../../../layouts/Layout.astro
 title: "USRS22 2017-2018 - Enseignement"
 ---
 

@@ -1,5 +1,5 @@
 ---
-layout: ../../../../layouts/Layout.astro
+layout: ../../../layouts/Layout.astro
 title: "USRS26 2017-2018 - Enseignement"
 ---
 

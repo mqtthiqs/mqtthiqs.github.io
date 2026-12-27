@@ -1,5 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import '../styles/main.scss';
+import soundcloudIcon from '../assets/images/soundcloud.svg';
+import facebookIcon from '../assets/images/facebook-icon.png';
+import youtubeIcon from '../assets/images/youtube-icon.png';
+import bandcampIcon from '../assets/images/bandcamp.svg';
+import instagramIcon from '../assets/images/instagram-icon.png';
+import emailIcon from '../assets/images/email-icon.png';
 
 interface Props {
   title?: string;
@@ -78,22 +85,22 @@ const navItems = [
     <footer>
       <div id="social">
         <a href="https://www.soundcloud.com/mqtthiqs">
-          <img src="/images/soundcloud.svg" alt="Soundcloud" />
+          <Image src={soundcloudIcon} alt="Soundcloud" />
         </a>
         <a href="https://www.facebook.com/matthias.puech">
-          <img src="/images/facebook-icon.png" alt="Facebook" />
+          <Image src={facebookIcon} alt="Facebook" width={48} height={48} />
         </a>
         <a href="https://www.youtube.com/channel/UC7K02QcN3yUfxS_n08W-i4A">
-          <img src="/images/youtube-icon.png" alt="Youtube" />
+          <Image src={youtubeIcon} alt="Youtube" width={48} height={48} />
         </a>
         <a href="https://matthiaspuech.bandcamp.com/">
-          <img src="/images/bandcamp.svg" alt="Bandcamp" />
+          <Image src={bandcampIcon} alt="Bandcamp" />
         </a>
         <a href="https://www.instagram.com/mqtthiqs/">
-          <img src="/images/instagram-icon.png" alt="Instagram" />
+          <Image src={instagramIcon} alt="Instagram" width={48} height={48} />
         </a>
         <a href="mailto:matthias.puech@gmail.com">
-          <img src="/images/email-icon.png" alt="Email" />
+          <Image src={emailIcon} alt="Email" width={48} height={48} />
         </a>
       </div>
       <h5>&copy; 2026 Matthias Puech</h5>

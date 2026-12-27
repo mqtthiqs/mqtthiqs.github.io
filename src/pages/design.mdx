@@ -3,12 +3,18 @@ layout: ../layouts/Layout.astro
 title: Design
 ---
 
+import { Image } from 'astro:assets';
+import grmtoolsImg from '../assets/images/grmtools.jpg';
+import enoscImg from '../assets/images/enosc.jpg';
+import tapoImg from '../assets/images/tapo.jpg';
+import batumiImg from '../assets/images/batumi.jpg';
+import parasitesImg from '../assets/images/parasites2.jpg';
+
 ## Design & Development
 
 ---
 
-<img class="flush-right-smaller" src="/images/grmtools.jpg"
-       alt="GRM Tools" />
+<Image class="flush-right-smaller" src={grmtoolsImg} alt="GRM Tools" width={600} />
 
 ### INA grm [GRM Tools Atelier](https://grm.tools/)
 
@@ -39,8 +45,7 @@ AUv2, AAX) for macOS.
 ---
 
 <a href="https://4mscompany.com/p.php?p=984">
-  <img class="flush-right-smaller" src="/images/enosc.jpg"
-         alt="Ensemble Oscillator" />
+  <Image class="flush-right-smaller" src={enoscImg} alt="Ensemble Oscillator" width={600} />
 </a>
 
 ### 4ms & Matthias Puech [Ensemble Oscillator](https://4mscompany.com/p.php?p=984)
@@ -71,8 +76,7 @@ development. _(2018--2019)_
 ---
 
 <a href="https://4mscompany.com/p.php?p=790">
-  <img class="flush-right-smaller" src="/images/tapo.jpg"
-         alt="Tapographic Delay" />
+  <Image class="flush-right-smaller" src={tapoImg} alt="Tapographic Delay" width={600} />
 </a>
 
 ### 4ms & Matthias Puech [Tapographic Delay](https://4mscompany.com/p.php?p=790)
@@ -105,9 +109,7 @@ development _(2016--2017)_.
 ---
 
 <a href="https://xaocdevices.com/main/batumi/">
-  <img class="flush-right-smaller"
-       src="/images/batumi.jpg"
-       alt="Batumi (Photo credit Xaoc Devices)" />
+  <Image class="flush-right-smaller" src={batumiImg} alt="Batumi (Photo credit Xaoc Devices)" width={600} />
 </a>
 
 ### Xaoc Devices [Batumi](https://xaocdevices.com/main/batumi/)
@@ -130,9 +132,7 @@ Devices](https://xaocdevices.com/), adding advanced functionality. _(2016)_
 ---
 
 <a href="https://mqtthiqs.github.io/parasites/">
-  <img class="flush-right-smaller"
-       src="/images/parasites2.jpg"
-       alt="Parasites" />
+  <Image class="flush-right-smaller" src={parasitesImg} alt="Parasites" width={600} />
 </a>
 
 ### [Parasites](https://mqtthiqs.github.io/parasites/) for Mutable Instruments
@@ -164,4 +164,4 @@ embedded software](https://mqtthiqs.github.io/parasites/) _(2015--2016)_ :
 - [IRCAM STMS lab](https://medias.ircam.fr/fr/media/e194c937df7eebeb20ac) (presentation of GRM Tools Atelier, 17 Sep 2025)
 - [Sound Arguments 2025](https://orpheusinstituut.be/en/news/sound-arguments-2025) (guest artist and digital instrument design workshop, Orpheus Instituut, Ghent, 3–4 Mar 2025)
 
-<div style="clear: both;"></div>
+<div style={{ clear: 'both' }}></div>
