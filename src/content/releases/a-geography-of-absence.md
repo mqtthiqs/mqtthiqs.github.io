@@ -6,11 +6,11 @@ medium: LP, DL
 cover: ../../assets/releases/geography-cover.jpg
 ---
 
-LP available [from Bigwax]( bigwax.io/collections/nahal-recordings/products/a-geography-of-absence) (Cat.# NAHAL012)
+LP available [from Bigwax](https://bigwax.io/collections/nahal-recordings/products/a-geography-of-absence) (Cat.# NAHAL012)
 
 DL available [from Bandcamp](https://nahalrecordings.bandcamp.com/album/a-geography-of-absence)
 
-More info at [NAHAL Recordings](www.nahalrecordings.net/nahal012)
+More info at [NAHAL Recordings](http://www.nahalrecordings.net/nahal012)
 
 Composed, performed and recorded by Matthias Puech. Mastered by James
 Plotkin. Collage and ink on paper by Léa Neuville. Sketches by
