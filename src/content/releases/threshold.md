@@ -19,7 +19,7 @@ Tracklist:
 
 # Reviews
 
-- Revue & Corrigée (Cyrille Lanoë, October 2017)
+- Revue & Corrigée (Cyrille Lanoë, Oct 2017)
 
 > Matthias PUECH propose un maxi vinyle 4 titres de musique organique
   et analogique. [...] Matthias est un artiste parisien que je ne

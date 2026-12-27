@@ -63,4 +63,4 @@ Le projet est à rendre sous forme électronique comme indiqué dans le sujet av
 
 ---
 
-Last updated: May 14, 2013
+Last updated: 14 May 2013

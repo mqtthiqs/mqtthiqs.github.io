@@ -2,20 +2,13 @@
 import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import Layout from '../layouts/Layout.astro';
+import { formatDate } from '../utils/dates';
 
 const news = (await getCollection('news')).sort(
   (a, b) =>
     b.data.date.getTime() - a.data.date.getTime() ||
     Number(a.id) - Number(b.id)
 );
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
 ---
 
 <Layout title="News">

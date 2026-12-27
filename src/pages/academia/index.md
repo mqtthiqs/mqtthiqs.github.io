@@ -7,7 +7,7 @@ title: Academia
 
 ---
 
-In a previous life, I was an associate professor (Maître de Conférence) in Computer Science at [Cnam](https://www.cnam.fr/) in the [SyS team](http://cedric.cnam.fr/index.php/labo/SYS) of the [Cedric](http://cedric.cnam.fr/) lab. From September 2019 on I took a leave (_disponibilité_) from Cnam at [INA GRM](https://inagrm.com/). This page will still be accessible but unmaintained.
+In a previous life, I was an associate professor (Maître de Conférence) in Computer Science at [Cnam](https://www.cnam.fr/) in the [SyS team](http://cedric.cnam.fr/index.php/labo/SYS) of the [Cedric](http://cedric.cnam.fr/) lab. From Sep 2019 on I took a leave (_disponibilité_) from Cnam at [INA GRM](https://inagrm.com/). This page will still be accessible but unmaintained.
 
 Before that I was (in reverse chronological order):
 
@@ -84,37 +84,37 @@ During my [A.T.E.R](http://fr.wikipedia.org/wiki/Attach%C3%A9_temporaire_d'ensei
 
 #### Publications
 
-- Article accepted at [JFLA 2017](https://jfla.eu/static/old/2017/index.html): _Typeful Continuations_ (October 2016, [pdf](/academia/typeful-continuations.pdf), [code](/academia/code_typeful-continuations.ml))
-- Draft: _A Contextual Account of Staged Computations_ (March 2016, [pdf](/academia/draft_contextual.pdf))
-- Article accepted for the [TYPES 2014 post-proceedings](http://drops.dagstuhl.de/portals/extern/index.php?semnr=15017): _Typeful Normalization by Evaluation_ with [Olivier Danvy](https://nusgs.nus.edu.sg/thesis-advisors/yncoghm) and [Chantal Keller](http://www.lix.polytechnique.fr/~keller/index-fr.html) (February 2014, [PDF](/academia/typeful.pdf), [accompanying code](/academia/typeful.ml))
-- Article accepted at [APLAS 2013](http://aplas2013.soic.indiana.edu/): _Proofs, upside down: a functional correspondence between natural deduction and the sequent calculus_, ([PDF](/academia/upside.pdf), [slides (PDF)](/academia/upside-slides.pdf), September 2013)
-- Draft: _Certifying, incremental type checking_ with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (June 2012, [PDF](/academia/cpp2012.pdf), [accompanying code](/academia/gasp-0.1.tgz))
-- Short paper accepted at [TLDI 2012](http://www.cis.upenn.edu/~bcpierce/tldi12/): _Safe incremental type checking_ (January 2012, [PDF](/academia/tldi2012.pdf))
+- Article accepted at [JFLA 2017](https://jfla.eu/static/old/2017/index.html): _Typeful Continuations_ (Oct 2016, [pdf](/academia/typeful-continuations.pdf), [code](/academia/code_typeful-continuations.ml))
+- Draft: _A Contextual Account of Staged Computations_ (Mar 2016, [pdf](/academia/draft_contextual.pdf))
+- Article accepted for the [TYPES 2014 post-proceedings](http://drops.dagstuhl.de/portals/extern/index.php?semnr=15017): _Typeful Normalization by Evaluation_ with [Olivier Danvy](https://nusgs.nus.edu.sg/thesis-advisors/yncoghm) and [Chantal Keller](http://www.lix.polytechnique.fr/~keller/index-fr.html) (Feb 2014, [PDF](/academia/typeful.pdf), [accompanying code](/academia/typeful.ml))
+- Article accepted at [APLAS 2013](http://aplas2013.soic.indiana.edu/): _Proofs, upside down: a functional correspondence between natural deduction and the sequent calculus_, ([PDF](/academia/upside.pdf), [slides (PDF)](/academia/upside-slides.pdf), Sep 2013)
+- Draft: _Certifying, incremental type checking_ with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (Jun 2012, [PDF](/academia/cpp2012.pdf), [accompanying code](/academia/gasp-0.1.tgz))
+- Short paper accepted at [TLDI 2012](http://www.cis.upenn.edu/~bcpierce/tldi12/): _Safe incremental type checking_ (Jan 2012, [PDF](/academia/tldi2012.pdf))
 - Short paper accepted at [MIPS 2010](http://www.informatik.uni-bremen.de/~autexier/mips2010/): _Towards typed repositories of proofs_, with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) ([PDF](/academia/mips2010.pdf), [slides](/academia/mips2010_slides.pdf))
 
 #### Theses and technical reports
 
-- Ph.D. thesis: _Certificates for incremental type checking_, defended at the university of Bologna on April 8, 2013. Find the manuscript [here (PDF)](/academia/thesis.pdf), along with the defense [slides (PDF)](/academia/thesis_slides.pdf) (April 2013)
+- Ph.D. thesis: _Certificates for incremental type checking_, defended at the university of Bologna on 8 Apr 2013. Find the manuscript [here (PDF)](/academia/thesis.pdf), along with the defense [slides (PDF)](/academia/thesis_slides.pdf) (Apr 2013)
 - Ph.D thesis proposal: _Towards formalized mathematics repositories based on type theory_ ([PDF](/academia/prop.pdf), 2010)
 - Notes on Martin-Löf's Type Theory: _De la Construction au Calcul_ (2009, [PDF](/academia/conscal.pdf), in french)
 - Report: _Formal proof mining, a structure-oriented approach_ (2009, [PDF](/academia/fpm.pdf))
-- Master's thesis: _Automatic recognition of mathematical structures in the proof assistant Coq_ ([PDF](/academia/rapport.pdf), September 2008, in french)
+- Master's thesis: _Automatic recognition of mathematical structures in the proof assistant Coq_ ([PDF](/academia/rapport.pdf), Sep 2008, in french)
 
 #### Talks
 
-- [VALS, LRI](https://lmf.cnrs.fr/), [Deducteam, LSV Cachan](https://www.inria.fr/en/deducteam) and [Gallium, Inria](http://gallium.inria.fr/): _A Contextual Account of Staged Computations_ (March 2016, [slides](/academia/gallium-2016_slides.pdf))
-- [Parsifal](https://team.inria.fr/parsifal/) team seminar, LIX, École Polytechnique, _Two ways to the focused sequent calculi_ (November 2015, [slides](/academia/talk_lix2015-cps.pdf))
-- [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, and for the [Parsifal](https://team.inria.fr/parsifal/) team, LIX, École Polytechnique, with [Brigitte Pientka](http://www.cs.mcgill.ca/~bpientka/): _From Staged Computations to Contextual Types_ (October 2014, [slides](/academia/lix-2014_slides.pdf))
-- Complogic seminar, McGill University: _Engineering CPS transformations_ (August 2014, [slides](/academia/engineering-cps.pdf))
-- [State Key Laboratory in Computer Science](https://lcs.ios.ac.cn/en/), [ISCAS](http://english.is.cas.cn/), Beijing: _Proofs, upside down_ (December 2013, [PDF](/academia/sklcs.pdf))
-- [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Olivier Danvy](https://nusgs.nus.edu.sg/thesis-advisors/yncoghm) and [Chantal Keller](http://www.lix.polytechnique.fr/~keller/index-fr.html): _Constructing normalization by evaluation with GADTs: a tutorial_ (October 2013)
-- [DANSAS 2013](http://dansas.sdu.dk/2013/), Odense, Denmark: _From Natural Deduction to the Sequent Calculus by Passing an Accumulator_ ([slides](/academia/dansas13.pdf), August 2013)
-- [Workshop on Formal Meta-Theory](https://team.inria.fr/parsifal/meetings/workshop-meta/), LIX, Ecole Polytechnique: _Gasp: an OCaml library for manipulating LF objects_ (March 2013, [slides](/academia/meta_slides.pdf))
-- [Journées PPS](http://www.pps.univ-paris-diderot.fr/~kesner/journees-pps/), Trouville: _From Natural Deduction to Sequent Calculus by reversing the λ-terms_ (September 2012, [slides](/academia/journees-pps-2012_slides.pdf))
-- [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/): _Certificates for incremental type checking_ (July 2012, [slides](/academia/gt-tt-rea-2012_slides.pdf))
-- [Gallium](http://gallium.inria.fr/), with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (June 2011, [slides](/academia/slides-gallium.pdf))
-- [CEA LIST (LMeASI)](http://www.lix.polytechnique.fr/~smimram/sem-lmeasi.html), with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (March 2011, [slides](/academia/slides-cea.pdf))
-- [Type Theory and Realizability Working Group](http://www.pps.jussieu.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (January 2011, [slides](/academia/gt-tt-rea-2011_slides.pdf))
+- [VALS, LRI](https://lmf.cnrs.fr/), [Deducteam, LSV Cachan](https://www.inria.fr/en/deducteam) and [Gallium, Inria](http://gallium.inria.fr/): _A Contextual Account of Staged Computations_ (Mar 2016, [slides](/academia/gallium-2016_slides.pdf))
+- [Parsifal](https://team.inria.fr/parsifal/) team seminar, LIX, École Polytechnique, _Two ways to the focused sequent calculi_ (Nov 2015, [slides](/academia/talk_lix2015-cps.pdf))
+- [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, and for the [Parsifal](https://team.inria.fr/parsifal/) team, LIX, École Polytechnique, with [Brigitte Pientka](http://www.cs.mcgill.ca/~bpientka/): _From Staged Computations to Contextual Types_ (Oct 2014, [slides](/academia/lix-2014_slides.pdf))
+- Complogic seminar, McGill University: _Engineering CPS transformations_ (Aug 2014, [slides](/academia/engineering-cps.pdf))
+- [State Key Laboratory in Computer Science](https://lcs.ios.ac.cn/en/), [ISCAS](http://english.is.cas.cn/), Beijing: _Proofs, upside down_ (Dec 2013, [PDF](/academia/sklcs.pdf))
+- [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Olivier Danvy](https://nusgs.nus.edu.sg/thesis-advisors/yncoghm) and [Chantal Keller](http://www.lix.polytechnique.fr/~keller/index-fr.html): _Constructing normalization by evaluation with GADTs: a tutorial_ (Oct 2013)
+- [DANSAS 2013](http://dansas.sdu.dk/2013/), Odense, Denmark: _From Natural Deduction to the Sequent Calculus by Passing an Accumulator_ ([slides](/academia/dansas13.pdf), Aug 2013)
+- [Workshop on Formal Meta-Theory](https://team.inria.fr/parsifal/meetings/workshop-meta/), LIX, Ecole Polytechnique: _Gasp: an OCaml library for manipulating LF objects_ (Mar 2013, [slides](/academia/meta_slides.pdf))
+- [Journées PPS](http://www.pps.univ-paris-diderot.fr/~kesner/journees-pps/), Trouville: _From Natural Deduction to Sequent Calculus by reversing the λ-terms_ (Sep 2012, [slides](/academia/journees-pps-2012_slides.pdf))
+- [Type Theory and Realizability Working Group](http://www.pps.univ-paris-diderot.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/): _Certificates for incremental type checking_ (Jul 2012, [slides](/academia/gt-tt-rea-2012_slides.pdf))
+- [Gallium](http://gallium.inria.fr/), with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (Jun 2011, [slides](/academia/slides-gallium.pdf))
+- [CEA LIST (LMeASI)](http://www.lix.polytechnique.fr/~smimram/sem-lmeasi.html), with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (Mar 2011, [slides](/academia/slides-cea.pdf))
+- [Type Theory and Realizability Working Group](http://www.pps.jussieu.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/) (Jan 2011, [slides](/academia/gt-tt-rea-2011_slides.pdf))
 - Bologna, 2008: _Efficient and automatic recognition of mathematical structures in Coq_ ([PDF](/academia/talk-bologna.pdf))
 
 ---

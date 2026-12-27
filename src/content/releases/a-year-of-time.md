@@ -22,7 +22,7 @@ Tracklist:
 
 # Reviews
 
-- _The Wire_ (Byron Coley, Issue 406 December 2017)
+- _The Wire_ (Byron Coley, Issue 406 Dec 2017)
 
 > Excellent cassette of homemade synth sounds from the Paris based
   Puech (who is, I gather, a scientist for his day job.) The music is
@@ -34,4 +34,4 @@ Tracklist:
   this tape visits previously explored quadrants in new ways. Quite an
   accomplishment.
 
-- [Cassette Gods](http://cassettegods.blogspot.com/2017/11/matthias-puech-year-of-time-c40-hyle.html) (November 2017)
+- [Cassette Gods](http://cassettegods.blogspot.com/2017/11/matthias-puech-year-of-time-c40-hyle.html) (Nov 2017)

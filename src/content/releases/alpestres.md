@@ -31,7 +31,7 @@ Géographie.
 Alpestres appeared in several 2018 top lists: [Souffle Continu](https://www.facebook.com/soufflecontinu/posts/2638872296153760), [L'Ombre sur la Mesure](https://ombresurlamesure.com/musique-2018/), [Schizophrénie](https://www.facebook.com/notes/schizophr%C3%A9nie-%C3%A9mission-de-musique-%C3%A9lectronique/50-albums-pour-2018/2200819806609399/), [Riccardo Gorone (Impatto Sonoro)](https://www.impattosonoro.it/2018/12/21/speciali/classifiche/best-albums-of-2018-le-top-10-dei-nostri-redattori/?fbclid=IwAR0lsGTZDShPTVpV8EA9UoiIZUcZJoT3iuIB9aYCxxd1GuydOfs7_ZeADe8), [Spenser Thomson (The Wire)](https://www.thewire.co.uk/issues/charts/2018-rewind-contributors-charts?fbclid=IwAR2vAfLv4MOzgh0TI1oBGR-2CzqRb5I12OLdwAc-4zmdAC3IcSiTplFgYTY), [John Mulvey (MOJO)](http://www.twitlonger.com/show/n_1sqoi9d), [Eureka](http://silencio.unblog.fr/2019/01/11/top-25-albums-2018/).
 
 
-- New Noise, [Issue 46](http://www.noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov-Dec 2018)
+- New Noise, [Issue 46](http://www.noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov–Dec 2018)
 
 > À l'écoute d'_Alpestres_, on est saisi par le sens du détail
 justement et par la façon dont Puech développe un univers personnel
@@ -47,7 +47,7 @@ couches synthétiques s'entremêlent aux field recordings et aux
 bourdonnements retentissants faisant d'_Alpestres_ un objet mouvant et
 complexe.
 
-- Electonic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (December 2018)
+- Electonic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (Dec 2018)
 
 > Ascending from crisp climatic ambience, Parisian Matthias Puech
   teases electronic textures that feel as though they have emerged
@@ -59,13 +59,13 @@ complexe.
   which lend a much-needed balance, given the artist’s source
   material.
 
-- [L'Ombre sur la Mesure](http://ombresurlamesure.com/matthias-puech-alpestres/) (December 2018)
+- [L'Ombre sur la Mesure](http://ombresurlamesure.com/matthias-puech-alpestres/) (Dec 2018)
 
 > Même en pesant mes mots et ma passion, Alpestres est un album
   littéralement sidérant. Un monde englouti où se ravivent les miettes
   de l’enfance. Une véritable randonnée céleste, source de jouvence.
 
-- [Polifonia](https://polifonia.blog.polityka.pl/2018/11/13/francuski-system-modularny/), by Bartek Chaciński, in Polityka (November 2018)
+- [Polifonia](https://polifonia.blog.polityka.pl/2018/11/13/francuski-system-modularny/), by Bartek Chaciński, in Polityka (Nov 2018)
 
 > Fakt, że Puech na co dzień jest naukowcem, wzbudza tylko dodatkowe
   zaciekawienie, ale wróży chłodne eksperymenty, podczas gdy w tych
@@ -74,14 +74,14 @@ complexe.
   wyjątkowo jak na ten album hałaśliwym Tschäggättä – jest jednak
   całkiem sporo emocji i gry bardzo zniuansowaną dynamiką.
 
-- [_Tiny Mix Tape_](https://www.tinymixtapes.com/news/modular-mountaineer-matthias-puech-release-alpestres-premieres-track-un-incontro-notturno) exclusive (October 2018)
+- [_Tiny Mix Tape_](https://www.tinymixtapes.com/news/modular-mountaineer-matthias-puech-release-alpestres-premieres-track-un-incontro-notturno) exclusive (Oct 2018)
 
 > Alpestres plays like the inverse of René Daumal’s great, unfinished
   Mount Analogue novel: the book positing an actual climb up an
   allegorical mountain vs. a soundtrack to an imaginary summit of the
   Alps (which I hear are real).
 
-- _Libération_ exclusive in [*Le Son du Jour*](https://www.liberation.fr/musique/2018/10/03/son-du-jour-292-culminant-comme-matthias-puech_1682646/) (October 2018)
+- _Libération_ exclusive in [*Le Son du Jour*](https://www.liberation.fr/musique/2018/10/03/son-du-jour-292-culminant-comme-matthias-puech_1682646/) (Oct 2018)
 
 > Toute douce, puis d'oscillations en nappes organiques,
   l'électronique balade de synthé, dont le musicien conçoit lui-même
@@ -92,7 +92,7 @@ complexe.
   embrassons pleinement sa courbe, avalons son pic et encaissons, ivre
   de tout, son avalaison.
 
-- [_Self-titled_](https://www.self-titledmag.com/matthias-puech-alpestres-album/) exclusive (September 2018)
+- [_Self-titled_](https://www.self-titledmag.com/matthias-puech-alpestres-album/) exclusive (Sep 2018)
 
 > Matthias Puech has signed to Hands in the Dark for his new album
   Alpestres, a deeply immersive meditation on Europe’s most stunning

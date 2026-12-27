@@ -55,21 +55,21 @@ Live performance in Station Station's studios and interview.
 
 In-depth interview for the blog _Horizontal Pitch_.
 
-#### [SawUp](https://www.sawup.fr/) (April 2018)
+#### [SawUp](https://www.sawup.fr/) (Apr 2018)
 
 Video interview, tutorial and improvised live performance for the
 [online MOOC on modular synth](https://www.sawup.fr/courses/take/apprendre-synthe-modulaire/).
 
-#### [The Wire Tapper #44](https://www.thewire.co.uk/audio/the-wire-tapper/the-wire-tapper-44) (_The Wire Magazine_, August 2017)
+#### [The Wire Tapper #44](https://www.thewire.co.uk/audio/the-wire-tapper/the-wire-tapper-44) (_The Wire Magazine_, Aug 2017)
 
 The track “Badalisc” was part of the magazine's CD
 compilation included with Issue 402
 
-#### [Fifteen Questions](https://15questions.net/interview/fifteen-questions-interview-matthias-puech/page-1/) (Sept 2021)
+#### [Fifteen Questions](https://15questions.net/interview/fifteen-questions-interview-matthias-puech/page-1/) (Sep 2021)
 
 Interview around the release of _"A Geography of Absence"_.
 
-#### [_11 plus 3_](http://11plus3.de/matthias-puech/) (October 2018)
+#### [_11 plus 3_](http://11plus3.de/matthias-puech/) (Oct 2018)
 
 Interview from _Digital in Berlin_
 
@@ -112,29 +112,29 @@ Rory Dow calls GRM Tools Atelier "an absolute tour de force".
 
 ### _Alpestres_
 
-- _Libération_ exclusive in [*Le Son du Jour*](https://www.liberation.fr/musique/2018/10/03/son-du-jour-292-culminant-comme-matthias-puech_1682646/) (October 2018)
-- New Noise, [Issue 46](http://www.noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov-Dec 2018)
-- Electonic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (December 2018)
-- [L'Ombre sur la Mesure](http://ombresurlamesure.com/matthias-puech-alpestres/) (December 2018)
-- [Polifonia](https://polifonia.blog.polityka.pl/2018/11/13/francuski-system-modularny/), by Bartek Chaciński, in Polityka (November 2018)
+- _Libération_ exclusive in [*Le Son du Jour*](https://www.liberation.fr/musique/2018/10/03/son-du-jour-292-culminant-comme-matthias-puech_1682646/) (Oct 2018)
+- New Noise, [Issue 46](http://www.noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov–Dec 2018)
+- Electonic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (Dec 2018)
+- [L'Ombre sur la Mesure](http://ombresurlamesure.com/matthias-puech-alpestres/) (Dec 2018)
+- [Polifonia](https://polifonia.blog.polityka.pl/2018/11/13/francuski-system-modularny/), by Bartek Chaciński, in Polityka (Nov 2018)
 - Benzine Mag: [Les sorties d’albums du 9 novembre 2018](https://www.benzinemag.net/2018/11/09/les-sorties-dalbums-pop-rock-electro-rap-jazz-du-9-novembre-2018/)
 - Magic RPM: [Ça sort aujourd’hui et Magic aime](http://www.magicrpm.com/vera-sola-the-last-detail-charles-bradley-ca-sort-aujourdhui-et-magic-aime/)
-- [_Son of Marketing_](https://sonofmarketing.com/2018/10/24/streaming-matthias-puech-un-incontro-notturno/) exclusive (October 2018)
-- [_Orb Mag_](https://www.orbmag.com/music/premiere/matthias-puech-sculpte-au-fond-de-la-fontaine-un-visage-denfant/) exclusive (October 2018)
-- [_Tiny Mix Tape_](https://www.tinymixtapes.com/news/modular-mountaineer-matthias-puech-release-alpestres-premieres-track-un-incontro-notturno) exclusive (October 2018)
-- [_Self-titled_](https://www.self-titledmag.com/matthias-puech-alpestres-album/) exclusive (September 2018)
+- [_Son of Marketing_](https://sonofmarketing.com/2018/10/24/streaming-matthias-puech-un-incontro-notturno/) exclusive (Oct 2018)
+- [_Orb Mag_](https://www.orbmag.com/music/premiere/matthias-puech-sculpte-au-fond-de-la-fontaine-un-visage-denfant/) exclusive (Oct 2018)
+- [_Tiny Mix Tape_](https://www.tinymixtapes.com/news/modular-mountaineer-matthias-puech-release-alpestres-premieres-track-un-incontro-notturno) exclusive (Oct 2018)
+- [_Self-titled_](https://www.self-titledmag.com/matthias-puech-alpestres-album/) exclusive (Sep 2018)
 
 ### _Tapographic Delay_
 
 - [Sound on Sound](https://www.soundonsound.com/reviews/4ms-tapographic-delay) (Paul Nagle, May 2018)
-- [Electronic Musician](https://www.emusician.com/gear/mod-squad-4ms-mattias-puech-tapographic-delay) (Gino Robair, April 2018)
+- [Electronic Musician](https://www.emusician.com/gear/mod-squad-4ms-mattias-puech-tapographic-delay) (Gino Robair, Apr 2018)
 
 ### _A Year of Time_
 
-- _The Wire_ (Byron Coley, Issue 406 December 2017)
-- [Cassette Gods](http://cassettegods.blogspot.com/2017/11/matthias-puech-year-of-time-c40-hyle.html) (November 2017)
+- _The Wire_ (Byron Coley, Issue 406 Dec 2017)
+- [Cassette Gods](http://cassettegods.blogspot.com/2017/11/matthias-puech-year-of-time-c40-hyle.html) (Nov 2017)
 
 ### _Threshold_
 
-- Revue & Corrigée (Cyrille Lanoë, October 2017)
+- Revue & Corrigée (Cyrille Lanoë, Oct 2017)
 - [_Stray Landings_](https://straylandings.co.uk/_content/reviews/2017-02-20-threshold/) (Georges McVicar, Feb 2017)
