@@ -1,0 +1,102 @@
+---
+import '../styles/main.scss';
+
+interface Props {
+  title?: string;
+  frontmatter?: {
+    title?: string;
+  };
+}
+
+const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? '';
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { href: '/', label: 'News', active: pathname === '/' },
+  { href: '/about/', label: 'About', active: pathname.startsWith('/about') },
+  {
+    href: '/music/',
+    label: 'Music',
+    active: pathname.startsWith('/music') || pathname.startsWith('/releases'),
+  },
+  { href: '/design/', label: 'Design', active: pathname.startsWith('/design') },
+  { href: '/press/', label: 'press', active: pathname.startsWith('/press') },
+  {
+    href: '/academia/',
+    label: 'Academia',
+    active: pathname.startsWith('/academia'),
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <title>Matthias Puech : {title}</title>
+  </head>
+
+  <body>
+    <header>
+      <h1>
+        <a href="/">
+          <div id="line1">Matthias Puech</div>
+          <div id="line2">Composer · Developer · Researcher · Teacher</div>
+        </a>
+      </h1>
+
+      <nav>
+        <ul>
+          {
+            navItems.map((item) => (
+              <li class={item.active ? 'selected' : undefined}>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <section>
+      <slot />
+      &nbsp;
+    </section>
+
+    <footer>
+      <div id="social">
+        <a href="https://www.soundcloud.com/mqtthiqs">
+          <img src="/images/soundcloud.svg" alt="Soundcloud" />
+        </a>
+        <a href="https://www.facebook.com/matthias.puech">
+          <img src="/images/facebook-icon.png" alt="Facebook" />
+        </a>
+        <a href="https://www.youtube.com/channel/UC7K02QcN3yUfxS_n08W-i4A">
+          <img src="/images/youtube-icon.png" alt="Youtube" />
+        </a>
+        <a href="https://matthiaspuech.bandcamp.com/">
+          <img src="/images/bandcamp.svg" alt="Bandcamp" />
+        </a>
+        <a href="https://www.instagram.com/mqtthiqs/">
+          <img src="/images/instagram-icon.png" alt="Instagram" />
+        </a>
+        <a href="mailto:matthias.puech@gmail.com">
+          <img src="/images/email-icon.png" alt="Email" />
+        </a>
+      </div>
+      <h5>&copy; 2026 Matthias Puech</h5>
+    </footer>
+  </body>
+</html>

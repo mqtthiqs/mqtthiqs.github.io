@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  label: string;
+  medium: string;
+  date: Date;
+  cover: ImageMetadata;
+}
+
+const { title, label, medium, date, cover } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(date);
+---
+
+<Layout title={title}>
+  <Image class="flush-right" src={cover} alt={title} width={800} />
+  <h2>{title}</h2>
+  <h3>{label} ({medium})</h3>
+  <p>Released {formattedDate}</p>
+  <br />
+  <slot />
+</Layout>

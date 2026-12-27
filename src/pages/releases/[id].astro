@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import ReleaseLayout from '../../layouts/ReleaseLayout.astro';
+
+export async function getStaticPaths() {
+  const releases = await getCollection('releases');
+  return releases.map((release) => ({
+    params: { id: release.id },
+    props: { release },
+  }));
+}
+
+const { release } = Astro.props;
+const { Content } = await render(release);
+---
+
+<ReleaseLayout
+  title={release.data.title}
+  label={release.data.label}
+  medium={release.data.medium}
+  date={release.data.date}
+  cover={release.data.cover}
+>
+  <Content />
+</ReleaseLayout>
