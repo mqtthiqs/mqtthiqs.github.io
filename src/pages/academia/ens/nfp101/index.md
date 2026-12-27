@@ -15,7 +15,7 @@ title: "NFP101 2017-2018 - Enseignement"
 
 ### Supports de cours
 
-- [Tristan Crolard](http://cedric.cnam.fr/cpr/crolard/enseignement/index.html) assure la moitié des séances; ses supports de cours sont sur sa page.
+- [Tristan Crolard](https://cedric.cnam.fr/sys/crolard/enseignement/index.html) assure la moitié des séances; ses supports de cours sont sur sa page.
 - TP1 _Scala objet : la classe Rational_ ([PDF](/academia/ens/nfp101/tp1.pdf), [support de cours](/academia/ens/nfp101/cours1.scala), [correction](/academia/ens/nfp101/tp1.scala))
 - TP2 _Scala objet : classes et filtrage_ ([PDF](/academia/ens/nfp101/tp2.pdf), [support de cours](/academia/ens/nfp101/cours2.scala), [correction](/academia/ens/nfp101/tp2.scala))
 - TP3 _Objets et états : un simulateur de circuits_ ([PDF](/academia/ens/nfp101/tp3.pdf), [support de cours](/academia/ens/nfp101/cours3.scala), [correction](/academia/ens/nfp101/tp3.scala))

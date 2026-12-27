@@ -7,7 +7,7 @@ title: Academia
 
 ---
 
-In a previous life, I was an associate professor (Maître de Conférence) in Computer Science at [Cnam](http://www.cnam.fr/) in the [SyS team](http://cedric.cnam.fr/index.php/labo/SYS) of the [Cedric](http://cedric.cnam.fr/) lab. From September 2019 on I took a leave (_disponibilité_) from Cnam at [INA GRM](https://inagrm.com/). This page will still be accessible but unmaintained.
+In a previous life, I was an associate professor (Maître de Conférence) in Computer Science at [Cnam](https://www.cnam.fr/) in the [SyS team](http://cedric.cnam.fr/index.php/labo/SYS) of the [Cedric](http://cedric.cnam.fr/) lab. From September 2019 on I took a leave (_disponibilité_) from Cnam at [INA GRM](https://inagrm.com/). This page will still be accessible but unmaintained.
 
 Before that I was (in reverse chronological order):
 
@@ -21,7 +21,7 @@ In the past, I worked in the fields of type and proof theory, namely on _proof c
 - the design of proof certificates, i.e., proof evidences that can be easily communicated and transmitted. They need to be compact and easily generated and checked.
 - the interaction between functional programming and logical/specification frameworks, in particular those featuring <abbr title="higher-order abstract syntax">HOAS</abbr> encodings,
 - the logical interpretation of functional language features, in particular program transformations (<abbr title="continuation-passing style">CPS</abbr>, defunctionalization, deforestation),
-- the implementation of theorem provers, both automated and interactive, in particular [Coq](http://www.lix.polytechnique.fr/coq/) and [Beluga](http://complogic.cs.mcgill.ca/beluga/).
+- the implementation of theorem provers, both automated and interactive, in particular [Coq](https://coq.inria.fr/) and [Beluga](http://complogic.cs.mcgill.ca/beluga/).
 
 ---
 
