@@ -1,0 +1,70 @@
+name: Monthly Web Mentions Scan
+
+on:
+  schedule:
+    # 1st of every month at 08:30 UTC (09:30 CET / 10:30 CEST)
+    - cron: '30 8 1 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  web-mentions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch existing GitHub issues for deduplication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .gemini
+          gh issue list --state all --limit 50 --json number,state,title,body > .gemini/existing-issues.json
+
+      - name: Scan the web for notable new mentions with Gemini CLI
+        uses: google-github-actions/run-gemini-cli@v0
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+          GITHUB_TOKEN: ''
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          workflow_name: monthly-web-mentions
+          settings: |-
+            {
+              "model": {
+                "maxSessionTurns": 25
+              }
+            }
+          prompt: |-
+            Perform a monthly web scan for notable new content about Matthias Puech, his music, and his development work (notably GRM Tools Atelier) to suggest additions for his personal website (mqtthiqs.github.io).
+
+            1. Read the current website files in `src/` (`src/data/news.yaml`, `src/pages/press.md`, `src/pages/music.mdx`, `src/pages/design.mdx`, and `src/content/releases/`) and `.gemini/existing-issues.json` so you know everything already listed on the site or already suggested in an earlier GitHub issue.
+            2. Search the web (`google_web_search`) for recent/new content (focusing on the last 1-2 months and anything newer than the latest entries on the site) covering:
+               - "Matthias Puech" (new releases, compilations, concerts, festivals, residencies, radio plays, interviews, podcasts, reviews, articles, awards)
+               - "GRM Tools Atelier" (reviews, press features, awards, workshops, masterclasses, notable coverage)
+               - Matthias Puech's hardware/instrument design work (4ms Ensemble Oscillator, Tapographic Delay, Xaoc Batumi, Mutable Instruments Parasites) if a notable feature, interview, or award appears.
+            3. Verify candidate URLs with `web_fetch` so you never suggest dead or hallucinated links.
+            4. Assess editorial importance for a personal composer/developer website:
+               - Include: new releases/compilations, substantive reviews, interviews, podcasts, concerts/festivals/residencies/workshops/talks, awards, or notable press features.
+               - Exclude: items already on the site or in `.gemini/existing-issues.json`, routine forum chatter, store/retail/secondhand listings, or low-substance social reposts.
+            5. Do NOT edit website files directly.
+            6. If one or more genuinely notable new items are found, write a concise Markdown report to `.gemini/mentions-report.md` listing each item's title, date (`D Mon YYYY` format, e.g. `24 Nov 2026`), verified URL, why it is notable, which site file it belongs in (`src/data/news.yaml`, `src/pages/press.md`, `src/pages/music.mdx`, or `src/pages/design.mdx`), and a ready-to-paste snippet matching the site's formatting.
+            7. If nothing genuinely notable is found, do NOT create `.gemini/mentions-report.md`.
+
+      - name: Open GitHub Issue if notable mentions were found
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -s .gemini/mentions-report.md ]; then
+            gh issue create \
+              --title "Monthly web mentions ($(date -u '+%b %Y'))" \
+              --body-file .gemini/mentions-report.md
+          fi
