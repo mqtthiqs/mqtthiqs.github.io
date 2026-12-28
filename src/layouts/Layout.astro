@@ -1,12 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import '../styles/main.scss';
-import githubIcon from '../assets/images/github.svg';
-import facebookIcon from '../assets/images/facebook-icon.png';
-import youtubeIcon from '../assets/images/youtube-icon.png';
-import bandcampIcon from '../assets/images/bandcamp.svg';
-import instagramIcon from '../assets/images/instagram-icon.png';
-import emailIcon from '../assets/images/email-icon.png';
 
 interface Props {
   title?: string;
@@ -19,25 +12,42 @@ const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? '';
 const pathname = Astro.url.pathname;
 
 const navItems = [
-  { href: '/', label: 'News', active: pathname === '/' },
-  { href: '/about/', label: 'About', active: pathname.startsWith('/about') },
+  { id: 'news', href: '/', label: 'News', key: '1', color: '#E03E1A', active: pathname === '/' },
+  { id: 'about', href: '/about/', label: 'About', key: '2', color: '#0F8A5F', active: pathname.startsWith('/about') },
   {
+    id: 'music',
     href: '/music/',
     label: 'Music',
+    key: '3',
+    color: '#0077A8',
     active: pathname.startsWith('/music') || pathname.startsWith('/releases'),
   },
-  { href: '/design/', label: 'Design', active: pathname.startsWith('/design') },
-  { href: '/press/', label: 'press', active: pathname.startsWith('/press') },
+  { id: 'design', href: '/design/', label: 'Design', key: '4', color: '#2E47D4', active: pathname.startsWith('/design') },
+  { id: 'press', href: '/press/', label: 'Press', key: '5', color: '#D47200', active: pathname.startsWith('/press') },
   {
+    id: 'academia',
     href: '/academia/',
     label: 'Academia',
+    key: '6',
+    color: '#9E2278',
     active: pathname.startsWith('/academia'),
   },
+];
+
+const activeSection = navItems.find((item) => item.active)?.id ?? 'news';
+
+const socialLinks = [
+  { label: 'GitHub', href: 'https://github.com/mqtthiqs' },
+  { label: 'Facebook', href: 'https://www.facebook.com/matthias.puech' },
+  { label: 'YouTube', href: 'https://www.youtube.com/channel/UC7K02QcN3yUfxS_n08W-i4A' },
+  { label: 'Bandcamp', href: 'https://matthiaspuech.bandcamp.com/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/mqtthiqs/' },
+  { label: 'Email', href: 'mailto:matthias.puech@gmail.com' },
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section={activeSection}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,65 +55,254 @@ const navItems = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@300&display=swap"
-      rel="stylesheet"
-    />
-    <title>Matthias Puech : {title}</title>
+    <title>{title ? `Matthias Puech : ${title}` : 'Matthias Puech'}</title>
   </head>
 
   <body>
-    <header>
-      <h1>
-        <a href="/">
-          <div id="line1">Matthias Puech</div>
-          <div id="line2">Composer · Developer · Researcher · Teacher</div>
-        </a>
-      </h1>
+    <div class="shell">
+      <aside class="rail">
+        <div class="rail-progress" aria-hidden="true">
+          <div class="rail-progress-bar" id="railProgress"></div>
+        </div>
 
-      <nav>
-        <ul>
-          {
-            navItems.map((item) => (
-              <li class={item.active ? 'selected' : undefined}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
+        <header class="identity">
+          <a href="/" class="site-name">Matthias Puech</a>
+          <p class="site-roles">
+            Composer · Developer<br />
+            Researcher · Teacher
+          </p>
+        </header>
+
+        <nav class="rail-nav" aria-label="Primary navigation">
+          <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
+          <div class="nav-hover-indicator" id="navHoverIndicator" aria-hidden="true"></div>
+          <ul id="railNavList">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={['nav-link', { active: item.active }]}
+                    data-color={item.color}
+                    data-key={item.key}
+                    style={`--item-color: ${item.color};`}
+                    aria-current={item.active ? 'page' : undefined}
+                  >
+                    <span class="nav-label">{item.label}</span>
+                    <span class="nav-key" aria-hidden="true">{item.key}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mobile-nav-indicator" id="mobileNavIndicator" aria-hidden="true"></div>
+        </nav>
+
+        <footer class="rail-footer">
+          <ul class="social-list">
+            {
+              socialLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="pill-link"
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="copyright">&copy; 2026 Matthias Puech</p>
+        </footer>
+      </aside>
+
+      <main class="stage">
+        <div class="content">
+          <slot />
+        </div>
+
+        <footer class="mobile-footer">
+          <ul class="social-list">
+            {
+              socialLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="pill-link"
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="copyright">&copy; 2026 Matthias Puech</p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
+      const indicator = document.getElementById('navIndicator');
+      const hoverIndicator = document.getElementById('navHoverIndicator');
+      const mobileIndicator = document.getElementById('mobileNavIndicator');
+      const railNavList = document.getElementById('railNavList');
+      const railNav = document.querySelector<HTMLElement>('.rail-nav');
+      const railProgress = document.getElementById('railProgress');
+      const STORAGE_KEY = 'mp-nav-indicator';
+
+      function getTargetMetrics(activeLink: HTMLElement) {
+        if (!railNavList) return null;
+        const listRect = railNavList.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        const navRect = railNav?.getBoundingClientRect();
+        return {
+          y: linkRect.top - listRect.top + 8,
+          h: Math.max(16, linkRect.height - 16),
+          x: navRect && railNav ? linkRect.left - navRect.left + railNav.scrollLeft : 0,
+          w: linkRect.width,
+          color: activeLink.dataset.color ?? '#E03E1A',
+        };
+      }
+
+      function applyIndicators(
+        m: { y: number; h: number; x: number; w: number; color: string },
+        instant = false
+      ) {
+        [indicator, mobileIndicator].forEach((el) => {
+          if (el && instant) el.style.transition = 'none';
+        });
+
+        if (indicator) {
+          indicator.style.transform = `translateY(${m.y}px)`;
+          indicator.style.height = `${m.h}px`;
+          indicator.style.backgroundColor = m.color;
+          indicator.style.opacity = '1';
+        }
+
+        if (mobileIndicator) {
+          mobileIndicator.style.transform = `translateX(${m.x}px)`;
+          mobileIndicator.style.width = `${m.w}px`;
+          mobileIndicator.style.backgroundColor = m.color;
+          mobileIndicator.style.opacity = '1';
+        }
+
+        if (instant) {
+          void indicator?.offsetHeight;
+          [indicator, mobileIndicator].forEach((el) => {
+            if (el) el.style.transition = '';
+          });
+        }
+      }
+
+      function initIndicators() {
+        const activeLink = document.querySelector<HTMLElement>('.nav-link.active');
+        if (!activeLink) return;
+        const target = getTargetMetrics(activeLink);
+        if (!target) return;
+
+        let prev: typeof target | null = null;
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY);
+          if (raw) prev = JSON.parse(raw);
+          sessionStorage.removeItem(STORAGE_KEY);
+        } catch {}
+
+        if (prev && (prev.y !== target.y || prev.x !== target.x)) {
+          applyIndicators(prev, true);
+          requestAnimationFrame(() => applyIndicators(target, false));
+        } else {
+          applyIndicators(target, true);
+        }
+      }
+
+      // Save current indicator geometry before navigating so it glides smoothly on arrival
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          const activeLink = document.querySelector<HTMLElement>('.nav-link.active');
+          if (!activeLink) return;
+          const current = getTargetMetrics(activeLink);
+          if (current) {
+            try {
+              sessionStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+            } catch {}
           }
-        </ul>
-      </nav>
-    </header>
+        });
 
-    <section>
-      <slot />
-      &nbsp;
-    </section>
+        // Subtle ghost hover bar on desktop nav
+        link.addEventListener('mouseenter', () => {
+          if (!hoverIndicator || !railNavList || link.classList.contains('active')) return;
+          const listRect = railNavList.getBoundingClientRect();
+          const linkRect = link.getBoundingClientRect();
+          hoverIndicator.style.transform = `translateY(${linkRect.top - listRect.top + 10}px)`;
+          hoverIndicator.style.height = `${Math.max(12, linkRect.height - 20)}px`;
+          hoverIndicator.style.backgroundColor = link.dataset.color ?? '';
+          hoverIndicator.style.opacity = '0.35';
+        });
+      });
 
-    <footer>
-      <div id="social">
-        <a href="https://github.com/mqtthiqs">
-          <Image src={githubIcon} alt="GitHub" />
-        </a>
-        <a href="https://www.facebook.com/matthias.puech">
-          <Image src={facebookIcon} alt="Facebook" width={48} height={48} />
-        </a>
-        <a href="https://www.youtube.com/channel/UC7K02QcN3yUfxS_n08W-i4A">
-          <Image src={youtubeIcon} alt="Youtube" width={48} height={48} />
-        </a>
-        <a href="https://matthiaspuech.bandcamp.com/">
-          <Image src={bandcampIcon} alt="Bandcamp" />
-        </a>
-        <a href="https://www.instagram.com/mqtthiqs/">
-          <Image src={instagramIcon} alt="Instagram" width={48} height={48} />
-        </a>
-        <a href="mailto:matthias.puech@gmail.com">
-          <Image src={emailIcon} alt="Email" width={48} height={48} />
-        </a>
-      </div>
-      <h5>&copy; 2026 Matthias Puech</h5>
-    </footer>
+      railNavList?.addEventListener('mouseleave', () => {
+        if (hoverIndicator) hoverIndicator.style.opacity = '0';
+      });
+
+      // Keyboard 1-6 navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target as HTMLElement)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const match = navLinks.find((link) => link.dataset.key === e.key);
+        if (match && !match.classList.contains('active')) {
+          match.click();
+          window.location.href = match.href;
+        }
+      });
+
+      // Pill-shaped reading progress bar
+      function updateProgress() {
+        if (!railProgress) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        const trackHeight = railProgress.parentElement?.clientHeight ?? 0;
+        if (ratio <= 0.002 || trackHeight <= 0) {
+          railProgress.style.height = '0px';
+          railProgress.style.opacity = '0';
+        } else {
+          railProgress.style.height = `${Math.max(12, Math.round(ratio * trackHeight))}px`;
+          railProgress.style.opacity = '1';
+        }
+      }
+
+      // Single-line links get true rounded pill ::after bars; wrapped links sweep line-by-line
+      function classifyLinks() {
+        document.querySelectorAll<HTMLAnchorElement>('.content a').forEach((link) => {
+          if (link.classList.contains('release-link') || link.querySelector('img')) return;
+          const rects = link.getClientRects();
+          link.classList.toggle('multiline-link', rects.length > 1);
+        });
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', () => {
+        const activeLink = document.querySelector<HTMLElement>('.nav-link.active');
+        const target = activeLink ? getTargetMetrics(activeLink) : null;
+        if (target) applyIndicators(target, true);
+        updateProgress();
+        classifyLinks();
+      });
+
+      requestAnimationFrame(() => {
+        initIndicators();
+        updateProgress();
+        classifyLinks();
+      });
+    </script>
   </body>
 </html>

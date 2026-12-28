@@ -13,15 +13,39 @@ interface Props {
 }
 
 const { title, label, medium, date, cover } = Astro.props;
-
 const formattedDate = formatDate(date);
 ---
 
 <Layout title={title}>
-  <Image class="flush-right" src={cover} alt={title} width={800} />
-  <h2>{title}</h2>
-  <h3>{label} ({medium})</h3>
-  <p>Released {formattedDate}</p>
-  <br />
-  <slot />
+  <div class="release-page">
+    <a href="/music/" class="pill-link release-back">← Music</a>
+
+    <header class="release-header">
+      <div class="release-cover-frame">
+        <Image class="release-cover" src={cover} alt={title} width={640} />
+      </div>
+
+      <div class="release-meta">
+        <h1>{title}</h1>
+        <dl class="release-facts">
+          <div>
+            <dt>Label</dt>
+            <dd>{label}</dd>
+          </div>
+          <div>
+            <dt>Format</dt>
+            <dd>{medium}</dd>
+          </div>
+          <div>
+            <dt>Released</dt>
+            <dd>{formattedDate}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="release-body">
+      <slot />
+    </div>
+  </div>
 </Layout>

@@ -8,26 +8,29 @@ const releases = (await getCollection('releases')).sort(
 );
 ---
 
-{
-  releases.map((release) => (
-    <figure class="thumbnail">
-      <a href={`/releases/${release.id}/`}>
-        <Image
-          src={release.data.cover}
-          alt={release.data.title}
-          width={440}
-          height={440}
-        />
-      </a>
-      <figcaption>
-        <a href={`/releases/${release.id}/`}>
-          <em>{release.data.title}</em>
+<div class="releases-grid">
+  {
+    releases.map((release) => (
+      <article class="release-card">
+        <a href={`/releases/${release.id}/`} class="release-link">
+          <div class="cover-wrap">
+            <Image
+              src={release.data.cover}
+              alt={release.data.title}
+              width={480}
+              height={480}
+            />
+          </div>
+          <div class="release-caption">
+            <span class="release-title">{release.data.title}</span>
+            <span class="release-bar" aria-hidden="true"></span>
+            <span class="release-sub">{release.data.label}</span>
+            <span class="release-date">
+              {release.data.medium} · {formatMonthYear(release.data.date)}
+            </span>
+          </div>
         </a>
-        <br />
-        {release.data.label}
-        <br />
-        ({release.data.medium}, {formatMonthYear(release.data.date)})
-      </figcaption>
-    </figure>
-  ))
-}
+      </article>
+    ))
+  }
+</div>

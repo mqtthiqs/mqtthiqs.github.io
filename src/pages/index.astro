@@ -9,23 +9,43 @@ const news = (await getCollection('news')).sort(
     b.data.date.getTime() - a.data.date.getTime() ||
     Number(a.id) - Number(b.id)
 );
+
+const newsByYear = news.reduce((acc, post) => {
+  const year = post.data.date.getUTCFullYear();
+  const list = acc.get(year) ?? [];
+  list.push(post);
+  acc.set(year, list);
+  return acc;
+}, new Map<number, typeof news>());
 ---
 
 <Layout title="News">
-  <h2>News</h2>
+  <div class="panel-head">
+    <h1>News</h1>
+  </div>
 
-  {
-    news.map((post) => (
-      <article>
-        <h4>
-          <time datetime={post.data.date.toISOString().slice(0, 10)}>
-            {formatDate(post.data.date)}
-          </time>
-          &nbsp;
-          <span set:html={marked.parseInline(post.data.title)} />
-        </h4>
-        <div set:html={marked.parse(post.data.content)} />
-      </article>
-    ))
-  }
+  <div class="year-stream">
+    {
+      [...newsByYear.entries()].map(([year, items]) => (
+        <div class="year-block">
+          <div class="year-marker">{year}</div>
+          <div class="year-items">
+            {items.map((post) => (
+              <article class="news-row">
+                <div class="news-date">
+                  <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                    {formatDate(post.data.date).replace(` ${year}`, '')}
+                  </time>
+                </div>
+                <div class="news-body">
+                  <h2 set:html={marked.parseInline(post.data.title)} />
+                  <div class="prose" set:html={marked.parse(post.data.content)} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
 </Layout>
