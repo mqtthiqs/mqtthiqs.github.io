@@ -1013,7 +1013,7 @@ body {
     ol {
       counter-reset: track;
       list-style: none;
-      margin: 1.75rem 0 2rem;
+      margin: 0.75rem 0 2rem;
       padding: 0;
       border-top: 1px solid var(--rule);
       max-width: 540px;
@@ -1041,22 +1041,20 @@ body {
       }
     }
 
-    iframe {
-      margin: 2rem 0 2.4rem;
-    }
-
     h1,
     h2,
     h3 {
-      margin: 2.6rem 0 1.15rem;
+      margin: 2.4rem 0 1rem;
       padding-top: 1.8rem;
       border-top: 1px solid var(--rule);
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.015em;
-      line-height: 1.2;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      color: var(--section-color);
     }
 
     blockquote {

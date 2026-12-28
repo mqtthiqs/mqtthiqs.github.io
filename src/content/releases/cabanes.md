@@ -7,13 +7,11 @@ cover: ../../assets/releases/cabanes-cover.jpg
 bandcamp: 2946559261
 ---
 
-Limited edition of 300 copies (Black vinyl) + DL available [on
-Bandcamp](https://matthiaspuech.bandcamp.com/album/cabanes).
+Limited edition of 300 copies (black vinyl) and DL available [on Bandcamp](https://matthiaspuech.bandcamp.com/album/cabanes) (Cat.# HITD 075).
 
-Composed, recorded and mixed by Matthias Puech. Cover art by Matthias Puech.
-Mastered by Antoine Richard.
+Composed, recorded and mixed by Matthias Puech. Mastered by Antoine Richard. Cover art by Matthias Puech.
 
- Cat.# HITD 075
+## Tracklist
 
 1. Un Signe Sylvestre
 2. Duc de Malabar
