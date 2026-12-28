@@ -280,6 +280,14 @@ const socialLinks = [
         }
       }
 
+      // Open all external links in a new tab by default
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((link) => {
+        if (link.origin !== window.location.origin) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+      });
+
       // Single-line links get true rounded pill ::after bars; wrapped links sweep line-by-line
       function classifyLinks() {
         document.querySelectorAll<HTMLAnchorElement>('.content a').forEach((link) => {
