@@ -4,6 +4,7 @@ label: Hands in the Dark & Obsolete Future
 date: 2018-11-09
 medium: LP, CS, DL
 cover: ../../assets/releases/alpestres-cover.jpg
+bandcamp: 3141208454
 ---
 
 LP available [from Hands in the Dark](https://handsinthedarkrecords.bandcamp.com/album/alpestres) (Cat.# HITD 042)
@@ -23,8 +24,6 @@ Géographie.
 6. Krampus
 7. Sculpté au fond de la fontaine, un visage d'enfant
 8. Tschäggättä
-
-<iframe style="border: 0; width: 350px; height: 406px;" src="https://bandcamp.com/EmbeddedPlayer/album=3141208454/size=large/bgcol=ffffff/linkcol=0687f5/artwork=none/transparent=true/" seamless><a href="http://handsinthedarkrecords.bandcamp.com/album/alpestres">Alpestres by Matthias Puech</a></iframe>
 
 # Reviews
 

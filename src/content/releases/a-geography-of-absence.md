@@ -4,6 +4,7 @@ label: NAHAL Recordings
 date: 2021-05-28
 medium: LP, DL
 cover: ../../assets/releases/geography-cover.jpg
+bandcamp: 564908141
 ---
 
 LP available [from Bigwax](https://bigwax.io/collections/nahal-recordings/products/a-geography-of-absence) (Cat.# NAHAL012)
@@ -23,8 +24,6 @@ Matthias Puech. Graphic Design and lettering by Thibault Proux.
 5. Tunnel Vision
 6. A Faint Beacon
 7. Homeostasis
-
-<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=564908141/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://matthiaspuech.bandcamp.com/album/a-geography-of-absence">A Geography of Absence by Matthias Puech</a></iframe>
 
 # Reviews
 

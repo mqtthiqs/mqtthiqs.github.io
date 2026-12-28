@@ -4,6 +4,7 @@ label: Ediciones Inauditas
 date: 2025-01-23
 medium: LP, DL
 cover: ../../assets/releases/landscape-cover.jpg
+bandcamp: 554689457
 ---
 
 DL available [from
@@ -25,5 +26,3 @@ Edelsztein. Mixed at INA GRM. Mastered by Lawrence English at Negative Space.
 4. Entre Santiago y Lens
 5. Daedalus' Nightmare
 6. Départ de la Calypso
-
-<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=554689457/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://matthiaspuech.bandcamp.com/album/from-the-other-side-of-a-landscape">From the Other Side of a Landscape by Enrique Ramírez &amp; Matthias Puech</a></iframe>

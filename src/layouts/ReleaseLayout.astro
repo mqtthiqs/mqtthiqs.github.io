@@ -10,9 +10,10 @@ interface Props {
   medium: string;
   date: Date;
   cover: ImageMetadata;
+  bandcamp?: string | number;
 }
 
-const { title, label, medium, date, cover } = Astro.props;
+const { title, label, medium, date, cover, bandcamp } = Astro.props;
 const formattedDate = formatDate(date);
 ---
 
@@ -41,6 +42,19 @@ const formattedDate = formatDate(date);
             <dd>{formattedDate}</dd>
           </div>
         </dl>
+
+        {
+          bandcamp && (
+            <div class="release-player">
+              <iframe
+                src={`https://bandcamp.com/EmbeddedPlayer/album=${bandcamp}/size=small/bgcol=ffffff/linkcol=0077a8/artwork=none/transparent=true/`}
+                title={`Listen to ${title}`}
+                loading="lazy"
+                seamless
+              />
+            </div>
+          )
+        }
       </div>
     </header>
 

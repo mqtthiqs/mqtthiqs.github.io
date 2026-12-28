@@ -1,6 +1,7 @@
 ---
 title: Purlieu
 cover: ../../assets/releases/purlieu-cover.jpg
+bandcamp: 2384562373
 label: Panatype
 date: 2018-07-18
 medium: CS, DL
@@ -18,10 +19,7 @@ composed by Matthias Puech.
 4. Pulsar 06:56
 5. Purlieu 21:48
 
-<iframe style="border: 0; width: 350px; height: 307px;" src="https://bandcamp.com/EmbeddedPlayer/album=2384562373/size=large/bgcol=ffffff/linkcol=0687f5/artwork=none/transparent=true/" seamless><a href="http://panatype.bandcamp.com/album/purlieu">Purlieu by Matthias Puech</a></iframe>
-
 # Reviews
-
 
 - Boomkat
 

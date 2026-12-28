@@ -4,6 +4,7 @@ label: Hallow Ground
 date: 2023-01-31
 medium: LP, DL
 cover: ../../assets/releases/hadamard-cover.jpg
+bandcamp: 3927284573
 ---
 
 LP and DL available [from Bandcamp](https://hallowground.bandcamp.com/album/matthias-puech-mt-hadamard-national-park) (Cat.# HG2302). More info at [Hallow Ground](https://hallowground.com/).
@@ -17,5 +18,3 @@ Composed, recorded and mixed by Matthias Puech. Mastered by Giuseppe Ielasi. Pho
 5. Mt. Hadamard National Park – Part 5
 6. Suspension
 7. Imperceptible Life
-
-<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3927284573/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://hallowground.bandcamp.com/album/matthias-puech-mt-hadamard-national-park">MATTHIAS PUECH - Mt. Hadamard National Park by Matthias Puech</a></iframe>

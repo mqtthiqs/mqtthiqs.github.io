@@ -3,6 +3,7 @@ title: Hétérotope
 label: Hisolat Records
 date: 2018-01-22
 cover: ../../assets/releases/heterotope-cover.jpg
+bandcamp: 129224542
 medium: CS, DL
 ---
 
@@ -23,5 +24,3 @@ Tracklist:
 8. Philippe Vandal - Monochrome Political Dispute 02:16
 9. Matthias Puech - Zebra 03:04
 10. Philippe Vandal - Scales of Scales 05:34
-
-<iframe style="border: 0; width: 350px; height: 472px;" src="https://bandcamp.com/EmbeddedPlayer/album=129224542/size=large/bgcol=ffffff/linkcol=0687f5/artwork=none/transparent=true/" seamless><a href="http://hisolat.bandcamp.com/album/h-t-rotope">Hétérotope by Matthias Puech, Philippe Vandal</a></iframe>

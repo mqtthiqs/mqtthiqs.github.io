@@ -1,6 +1,7 @@
 ---
 title: Threshold
 cover: ../../assets/releases/threshold-cover.jpg
+bandcamp: 1323765293
 label: Hisolat Records
 date: 2017-03-01
 medium: LP, DL
@@ -14,8 +15,6 @@ Tracklist:
 2. Make or Break 04:59
 3. The Moth Song (after Erstlaub, CURSED RELIC 01) 06:44
 4. Biome 05:28
-
-<iframe style="border: 0; width: 350px; height: 274px;" src="https://bandcamp.com/EmbeddedPlayer/album=1323765293/size=large/bgcol=ffffff/linkcol=0687f5/artwork=none/transparent=true/" seamless><a href="http://hisolat.bandcamp.com/album/threshold">Threshold by Matthias Puech</a></iframe>
 
 # Reviews
 

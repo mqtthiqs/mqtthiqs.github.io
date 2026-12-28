@@ -30,6 +30,7 @@ const releases = defineCollection({
       date: z.coerce.date(),
       medium: z.string(),
       cover: image(),
+      bandcamp: z.union([z.string(), z.number()]).optional(),
     }),
 });
 

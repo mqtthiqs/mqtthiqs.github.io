@@ -4,6 +4,7 @@ label: Hallow Ground
 date: 2025-11-14
 medium: LP, DL
 cover: ../../assets/releases/la-traversee-cover.jpg
+bandcamp: 241114154
 ---
 
 Limited edition of 200 copies (Black vinyl) + DL available [on
@@ -19,8 +20,6 @@ Cat.# HITD 075.
 2. Polyphármakos
 3. Nekuia
 4. Ithákê
-
-<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=241114154/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://hallowground.bandcamp.com/album/matthias-puech-la-travers-e">MATTHIAS PUECH - La Traversée de Matthias Puech</a></iframe>
 
 ### Liner notes
 
