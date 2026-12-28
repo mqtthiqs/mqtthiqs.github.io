@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  track: string;
+  title: string;
+  url: string;
+  label: string;
+  labelUrl?: string;
+  date: string;
+  cover?: string | ImageMetadata;
+}
+
+const { track, title, url, label, labelUrl, date, cover } = Astro.props;
+
+const coverModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/compilations/*.{jpg,jpeg,png,webp}',
+  { eager: true }
+);
+
+const resolvedCover: ImageMetadata | undefined =
+  typeof cover === 'string'
+    ? coverModules[`../assets/compilations/${cover}`]?.default
+    : cover;
+---
+
+<article class="compilation-row">
+  <a href={url} class="compilation-cover-link" aria-label={title}>
+    {
+      resolvedCover ? (
+        <Image src={resolvedCover} alt={title} width={160} height={160} class="compilation-cover" />
+      ) : (
+        <span class="compilation-cover-placeholder" aria-hidden="true" />
+      )
+    }
+  </a>
+
+  <div class="compilation-main">
+    <div class="compilation-heading">
+      <span class="compilation-track">“{track}”</span>
+      <span class="compilation-in">in</span>
+      <a href={url} class="compilation-title">{title}</a>
+    </div>
+    <div class="compilation-meta">
+      {labelUrl ? <a href={labelUrl}>{label}</a> : <span>{label}</span>}
+    </div>
+  </div>
+
+  <span class="compilation-date">{date}</span>
+</article>

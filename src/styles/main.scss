@@ -43,7 +43,7 @@ body {
 }
 
 /* Recurring motif: animated rounded pill bar under links on hover */
-.shell a:not(.nav-link):not(.release-link):not(:has(> img)) {
+.shell a:not(.nav-link):not(.release-link):not(.compilation-cover-link):not(:has(> img)) {
   position: relative;
   color: var(--ink);
   text-decoration: none;
@@ -799,6 +799,92 @@ body {
   }
 }
 
+/* Compilations List */
+.compilation-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-subtle);
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+}
+
+.compilation-cover-link {
+  display: block;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+
+  &:hover .compilation-cover {
+    transform: scale(1.05);
+  }
+}
+
+.compilation-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.compilation-cover-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-soft);
+}
+
+.compilation-main {
+  min-width: 0;
+}
+
+.compilation-heading {
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.compilation-track {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+.compilation-in {
+  margin: 0 5px;
+  font-size: 13px;
+  color: var(--ink-subtle);
+}
+
+.compilation-title {
+  font-weight: 500;
+}
+
+.compilation-meta {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+
+  a {
+    color: var(--ink-subtle);
+  }
+}
+
+.compilation-date {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
 /* Individual Release Page */
 .release-page {
   .release-back {
@@ -1061,6 +1147,23 @@ body {
   .releases-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .compilation-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 4px 14px;
+    align-items: start;
+  }
+
+  .compilation-cover-link {
+    width: 52px;
+    height: 52px;
+    grid-row: 1 / span 2;
+  }
+
+  .compilation-date {
+    grid-column: 2;
+    font-size: 12px;
   }
 
   .release-page .release-header {

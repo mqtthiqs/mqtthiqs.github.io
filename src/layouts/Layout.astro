@@ -291,7 +291,12 @@ const socialLinks = [
       // Single-line links get true rounded pill ::after bars; wrapped links sweep line-by-line
       function classifyLinks() {
         document.querySelectorAll<HTMLAnchorElement>('.content a').forEach((link) => {
-          if (link.classList.contains('release-link') || link.querySelector('img')) return;
+          if (
+            link.classList.contains('release-link') ||
+            link.classList.contains('compilation-cover-link') ||
+            link.querySelector('img')
+          )
+            return;
           const rects = link.getClientRects();
           link.classList.toggle('multiline-link', rects.length > 1);
         });

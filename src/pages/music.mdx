@@ -4,6 +4,7 @@ title: Music
 ---
 
 import ReleasesGrid from "../components/ReleasesGrid.astro";
+import Compilation from "../components/Compilation.astro";
 
 ## Music
 
@@ -60,12 +61,41 @@ import ReleasesGrid from "../components/ReleasesGrid.astro";
 
 ## Compilations
 
-- _"Surface Tension"_ in [_Synthetic Water Music_](https://mappa.bandcamp.com/album/synthetic-water-music)   ([_mappa_](https://mappa.bandcamp.com/), 10 Sep 2026)
-- _"Un signe sylvestre"_ in [_Synthetic Bird Music_](https://mappa.bandcamp.com/album/synthetic-bird-music)
-  ([_mappa_](https://mappa.bandcamp.com/), 15 Nov 2023)
-- _"Dans le noir"_ in [_Connection: sculpting silence_](https://hyletapes.bandcamp.com/album/connection-sculpting-silence) compilation
-  ([_Hylé Tapes_](https://hyletapes.bandcamp.com/music), 12 Jan 2024)
-- _"Luminiferous Aether"_ in [ACCENTVA005](https://accentsrecords.bandcamp.com/album/accentva005-various-artists-005) compilation (Accent Records, 15 Mar 2021)
+<Compilation
+  track="Surface Tension"
+  title="Synthetic Water Music"
+  url="https://mappa.bandcamp.com/album/synthetic-water-music"
+  label="mappa"
+  labelUrl="https://mappa.bandcamp.com/"
+  date="10 Sep 2026"
+  cover="synthetic-water-music.jpg"
+/>
+<Compilation
+  track="Dans le noir"
+  title="Connection: sculpting silence"
+  url="https://hyletapes.bandcamp.com/album/connection-sculpting-silence"
+  label="Hylé Tapes"
+  labelUrl="https://hyletapes.bandcamp.com/music"
+  date="12 Jan 2024"
+  cover="connection-sculpting-silence.jpg"
+/>
+<Compilation
+  track="Un signe sylvestre"
+  title="Synthetic Bird Music"
+  url="https://mappa.bandcamp.com/album/synthetic-bird-music"
+  label="mappa"
+  labelUrl="https://mappa.bandcamp.com/"
+  date="15 Nov 2023"
+  cover="synthetic-bird-music.jpg"
+/>
+<Compilation
+  track="Luminiferous Aether"
+  title="ACCENTVA005"
+  url="https://accentsrecords.bandcamp.com/album/accentva005-various-artists-005"
+  label="Accent Records"
+  date="15 Mar 2021"
+  cover="accentva005.jpg"
+/>
 
 ---
 
