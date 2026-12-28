@@ -7,6 +7,7 @@
   --bg-soft: #f7f7f5;
   --ink: #191c1a;
   --ink-muted: #606662;
+  --ink-subtle: #858b87;
   --rule: #eaeae6;
   --rule-subtle: #f0f0ec;
   --section-color: #e03e1a;
@@ -456,7 +457,7 @@ body {
     figcaption {
       margin-top: 8px;
       font-size: 12px;
-      color: var(--ink-muted);
+      color: var(--ink-subtle);
       text-align: right;
     }
   }
@@ -615,7 +616,7 @@ body {
 .news-date {
   font-size: 12px;
   font-weight: 500;
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
   padding-top: 5px;
   align-self: start;
 }
@@ -642,7 +643,7 @@ body {
 .releases-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 22px;
+  gap: 18px;
   margin: 0 0 1.5rem;
 }
 
@@ -652,13 +653,21 @@ body {
   text-decoration: none;
   color: inherit;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
+    outline: none;
+
     .cover-wrap img {
-      transform: scale(1.03);
+      transform: scale(1.035);
     }
 
-    .release-title {
-      color: var(--section-color);
+    .release-caption {
+      opacity: 1;
+    }
+
+    .release-title,
+    .release-sub {
+      transform: translateY(0);
     }
 
     .release-bar {
@@ -668,6 +677,7 @@ body {
 }
 
 .cover-wrap {
+  position: relative;
   overflow: hidden;
   background: var(--bg-soft);
   aspect-ratio: 1 / 1;
@@ -677,46 +687,67 @@ body {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
 .release-caption {
-  margin-top: 10px;
+  position: absolute;
+  inset: 0;
+  padding: 14px 15px;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   gap: 2px;
+  background: linear-gradient(
+    to top,
+    rgba(16, 18, 17, 0.84) 0%,
+    rgba(16, 18, 17, 0.42) 48%,
+    rgba(16, 18, 17, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 190ms ease;
 }
 
 .release-title {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 16.5px;
-  line-height: 1.25;
-  transition: color 150ms ease;
+  line-height: 1.2;
+  color: #ffffff;
+  transform: translateY(5px);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.release-sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.78);
+  transform: translateY(5px);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .release-bar {
   display: block;
   width: 24px;
-  height: 3px;
+  height: 2.5px;
   border-radius: 999px;
-  background: var(--section-color);
-  margin: 4px 0 3px;
+  background: #3db8eb;
+  margin-top: 5px;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.release-sub {
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
+@media (hover: none) {
+  .release-caption {
+    opacity: 1;
+  }
 
-.release-date {
-  font-size: 12px;
-  color: var(--ink-muted);
-  opacity: 0.78;
+  .release-title,
+  .release-sub {
+    transform: none;
+  }
 }
 
 /* Music Live Ledger Table (plain Markdown table) */
@@ -751,7 +782,7 @@ body {
     white-space: nowrap;
     font-size: 12.5px;
     font-weight: 500;
-    color: var(--ink-muted);
+    color: var(--ink-subtle);
   }
 
   td:nth-child(2) {
@@ -764,7 +795,7 @@ body {
     white-space: nowrap;
     text-align: right;
     font-size: 12.5px;
-    color: var(--ink-muted);
+    color: var(--ink-subtle);
   }
 }
 
@@ -1029,7 +1060,7 @@ body {
 
   .releases-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 14px;
+    gap: 12px;
   }
 
   .release-page .release-header {
