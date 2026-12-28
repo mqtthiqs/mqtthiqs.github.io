@@ -25,7 +25,7 @@ Matthias Puech. Graphic Design and lettering by Thibault Proux.
 6. A Faint Beacon
 7. Homeostasis
 
-# Reviews
+## Reviews
 
 - Revue et Corrigée, [Issue 128](https://revue-et-corrigee.net/?v=parutions&parution_id=130&fbclid=IwAR2WmbXvM1dKFDlH_KhUTV07YM6VMkBHUaBzRT4JT1a3Vpt_Kampqt216AY) (Jun 2021)
 - [Headphone Commute](https://headphonecommute.com/2021/05/26/matthias-puech-hollow/) (Jun 2021)
