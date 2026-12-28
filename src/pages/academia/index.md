@@ -69,14 +69,14 @@ Here are the material for two lectures for [COMP302](http://www.cs.mcgill.ca/~bp
 
 During my [A.T.E.R](http://fr.wikipedia.org/wiki/Attach%C3%A9_temporaire_d'enseignement_et_de_recherche) contract at Paris Diderot, I taught the following classes:
 
-- _2010-2011:_ IF1 - Informatique fondamentale L1, TP ([page du cours](http://www.liafa.univ-paris-diderot.fr/~picantin/teach.html))
-- _2010-2011:_ SY5 - Systèmes L3, TD ([page du cours](http://www.liafa.jussieu.fr/~zielonka/Enseignement/Systemes1/2010/html/index.html))
-- _2011-2012:_ IF1 - Informatique fondamentale L1, Cours/TD ([page du cours](http://www.liafa.univ-paris-diderot.fr/~picantin/teach.html))
-- _2011-2012:_ PF1 - Principes de fonctionnement des machines binaires L1, TD ([page du cours](http://www.pps.univ-paris-diderot.fr/~jmr/enseignements/PF1/index2010-2011.html))
-- _2011-2012:_ AC6 - Analyse syntaxique et compilation L3, TD/TP ([page du cours](http://www.pps.univ-paris-diderot.fr/~yrg/compil/index.php))
 - _2012-2013:_ OL3 - Outils logiques L2, TP ([page du cours](http://www.pps.univ-paris-diderot.fr/~treinen/teaching/ol3/))
 - _2012-2013:_ PF5 - Programmation fonctionnelle L3, TP ([page du cours](http://www.pps.univ-paris-diderot.fr/~treinen/teaching/pf5/))
 - _2012-2013:_ MV6 - Machines Virtuelles L3, Cours/TD ([page du cours](/academia/ens/mv6/))
+- _2011-2012:_ IF1 - Informatique fondamentale L1, Cours/TD ([page du cours](http://www.liafa.univ-paris-diderot.fr/~picantin/teach.html))
+- _2011-2012:_ PF1 - Principes de fonctionnement des machines binaires L1, TD ([page du cours](http://www.pps.univ-paris-diderot.fr/~jmr/enseignements/PF1/index2010-2011.html))
+- _2011-2012:_ AC6 - Analyse syntaxique et compilation L3, TD/TP ([page du cours](http://www.pps.univ-paris-diderot.fr/~yrg/compil/index.php))
+- _2010-2011:_ IF1 - Informatique fondamentale L1, TP ([page du cours](http://www.liafa.univ-paris-diderot.fr/~picantin/teach.html))
+- _2010-2011:_ SY5 - Systèmes L3, TD ([page du cours](http://www.liafa.jussieu.fr/~zielonka/Enseignement/Systemes1/2010/html/index.html))
 
 ---
 
@@ -129,6 +129,6 @@ I try to keep a public journal of my scientific activity, which takes the form o
 
 I initiated and contributed to various open-source projects. Most of the repositories can be found on my [GitHub page](https://github.com/mqtthiqs). These include:
 
-- I was a contributor of [Coq](https://coq.inria.fr/) early in my Ph.D.
-- [Gasp](https://github.com/mqtthiqs/gasp) was the name of the prototype of incremental type checker I developed part of my Ph.D.
 - During my stay at McGill, I contributed to [Beluga](http://complogic.cs.mcgill.ca/beluga/).
+- [Gasp](https://github.com/mqtthiqs/gasp) was the name of the prototype of incremental type checker I developed part of my Ph.D.
+- I was a contributor of [Coq](https://coq.inria.fr/) early in my Ph.D.

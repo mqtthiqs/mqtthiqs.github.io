@@ -30,23 +30,7 @@ Géographie.
 Alpestres appeared in several 2018 top lists: [Souffle Continu](https://www.facebook.com/soufflecontinu/posts/2638872296153760), [L'Ombre sur la Mesure](https://ombresurlamesure.com/musique-2018/), [Schizophrénie](https://www.facebook.com/notes/schizophr%C3%A9nie-%C3%A9mission-de-musique-%C3%A9lectronique/50-albums-pour-2018/2200819806609399/), [Riccardo Gorone (Impatto Sonoro)](https://www.impattosonoro.it/2018/12/21/speciali/classifiche/best-albums-of-2018-le-top-10-dei-nostri-redattori/?fbclid=IwAR0lsGTZDShPTVpV8EA9UoiIZUcZJoT3iuIB9aYCxxd1GuydOfs7_ZeADe8), [Spenser Thomson (The Wire)](https://www.thewire.co.uk/issues/charts/2018-rewind-contributors-charts?fbclid=IwAR2vAfLv4MOzgh0TI1oBGR-2CzqRb5I12OLdwAc-4zmdAC3IcSiTplFgYTY), [John Mulvey (MOJO)](http://www.twitlonger.com/show/n_1sqoi9d), [Eureka](http://silencio.unblog.fr/2019/01/11/top-25-albums-2018/).
 
 
-- New Noise, [Issue 46](http://www.noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov–Dec 2018)
-
-> À l'écoute d'_Alpestres_, on est saisi par le sens du détail
-justement et par la façon dont Puech développe un univers personnel
-captivant. Il est d'ailleurs plus que recommandé de le découvrir au
-casque, tant le moindre chuintement participe à la perception générale
-des morceaux, et tant le mix panoramique immerge et désoriente
-l'auditeur. Avec la nature de la montagne au coeur du disque, on
-découvre au gré des pistes un tableau oscillant entre douceur et
-violence des éléments des Alpes suisses (un bouillonnant "Talausblick
-vom Hohlichtpass") ou le folklore local (l'inquiétant "Krampus", le
-rampant "Flucht des Tatzelwurmes" ou le plus ambigu "Tchäggätta"). Les
-couches synthétiques s'entremêlent aux field recordings et aux
-bourdonnements retentissants faisant d'_Alpestres_ un objet mouvant et
-complexe.
-
-- Electonic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (Dec 2018)
+- Electronic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (Dec 2018)
 
 > Ascending from crisp climatic ambience, Parisian Matthias Puech
   teases electronic textures that feel as though they have emerged
@@ -63,6 +47,22 @@ complexe.
 > Même en pesant mes mots et ma passion, Alpestres est un album
   littéralement sidérant. Un monde englouti où se ravivent les miettes
   de l’enfance. Une véritable randonnée céleste, source de jouvence.
+
+- New Noise, [Issue 46](http://www.noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov–Dec 2018)
+
+> À l'écoute d'_Alpestres_, on est saisi par le sens du détail
+justement et par la façon dont Puech développe un univers personnel
+captivant. Il est d'ailleurs plus que recommandé de le découvrir au
+casque, tant le moindre chuintement participe à la perception générale
+des morceaux, et tant le mix panoramique immerge et désoriente
+l'auditeur. Avec la nature de la montagne au coeur du disque, on
+découvre au gré des pistes un tableau oscillant entre douceur et
+violence des éléments des Alpes suisses (un bouillonnant "Talausblick
+vom Hohlichtpass") ou le folklore local (l'inquiétant "Krampus", le
+rampant "Flucht des Tatzelwurmes" ou le plus ambigu "Tchäggätta"). Les
+couches synthétiques s'entremêlent aux field recordings et aux
+bourdonnements retentissants faisant d'_Alpestres_ un objet mouvant et
+complexe.
 
 - [Polifonia](https://polifonia.blog.polityka.pl/2018/11/13/francuski-system-modularny/), by Bartek Chaciński, in Polityka (Nov 2018)
 
