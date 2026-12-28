@@ -37,10 +37,6 @@ Podcast conversation about music, instrument design, mathematics, 4ms instrument
 
 Interview around the release of _"A Geography of Absence"_.
 
-#### [Création Mondiale](https://www.francemusique.fr/emissions/creation-mondiale-l-integrale/un-jardin-dont-je-suis-l-espece-exotique-de-matthias-puech-diffusion-integrale-et-portrait-du-compositeur-89802) (France Musique, FR, Dec 2020)
-
-Presented a commissionned 10-minutes piece, _"Un jardin dont je suis l'espèce exotique"_, split into five 2-minutes parts and broadcast over a week interleaved with interviews, and an integral diffusion on Sunday.
-
 #### [L'Expérimentale](https://www.francemusique.fr/emissions/l-experimentale/invite-matthias-puech-91527) (France Musique, FR, Feb 2021)
 
 Invited composer, presenting and commenting a playlist of influences and musical background.
