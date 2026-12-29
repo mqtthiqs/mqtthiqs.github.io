@@ -878,8 +878,9 @@ body {
   }
 }
 
-/* Music Live Ledger Table (plain Markdown table) */
-[data-section='music'] .content table {
+/* Music & Instruments Ledger Tables (plain Markdown tables) */
+[data-section='music'] .content table,
+[data-section='instruments'] .content table {
   margin: 0.75rem 0 1.5rem;
 
   thead {
@@ -1955,7 +1956,8 @@ body {
     }
   }
 
-  [data-section='music'] .content table {
+  [data-section='music'] .content table,
+  [data-section='instruments'] .content table {
     display: block;
     overflow-x: visible;
 
