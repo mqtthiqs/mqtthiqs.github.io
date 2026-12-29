@@ -27,15 +27,15 @@ Composed, performed and recorded by Matthias Puech. Mastered by James Plotkin. C
 
 - Revue et Corrigée, [Issue 128](https://revue-et-corrigee.net/?v=parutions&parution_id=130) (Jun 2021)
 
-- [Headphone Commute](https://headphonecommute.com/2021/05/26/matthias-puech-hollow/) (Jun 2021)
+- [Headphone Commute](https://headphonecommute.com/2021/05/26/matthias-puech-hollow/) (May 2021)
 
 > The sound is raw, dark, and full of disquiet, raising the goosebumps along tepid flesh. […] A wonderful exploration of deep textures, reminding us, once again, that “modular” doesn’t always mean bleeps and bloops.
 
-- [The Quietus](https://thequietus.com/articles/29982-sourdure-gazo-heimat-sch-french-music) (David McKenna, May 2021)
+- [The Quietus](https://thequietus.com/quietus-reviews/quietus-international/sourdure-gazo-heimat-sch-french-music/) (David McKenna, May 2021)
 
 > […] field recordings rub up against sounds produced by synths he has designed and developed himself, like the Oscillator Ensemble and the Tapographic Delay, creating eerie, pockmarked landscapes full of crackling texture and distant bass. On ‘Tunnel Vision’ you’re submerged in a wave of demonic cowbells, and ‘Homeostasis’ brings in a piston-like beat and takes you to the edge of a rain-lashed precipice.
 
-- [Rock Decibels](http://rock-decibels.org/2021/05/10/matthias-puech-a-geography-of-absence/) (May 2021)
+- Rock Decibels (May 2021)
 
 - [Avant Music News](https://avantmusicnews.com/2021/05/09/amn-reviews-matthias-puech-a-geography-of-absence-nahal-recordings/) (Michael Eisenberg, May 2021)
 

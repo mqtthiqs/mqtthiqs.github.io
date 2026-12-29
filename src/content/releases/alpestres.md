@@ -24,17 +24,17 @@ Composed, performed and recorded by Matthias Puech. Mastered by Lawrence English
 
 ## Reviews
 
-_Alpestres_ appeared in several 2018 top lists: [Souffle Continu](https://www.facebook.com/soufflecontinu/posts/2638872296153760), [L'Ombre sur la Mesure](https://ombresurlamesure.com/musique-2018/), [Schizophrénie](https://www.facebook.com/notes/schizophr%C3%A9nie-%C3%A9mission-de-musique-%C3%A9lectronique/50-albums-pour-2018/2200819806609399/), [Riccardo Gorone (Impatto Sonoro)](https://www.impattosonoro.it/2018/12/21/speciali/classifiche/best-albums-of-2018-le-top-10-dei-nostri-redattori/), [Spenser Thomson (The Wire)](https://www.thewire.co.uk/issues/charts/2018-rewind-contributors-charts), [John Mulvey (MOJO)](http://www.twitlonger.com/show/n_1sqoi9d), [Eureka](http://silencio.unblog.fr/2019/01/11/top-25-albums-2018/).
+_Alpestres_ appeared in several 2018 top lists: [Souffle Continu](https://www.facebook.com/soufflecontinu/posts/2638872296153760), L'Ombre sur la Mesure, [Schizophrénie](https://www.facebook.com/notes/schizophr%C3%A9nie-%C3%A9mission-de-musique-%C3%A9lectronique/50-albums-pour-2018/2200819806609399/), [Riccardo Gorone (Impatto Sonoro)](https://www.impattosonoro.it/2018/12/21/speciali/classifiche/best-albums-of-2018-le-top-10-dei-nostri-redattori/), [Spenser Thomson (The Wire)](https://www.thewire.co.uk/issues/charts/2018-rewind-contributors-charts), [John Mulvey (MOJO)](http://www.twitlonger.com/show/n_1sqoi9d), [Eureka](http://silencio.unblog.fr/2019/01/11/top-25-albums-2018/).
 
 - Electronic Sound Magazine, [Issue 47](https://www.electronicsound.co.uk/tag/issue-47/) (Dec 2018)
 
 > Ascending from crisp climatic ambience, Parisian Matthias Puech teases electronic textures that feel as though they have emerged from water and stone. ‘Alpestres’ is not so much about the physicality of the mountainous landscape he tries to depict – rather, the less tangible sensation of having experienced it.
 
-- [L'Ombre sur la Mesure](http://ombresurlamesure.com/matthias-puech-alpestres/) (Dec 2018)
+- L'Ombre sur la Mesure (Dec 2018)
 
 > Même en pesant mes mots et ma passion, Alpestres est un album littéralement sidérant. Un monde englouti où se ravivent les miettes de l’enfance. Une véritable randonnée céleste, source de jouvence.
 
-- New Noise, [Issue 46](http://www.noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov–Dec 2018)
+- New Noise, [Issue 46](https://noisemag.net/new-noise-46-en-kiosque-dans-une-dizaine-de-jours/) (Nov 2018)
 
 > À l'écoute d'_Alpestres_, on est saisi par le sens du détail justement et par la façon dont Puech développe un univers personnel captivant. […] Les couches synthétiques s'entremêlent aux field recordings et aux bourdonnements retentissants faisant d'_Alpestres_ un objet mouvant et complexe.
 
@@ -44,7 +44,7 @@ _Alpestres_ appeared in several 2018 top lists: [Souffle Continu](https://www.fa
 
 - Benzine Mag, [Les sorties d’albums du 9 novembre 2018](https://www.benzinemag.net/2018/11/09/les-sorties-dalbums-pop-rock-electro-rap-jazz-du-9-novembre-2018/) (Nov 2018)
 
-- Magic RPM, [Ça sort aujourd’hui et Magic aime](http://www.magicrpm.com/vera-sola-the-last-detail-charles-bradley-ca-sort-aujourdhui-et-magic-aime/) (Nov 2018)
+- Magic RPM, [Ça sort aujourd’hui et Magic aime](https://www.magicrpm.com/vera-sola-the-last-detail-charles-bradley-ca-sort-aujourdhui-et-magic-aime/) (Nov 2018)
 
 - [_Son of Marketing_](https://sonofmarketing.com/2018/10/24/streaming-matthias-puech-un-incontro-notturno/) (Oct 2018)
 
