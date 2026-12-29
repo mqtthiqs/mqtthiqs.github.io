@@ -12,7 +12,7 @@ const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? '';
 const pathname = Astro.url.pathname;
 
 const navItems = [
-  { id: 'news', href: '/', label: 'News', key: '1', color: '#E03E1A', active: pathname === '/' },
+  { id: 'news', href: '/news/', label: 'News', key: '1', color: '#E03E1A', active: pathname.startsWith('/news') },
   { id: 'about', href: '/about/', label: 'About', key: '2', color: '#0F8A5F', active: pathname.startsWith('/about') },
   {
     id: 'music',
@@ -34,7 +34,7 @@ const navItems = [
   },
 ];
 
-const activeSection = navItems.find((item) => item.active)?.id ?? 'news';
+const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/mqtthiqs' },
@@ -205,7 +205,12 @@ const socialLinks = [
 
       function initIndicators() {
         const activeLink = document.querySelector<HTMLElement>('.nav-link.active');
-        if (!activeLink) return;
+        if (!activeLink) {
+          try {
+            sessionStorage.removeItem(STORAGE_KEY);
+          } catch {}
+          return;
+        }
         const target = getTargetMetrics(activeLink);
         if (!target) return;
 

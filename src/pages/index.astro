@@ -1,51 +1,18 @@
 ---
-import { getCollection } from 'astro:content';
-import { marked } from 'marked';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { formatDate } from '../utils/dates';
-
-const news = (await getCollection('news')).sort(
-  (a, b) =>
-    b.data.date.getTime() - a.data.date.getTime() ||
-    Number(a.id) - Number(b.id)
-);
-
-const newsByYear = news.reduce((acc, post) => {
-  const year = post.data.date.getUTCFullYear();
-  const list = acc.get(year) ?? [];
-  list.push(post);
-  acc.set(year, list);
-  return acc;
-}, new Map<number, typeof news>());
+import backgroundImg from '../assets/images/background.jpg';
 ---
 
-<Layout title="News">
-  <div class="panel-head">
-    <h1>News</h1>
-  </div>
-
-  <div class="year-stream">
-    {
-      [...newsByYear.entries()].map(([year, items]) => (
-        <div class="year-block">
-          <div class="year-marker">{year}</div>
-          <div class="year-items">
-            {items.map((post) => (
-              <article class="news-row">
-                <div class="news-date">
-                  <time datetime={post.data.date.toISOString().slice(0, 10)}>
-                    {formatDate(post.data.date).replace(` ${year}`, '')}
-                  </time>
-                </div>
-                <div class="news-body">
-                  <h2 set:html={marked.parseInline(post.data.title)} />
-                  <div class="prose" set:html={marked.parse(post.data.content)} />
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      ))
-    }
-  </div>
+<Layout>
+  <figure class="landing-figure">
+    <Image
+      src={backgroundImg}
+      alt="Windswept Mediterranean limestone hillside and pines"
+      width={1800}
+      class="landing-image"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </figure>
 </Layout>

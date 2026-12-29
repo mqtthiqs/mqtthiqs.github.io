@@ -16,6 +16,7 @@
 }
 
 /* Per-section signature colors */
+[data-section='home']     { --section-color: #3f5c45; }
 [data-section='news']     { --section-color: #e03e1a; }
 [data-section='about']    { --section-color: #0f8a5f; }
 [data-section='music']    { --section-color: #0077a8; }
@@ -301,6 +302,32 @@ body {
   padding: 46px 56px 96px 64px;
   max-width: 880px;
   min-width: 0;
+}
+
+/* Landing Page */
+[data-section='home'] {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: none;
+    padding: 46px 56px 46px 64px;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .landing-figure {
+    margin: 0;
+    width: 100%;
+  }
+
+  .landing-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
 }
 
 /* Typography & Markdown Content */
@@ -1143,6 +1170,11 @@ body {
 
   .stage {
     padding: 28px 20px 48px;
+  }
+
+  [data-section='home'] .stage {
+    padding: 28px 20px 48px;
+    justify-content: flex-start;
   }
 
   .year-block {
