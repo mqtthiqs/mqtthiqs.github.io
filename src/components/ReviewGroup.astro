@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  span?: string;
+}
+
+const { title, span } = Astro.props;
+---
+
+<section class="press-work-band">
+  <div class="press-work-label">
+    <h3><em>{title}</em></h3>
+    {span && <span class="press-work-span">{span}</span>}
+  </div>
+  <div class="press-work-items">
+    <slot />
+  </div>
+</section>

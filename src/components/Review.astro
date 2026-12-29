@@ -1,0 +1,27 @@
+---
+interface Props {
+  pub: string;
+  url?: string;
+  italic?: boolean;
+  kind?: string;
+  meta?: string;
+}
+
+const { pub, url, italic = true, kind, meta } = Astro.props;
+---
+
+<div class="press-rev-cell">
+  <div class="press-rev-pub">
+    {
+      url ? (
+        <a href={url}>{italic ? <em>{pub}</em> : pub}</a>
+      ) : italic ? (
+        <em>{pub}</em>
+      ) : (
+        pub
+      )
+    }
+    {kind && <span class="press-rev-kind"> — {kind}</span>}
+  </div>
+  {meta && <div class="press-rev-meta">{meta}</div>}
+</div>
