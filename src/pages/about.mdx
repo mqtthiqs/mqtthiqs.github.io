@@ -3,7 +3,7 @@ layout: ../layouts/Layout.astro
 title: About
 ---
 
-import { Image } from 'astro:assets';
+import PortraitGallery from '../components/PortraitGallery.astro';
 import portrait100ecs from '../assets/images/portrait-100ecs.jpg';
 import portraitModulaire from '../assets/images/portrait-modulaire.jpg';
 import portrait2 from '../assets/images/portrait2.jpg';
@@ -12,23 +12,62 @@ import portrait2 from '../assets/images/portrait2.jpg';
 
 ---
 
-Matthias Puech is a composer, instrument designer, researcher and teacher born in Paris in 1983. He is a research and development scientist at [INA GRM](https://inagrm.com/), where he leads the development of _GRM Tools_, and former associate professor of Computer Science.
+<div class="about-layout">
+  <div class="about-main">
+    <section class="about-section" aria-labelledby="short-heading">
+      <h2 id="short-heading" class="about-heading">Short</h2>
 
-He pursues a dual interest for natural phenomena and the mathematical and computational concepts that let us apprehend our world. Interpreting "ambient" and "noise" in their original sense, his compositions intend to disturb the distinction between sound synthesis and field recording, transporting the listener amidst imaginary ecosystems, fruits of the symbiotic relationship of the machine with its environment. His music was released by labels Hands in the Dark, Hallow Ground or Nahal, and was performed notably at Cafe OTO (London, UK), GRM Akousma (Paris, FR), Sonic Acts (Amsterdam, NL) or gnration (Braga, PT).
+      <div class="bio-short">
 
-His academic research and teachings, initially focused on programming languages and logic, are now focused on real time audio signal processing application and embedded programming, especially sound synthesis and creative processing. His synthesizer instruments (4ms Ensemble Oscillator & Tapographic Delay, Mutable Instruments Parasites) are available and used worldwide.
+**Matthias Puech** is a **composer, instrument designer, and researcher** born in Paris in 1983. He is research and development lead at **[INA GRM](https://inagrm.com/)**, where he created the software environment [_GRM Tools Atelier_](/instruments/grm-tools-atelier/). He has designed and developed Eurorack modules including the [_Tapographic Delay_](/instruments/tapographic-delay/) and [_Ensemble Oscillator_](/instruments/ensemble-oscillator/) with **[4ms](https://4mscompany.com/)**. Holding a **[PhD in computer science](/academia/)** and formerly an associate professor at **[Cnam](https://www.cnam.fr/)** in Paris, he moved from research in programming languages and formal logic to real-time audio signal processing and electronic instrument design. Extending this instrument-making practice into composition, his music unsettles the boundary between sound synthesis and field recording, shaping autonomous electronic processes into imaginary ecosystems. Released by labels including **[Hands in the Dark](https://handsinthedarkrecords.com/)**, **[Hallow Ground](https://hallowground.com/)**, and **[NAHAL Recordings](https://nahalrecordings.bandcamp.com/)**, his work has been commissioned by **[Radio France](https://www.radiofrance.fr/)** and the **[Louvre-Lens](https://www.louvrelens.fr/)**, and presented internationally at **[Cafe OTO](https://www.cafeoto.co.uk/)**, **[Sonic Acts](https://sonicacts.com/)**, **[Festival Présences](https://fr.wikipedia.org/wiki/Festival_Pr%C3%A9sences)**, **[gnration](https://www.gnration.pt/)**, and **[Villa Medici](https://villamedici.it/)**.
 
-<figure>
-  <Image src={portrait100ecs} alt="Portrait" width={1200} />
-  <figcaption>Credit: Nils Maisonneuve</figcaption>
-</figure>
+      </div>
+    </section>
 
-<figure>
-  <Image src={portraitModulaire} alt="Portrait" width={1200} />
-  <figcaption>Credit: Nils Maisonneuve</figcaption>
-</figure>
+    <section class="about-section about-section--long" aria-labelledby="long-heading">
+      <h2 id="long-heading" class="about-heading">Long</h2>
 
-<figure>
-  <Image src={portrait2} alt="Portrait" width={1200} />
-  <figcaption>Credit: jjgfree</figcaption>
-</figure>
+      <div class="bio-long">
+
+**Matthias Puech** is a **composer, instrument designer, developer, and researcher** born in Paris in 1983. Since 2020, he has been **lead research and development scientist** at [INA GRM](https://inagrm.com/) in Paris, where he oversees the _GRM Tools_ suite and created the software environment [_GRM Tools Atelier_](/instruments/grm-tools-atelier/). Formerly an associate professor of computer science at Cnam Paris, he treats the science of signals and computation, the invention of instruments, and the writing of music as a single continuous practice.
+
+At INA GRM, he conceived, designed, and implemented _GRM Tools Atelier_, a **modular, multichannel software environment** for real-time sound creation continuing the institution's historical lineage of experimental instruments. Before joining GRM, his instrument-making practice took shape in **embedded software for modular synthesizers**: he collaborated with 4ms Company on the [_Tapographic Delay_](/instruments/tapographic-delay/) and [_Ensemble Oscillator_](/instruments/ensemble-oscillator/) Eurorack modules, and created [_Parasites_](/instruments/parasites/), a widely used series of open-source alternative firmwares for Mutable Instruments modules.
+
+These designs are directly motivated by his work as a composer and performer. Guided by an interest in natural phenomena and emergent behavior, his music unsettles the boundary between sound synthesis and field recording, shaping autonomous electronic processes into imaginary ecosystems. His albums have been released by **Hands in the Dark** ([_Alpestres_](/releases/alpestres/), [_Cabanes_](/releases/cabanes/)), **Hallow Ground** ([_Mt. Hadamard National Park_](/releases/mt-hadamard-national-park/), [_La Traversée_](/releases/la-traversee/)), NAHAL Recordings ([_A Geography of Absence_](/releases/a-geography-of-absence/)), and **Ediciones Inauditas** ([_From the Other Side of a Landscape_](/releases/landscape/), with visual artist [Enrique Ramírez](https://www.enriqueramirez.net/)). He has received commissions from **Radio France** (Festival Présences, France Musique's _Création Mondiale_, and France Culture's _L'Expérience_) and the **Louvre-Lens** (with Enrique Ramírez), and was a guest composer in residence at **Elektronmusikstudion** (EMS) in Stockholm. His live multichannel and acousmatic works have been presented internationally at **Villa Medici** (Rome), **Cafe OTO** (London), **Sonic Acts** (Amsterdam), **Festival Akousma** (Paris), the Museo Nacional de Bellas Artes (Santiago), Le Mans Sonore, gnration (Braga), and Kaserne (Basel).
+
+This formal, systemic approach to sound and software grows directly out of his career in **theoretical computer science**. Holding a [joint PhD](/academia/) from Université Paris Diderot and the University of Bologna, he conducted research in programming languages, type theory, proof theory, and formal logic—working on proof assistants such as Coq/Rocq—as a postdoctoral researcher at Aarhus University, McGill University, and Inria Saclay / École Polytechnique. Appointed **associate professor of computer science** at Cnam Paris, he gradually turned this formal background toward real-time audio signal processing, sound synthesis, and embedded programming.
+
+      </div>
+    </section>
+  </div>
+
+  <aside class="about-aside" aria-label="Contact and portraits">
+    <div class="aside-block aside-contact">
+      <h2 class="aside-heading">Contact</h2>
+      <a href="mailto:matthias.puech@gmail.com" class="aside-email pill-link">matthias.puech@gmail.com</a>
+      <p class="aside-location">Paris, France</p>
+    </div>
+
+    <div class="aside-block aside-portraits">
+      <PortraitGallery
+        items={[
+          {
+            src: portrait100ecs,
+            alt: 'Matthias Puech performing live with modular synthesizer',
+            credit: 'Photo: Nils Maisonneuve',
+          },
+          {
+            src: portraitModulaire,
+            alt: 'Matthias Puech with modular synthesizer',
+            credit: 'Photo: Nils Maisonneuve',
+          },
+          {
+            src: portrait2,
+            alt: 'Matthias Puech live performance',
+            credit: 'Photo: jjgfree',
+          },
+        ]}
+      />
+    </div>
+  </aside>
+</div>

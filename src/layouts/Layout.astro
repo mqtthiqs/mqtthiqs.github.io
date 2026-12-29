@@ -267,6 +267,7 @@ const socialLinks = [
       // Keyboard 1-6 navigation
       window.addEventListener('keydown', (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (document.querySelector('dialog[open]')) return;
         const tag = (e.target as HTMLElement)?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         const match = navLinks.find((link) => link.dataset.key === e.key);

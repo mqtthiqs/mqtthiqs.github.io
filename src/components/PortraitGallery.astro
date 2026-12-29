@@ -1,0 +1,135 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface PortraitItem {
+  src: ImageMetadata;
+  alt: string;
+  credit: string;
+}
+
+interface Props {
+  items: PortraitItem[];
+}
+
+const { items } = Astro.props;
+
+const resolved = await Promise.all(
+  items.map(async (item) => {
+    const full = await getImage({ src: item.src, width: 1800, format: 'webp', quality: 88 });
+    return {
+      ...item,
+      fullSrc: full.src,
+      fullWidth: full.attributes.width,
+      fullHeight: full.attributes.height,
+    };
+  })
+);
+---
+
+<div class="portrait-gallery" data-portrait-gallery>
+  {
+    resolved.map((item, index) => (
+      <figure class="portrait-item">
+        <button
+          type="button"
+          class="portrait-trigger"
+          data-lightbox-open={index}
+          data-full-src={item.fullSrc}
+          data-alt={item.alt}
+          data-credit={item.credit}
+          aria-label={`View larger photo: ${item.alt} (${item.credit})`}
+        >
+          <span class="portrait-frame">
+            <Image src={item.src} alt={item.alt} width={640} loading={index === 0 ? 'eager' : 'lazy'} />
+            <span class="portrait-zoom-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2h4v4M6 14H2v-4M14 2l-5 5M2 14l5-5" />
+              </svg>
+            </span>
+          </span>
+        </button>
+        <figcaption>{item.credit}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<dialog class="lightbox-dialog" id="portraitLightbox" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <path d="M4 4l12 12M16 4L4 16" />
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous photo">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.5 4.5L7 10l5.5 5.5" />
+      </svg>
+    </button>
+
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <span id="lightboxCredit"></span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next photo">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.5 4.5L13 10l-5.5 5.5" />
+      </svg>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('portraitLightbox') as HTMLDialogElement | null;
+  const img = document.getElementById('lightboxImg') as HTMLImageElement | null;
+  const creditEl = document.getElementById('lightboxCredit');
+  const counterEl = document.getElementById('lightboxCounter');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]'));
+
+  if (dialog && img && creditEl && counterEl && triggers.length > 0) {
+    let currentIndex = 0;
+
+    function showSlide(index: number) {
+      currentIndex = (index + triggers.length) % triggers.length;
+      const btn = triggers[currentIndex];
+      img!.src = btn.dataset.fullSrc ?? '';
+      img!.alt = btn.dataset.alt ?? '';
+      creditEl!.textContent = btn.dataset.credit ?? '';
+      counterEl!.textContent = `${currentIndex + 1} / ${triggers.length}`;
+    }
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        showSlide(idx);
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => showSlide(currentIndex - 1));
+    dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => showSlide(currentIndex + 1));
+
+    // Close on backdrop click
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || (e.target as HTMLElement).classList.contains('lightbox-inner')) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showSlide(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showSlide(currentIndex + 1);
+      }
+    });
+  }
+</script>
