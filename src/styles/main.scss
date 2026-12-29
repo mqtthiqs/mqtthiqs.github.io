@@ -405,18 +405,17 @@ body {
 
     li {
       position: relative;
-      padding: 6px 0 6px 18px;
-      border-bottom: 1px solid var(--rule-subtle);
+      padding: 2.5px 0 2.5px 18px;
 
-      &:last-child {
-        border-bottom: 0;
+      p:last-child {
+        margin-bottom: 0;
       }
 
       &::before {
         content: '';
         position: absolute;
         left: 0;
-        top: 16px;
+        top: 13.5px;
         width: 7px;
         height: 2px;
         border-radius: 999px;
@@ -426,13 +425,7 @@ body {
     }
 
     ul {
-      margin: 0.4rem 0 0;
-
-      li {
-        border-bottom: 0;
-        padding-top: 3px;
-        padding-bottom: 3px;
-      }
+      margin: 0.2rem 0 0;
     }
   }
 
