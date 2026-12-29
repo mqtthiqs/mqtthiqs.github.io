@@ -34,4 +34,34 @@ const releases = defineCollection({
     }),
 });
 
-export const collections = { news, releases };
+const instruments = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/instruments' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      maker: z.string(),
+      kind: z.string(),
+      years: z.union([z.string(), z.number()]).transform(String),
+      order: z.number(),
+      featured: z.boolean().default(false),
+      summary: z.string(),
+      role: z.string(),
+      availability: z.string(),
+      format: z.string().optional(),
+      image: image(),
+      imageAlt: z.string().optional(),
+      imageFit: z.enum(['cover', 'contain']).default('cover'),
+      imageCredit: z.string().optional(),
+      specs: z.array(z.string()).default([]),
+      links: z
+        .array(
+          z.object({
+            label: z.string(),
+            url: z.string().url(),
+          })
+        )
+        .default([]),
+    }),
+});
+
+export const collections = { news, releases, instruments };

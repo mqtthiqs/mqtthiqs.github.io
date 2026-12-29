@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+const allInstruments = (await getCollection('instruments')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const featured = allInstruments.find((item) => item.data.featured);
+const others = allInstruments.filter((item) => item !== featured);
+---
+
+<div class="instruments-showcase">
+  {
+    featured && (
+      <article class="instrument-card instrument-card--featured">
+        <a href={`/instruments/${featured.id}/`} class="instrument-card-link">
+          <div class:list={['instrument-thumb', `instrument-thumb--${featured.data.imageFit}`]}>
+            <Image
+              src={featured.data.image}
+              alt={featured.data.imageAlt ?? featured.data.title}
+              width={1400}
+              loading="eager"
+            />
+          </div>
+          <div class="instrument-card-body">
+            <div class="instrument-card-eyebrow">
+              <span>{featured.data.maker}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>{featured.data.kind}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>{featured.data.years}</span>
+            </div>
+            <h3 class="instrument-card-title">{featured.data.title}</h3>
+            <span class="instrument-card-bar" aria-hidden="true" />
+            <p class="instrument-card-desc">{featured.data.summary}</p>
+          </div>
+        </a>
+      </article>
+    )
+  }
+
+  <div class="instruments-grid">
+    {
+      others.map((item) => (
+        <article class="instrument-card">
+          <a href={`/instruments/${item.id}/`} class="instrument-card-link">
+            <div class:list={['instrument-thumb', `instrument-thumb--${item.data.imageFit}`]}>
+              <Image
+                src={item.data.image}
+                alt={item.data.imageAlt ?? item.data.title}
+                width={720}
+              />
+            </div>
+            <div class="instrument-card-body">
+              <div class="instrument-card-eyebrow">
+                <span>{item.data.maker}</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>{item.data.years}</span>
+              </div>
+              <h3 class="instrument-card-title">{item.data.title}</h3>
+              <span class="instrument-card-bar" aria-hidden="true" />
+              <p class="instrument-card-desc">{item.data.summary}</p>
+            </div>
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</div>

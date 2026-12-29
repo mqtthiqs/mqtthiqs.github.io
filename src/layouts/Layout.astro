@@ -22,7 +22,14 @@ const navItems = [
     color: '#0077A8',
     active: pathname.startsWith('/music') || pathname.startsWith('/releases'),
   },
-  { id: 'design', href: '/design/', label: 'Design', key: '4', color: '#2E47D4', active: pathname.startsWith('/design') },
+  {
+    id: 'instruments',
+    href: '/instruments/',
+    label: 'Instruments',
+    key: '4',
+    color: '#2E47D4',
+    active: pathname.startsWith('/instruments'),
+  },
   { id: 'press', href: '/press/', label: 'Press', key: '5', color: '#D47200', active: pathname.startsWith('/press') },
   {
     id: 'academia',
@@ -297,6 +304,7 @@ const socialLinks = [
         document.querySelectorAll<HTMLAnchorElement>('.content a').forEach((link) => {
           if (
             link.classList.contains('release-link') ||
+            link.classList.contains('instrument-card-link') ||
             link.classList.contains('compilation-cover-link') ||
             link.querySelector('img')
           )

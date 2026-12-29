@@ -2,14 +2,17 @@
 interface Props {
   title: string;
   span?: string;
+  href?: string;
 }
 
-const { title, span } = Astro.props;
+const { title, span, href } = Astro.props;
 ---
 
 <section class="press-work-band">
   <div class="press-work-label">
-    <h3><em>{title}</em></h3>
+    <h3>
+      {href ? <a href={href}><em>{title}</em></a> : <em>{title}</em>}
+    </h3>
     {span && <span class="press-work-span">{span}</span>}
   </div>
   <div class="press-work-items">

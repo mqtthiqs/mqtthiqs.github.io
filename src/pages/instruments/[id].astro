@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import InstrumentLayout from '../../layouts/InstrumentLayout.astro';
+
+export async function getStaticPaths() {
+  const instruments = await getCollection('instruments');
+  return instruments.map((instrument) => ({
+    params: { id: instrument.id },
+    props: { instrument },
+  }));
+}
+
+const { instrument } = Astro.props;
+const { Content } = await render(instrument);
+---
+
+<InstrumentLayout
+  title={instrument.data.title}
+  maker={instrument.data.maker}
+  kind={instrument.data.kind}
+  years={instrument.data.years}
+  featured={instrument.data.featured}
+  summary={instrument.data.summary}
+  role={instrument.data.role}
+  availability={instrument.data.availability}
+  format={instrument.data.format}
+  image={instrument.data.image}
+  imageAlt={instrument.data.imageAlt}
+  imageFit={instrument.data.imageFit}
+  imageCredit={instrument.data.imageCredit}
+  specs={instrument.data.specs}
+  links={instrument.data.links}
+>
+  <Content />
+</InstrumentLayout>

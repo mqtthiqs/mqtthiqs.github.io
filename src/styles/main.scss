@@ -20,7 +20,7 @@
 [data-section='news']     { --section-color: #e03e1a; }
 [data-section='about']    { --section-color: #0f8a5f; }
 [data-section='music']    { --section-color: #0077a8; }
-[data-section='design']   { --section-color: #2e47d4; }
+[data-section='instruments'] { --section-color: #2e47d4; }
 [data-section='press']    { --section-color: #d47200; }
 [data-section='academia'] { --section-color: #9e2278; }
 
@@ -44,7 +44,7 @@ body {
 }
 
 /* Recurring motif: animated rounded pill bar under links on hover */
-.shell a:not(.nav-link):not(.release-link):not(.compilation-cover-link):not(:has(> img)) {
+.shell a:not(.nav-link):not(.release-link):not(.instrument-card-link):not(.compilation-cover-link):not(:has(> img)) {
   position: relative;
   color: var(--ink);
   text-decoration: none;
@@ -770,6 +770,114 @@ body {
   }
 }
 
+/* About Page Biography Typography */
+[data-section='about'] .content {
+  .bio-short,
+  .bio-long {
+    p {
+      color: #4b514d;
+      line-height: 1.74;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    em {
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--ink);
+
+      em,
+      strong {
+        color: inherit;
+      }
+
+      &:hover {
+        color: var(--section-color);
+      }
+    }
+  }
+
+  .bio-short {
+    position: relative;
+    padding-left: 1.25rem;
+    margin: 0.25rem 0 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      bottom: 5px;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--section-color);
+      opacity: 0.55;
+    }
+
+    p {
+      margin: 0;
+      font-size: 15.5px;
+      max-width: 64ch;
+    }
+  }
+
+  .bio-long {
+    margin: 0.25rem 0 0;
+  }
+
+  .bio-stage {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule-subtle);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  .bio-stage-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 4px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .bio-stage-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--section-color);
+    opacity: 0.85;
+  }
+
+  .bio-stage-name {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-subtle);
+  }
+
+  .bio-stage-body p {
+    margin: 0;
+    max-width: 62ch;
+  }
+}
+
 /* Music Live Ledger Table (plain Markdown table) */
 [data-section='music'] .content table {
   margin: 0.75rem 0 1.5rem;
@@ -1302,6 +1410,379 @@ body {
   }
 }
 
+/* Instruments Showcase & Grid */
+.instruments-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0 0 1.5rem;
+}
+
+.instruments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 26px;
+}
+
+.instrument-card-link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+
+    .instrument-thumb img {
+      transform: scale(1.03);
+    }
+
+    .instrument-card-title {
+      color: var(--section-color);
+    }
+
+    .instrument-card-bar {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.instrument-thumb {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  aspect-ratio: 4 / 3;
+  background: var(--bg-soft);
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.instrument-thumb--cover img {
+  object-fit: cover;
+}
+
+.instrument-thumb--contain {
+  background: #fafaf8;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(25, 28, 26, 0.12));
+  }
+}
+
+.instrument-card-body {
+  margin-top: 13px;
+}
+
+.instrument-card-eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--section-color);
+  line-height: 1.35;
+
+  .sep {
+    margin: 0 5px;
+    opacity: 0.45;
+  }
+}
+
+.content .instrument-card-title {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color 160ms ease;
+}
+
+.instrument-card-bar {
+  display: block;
+  width: 26px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--section-color);
+  margin: 7px 0 8px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.content .instrument-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+  max-width: 60ch;
+}
+
+.content ul.instrument-specs {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  li {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.instrument-card--featured {
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--rule);
+
+  .instrument-thumb {
+    aspect-ratio: 2 / 1;
+    background: #14171a;
+  }
+
+  .instrument-card-body {
+    margin-top: 16px;
+  }
+
+  .instrument-card-title {
+    font-size: clamp(25px, 3vw, 31px);
+  }
+
+  .instrument-card-desc {
+    font-size: 14.5px;
+    line-height: 1.62;
+    max-width: 66ch;
+  }
+}
+
+/* Individual Instrument Page */
+.instrument-page {
+  .instrument-back {
+    display: inline-block;
+    margin-bottom: 26px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .instrument-header {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+    padding-bottom: 32px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .instrument-header--wide {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .instrument-media-frame {
+    margin: 0;
+  }
+
+  .instrument-media-box {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .instrument-media-frame--contain .instrument-media-box {
+    background: #fafaf8;
+    padding: 18px;
+  }
+
+  .instrument-media {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .instrument-media-frame--contain .instrument-media {
+    filter: drop-shadow(0 8px 18px rgba(25, 28, 26, 0.12));
+  }
+
+  .instrument-media-credit {
+    margin-top: 7px;
+    font-size: 11.5px;
+    color: var(--ink-subtle);
+    text-align: right;
+  }
+
+  .instrument-meta {
+    min-width: 0;
+  }
+
+  .instrument-eyebrow {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--section-color);
+    margin-bottom: 6px;
+
+    .sep {
+      margin: 0 5px;
+      opacity: 0.45;
+    }
+  }
+
+  .instrument-meta h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 3.8vw, 40px);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .instrument-summary {
+    margin: 0 0 20px;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.52;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+
+  .instrument-facts {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+
+    > div {
+      display: grid;
+      grid-template-columns: 94px minmax(0, 1fr);
+      gap: 14px;
+      align-items: baseline;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    > div:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    dt {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--section-color);
+    }
+
+    dd {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+  }
+
+  .instrument-specs {
+    margin-top: 18px;
+  }
+
+  .instrument-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .instrument-body {
+    > p {
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 2.4rem 0 1.1rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      color: var(--section-color);
+    }
+
+    blockquote {
+      position: relative;
+      margin: 0.75rem 0 1.75rem;
+      padding: 0.15rem 0 0.15rem 1.25rem;
+      border-left: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 4px;
+        bottom: 4px;
+        width: 3px;
+        border-radius: 999px;
+        background: var(--section-color);
+        opacity: 0.35;
+      }
+    }
+  }
+
+  .instrument-video-frame {
+    position: relative;
+    width: 100%;
+    max-width: 660px;
+    aspect-ratio: 16 / 9;
+    background: #111312;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    margin: 0.5rem 0 0.25rem;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      margin: 0;
+    }
+  }
+}
+
 /* Mobile Responsive */
 @media (max-width: 860px) {
   .shell {
@@ -1422,6 +1903,30 @@ body {
     }
   }
 
+  .instruments-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .instrument-card--featured .instrument-thumb {
+    aspect-ratio: 16 / 10;
+  }
+
+  .instrument-page .instrument-header {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: start;
+
+    .instrument-media-frame:not(.instrument-header--wide .instrument-media-frame) {
+      max-width: 280px;
+    }
+  }
+
+  .instrument-page .instrument-facts > div {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
+  }
+
   .content {
     img.flush-right,
     img.flush-right-smaller,
@@ -1435,6 +1940,18 @@ body {
     table {
       display: block;
       overflow-x: auto;
+    }
+  }
+
+  [data-section='about'] .content {
+    .bio-stage {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 14px 0;
+    }
+
+    .bio-stage-label {
+      padding-top: 0;
     }
   }
 
