@@ -8,14 +8,14 @@ import portrait100ecs from '../assets/images/portrait-100ecs.jpg';
 import portraitModulaire from '../assets/images/portrait-modulaire.jpg';
 import portrait2 from '../assets/images/portrait2.jpg';
 
-## About
+# About
 
 ---
 
 <div class="about-layout">
-  <div class="about-main">
-    <section class="about-section" aria-labelledby="short-heading">
-      <h2 id="short-heading" class="about-heading">Short</h2>
+  <div>
+    <section aria-labelledby="short-heading">
+      <h2 id="short-heading">Short</h2>
 
       <div class="bio-short">
 
@@ -24,8 +24,8 @@ import portrait2 from '../assets/images/portrait2.jpg';
       </div>
     </section>
 
-    <section class="about-section about-section--long" aria-labelledby="long-heading">
-      <h2 id="long-heading" class="about-heading">Long</h2>
+    <section class="about-section--long" aria-labelledby="long-heading">
+      <h2 id="long-heading">Long</h2>
 
       <div class="bio-long">
 
@@ -42,13 +42,13 @@ This formal, systemic approach to sound and software grows directly out of his c
   </div>
 
   <aside class="about-aside" aria-label="Contact and portraits">
-    <div class="aside-block aside-contact">
-      <h2 class="aside-heading">Contact</h2>
-      <a href="mailto:matthias.puech@gmail.com" class="aside-email pill-link">matthias.puech@gmail.com</a>
+    <div class="aside-block">
+      <h2>Contact</h2>
+      <a href="mailto:matthias.puech@gmail.com" class="aside-email pill-link">{'matthias.puech@gmail.com'}</a>
       <p class="aside-location">Paris, France</p>
     </div>
 
-    <div class="aside-block aside-portraits">
+    <div class="aside-block">
       <PortraitGallery
         items={[
           {

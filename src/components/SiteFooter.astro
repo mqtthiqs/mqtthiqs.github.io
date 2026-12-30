@@ -1,0 +1,35 @@
+---
+interface Props {
+  class: string;
+}
+
+const { class: className } = Astro.props;
+
+const socialLinks = [
+  { label: 'GitHub', href: 'https://github.com/mqtthiqs' },
+  { label: 'YouTube', href: 'https://www.youtube.com/channel/UC7K02QcN3yUfxS_n08W-i4A' },
+  { label: 'Bandcamp', href: 'https://matthiaspuech.bandcamp.com/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/mqtthiqs/' },
+  { label: 'Email', href: 'mailto:matthias.puech@gmail.com' },
+];
+---
+
+<footer class={className}>
+  <ul class="social-list">
+    {
+      socialLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="pill-link"
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="copyright">&copy; 2026 Matthias Puech</p>
+</footer>

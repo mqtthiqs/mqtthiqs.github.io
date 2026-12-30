@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import Layout from '../layouts/Layout.astro';
+import YearGroup from '../components/YearGroup.astro';
 import { formatDate } from '../utils/dates';
 
 const news = (await getCollection('news')).sort(
@@ -20,32 +21,26 @@ const newsByYear = news.reduce((acc, post) => {
 ---
 
 <Layout title="News">
-  <div class="panel-head">
-    <h1>News</h1>
-  </div>
+  <h1>News</h1>
+  <hr />
 
-  <div class="year-stream">
-    {
-      [...newsByYear.entries()].map(([year, items]) => (
-        <div class="year-block">
-          <div class="year-marker">{year}</div>
-          <div class="year-items">
-            {items.map((post) => (
-              <article class="news-row">
-                <div class="news-date">
-                  <time datetime={post.data.date.toISOString().slice(0, 10)}>
-                    {formatDate(post.data.date).replace(` ${year}`, '')}
-                  </time>
-                </div>
-                <div class="news-body">
-                  <h2 set:html={marked.parseInline(post.data.title)} />
-                  <div class="prose" set:html={marked.parse(post.data.content)} />
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      ))
-    }
-  </div>
+  {
+    [...newsByYear.entries()].map(([year, items]) => (
+      <YearGroup year={year}>
+        {items.map((post) => (
+          <article class="news-row">
+            <div class="news-date">
+              <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                {formatDate(post.data.date).replace(` ${year}`, '')}
+              </time>
+            </div>
+            <div class="news-body">
+              <h2 set:html={marked.parseInline(post.data.title)} />
+              <div set:html={marked.parse(post.data.content)} />
+            </div>
+          </article>
+        ))}
+      </YearGroup>
+    ))
+  }
 </Layout>

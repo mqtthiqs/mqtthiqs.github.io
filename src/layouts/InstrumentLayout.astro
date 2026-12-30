@@ -46,14 +46,14 @@ const {
 ---
 
 <Layout title={title}>
-  <div class:list={['instrument-page', { 'instrument-page--featured': featured }]}>
-    <a href="/instruments/" class="pill-link instrument-back">← Instruments</a>
+  <div class="detail-page instrument-page">
+    <a href="/instruments/" class="pill-link detail-back">← Instruments</a>
 
-    <header class:list={['instrument-header', { 'instrument-header--wide': featured }]}>
-      <figure class:list={['instrument-media-frame', `instrument-media-frame--${imageFit}`]}>
-        <div class="instrument-media-box">
+    <header class:list={['detail-header', { 'detail-header--wide': featured }]}>
+      <figure class:list={['instrument-media-frame', { 'instrument-media-frame--contain': imageFit === 'contain' }]}>
+        <div class="detail-media-box">
           <Image
-            class="instrument-media"
+            class="detail-media"
             src={image}
             alt={imageAlt ?? title}
             width={featured ? 1400 : 720}
@@ -63,7 +63,7 @@ const {
         {imageCredit && <figcaption class="instrument-media-credit">{imageCredit}</figcaption>}
       </figure>
 
-      <div class="instrument-meta">
+      <div class="detail-meta">
         <div class="instrument-eyebrow">
           <span>{maker}</span>
           <span class="sep" aria-hidden="true">·</span>
@@ -75,7 +75,7 @@ const {
         <h1>{title}</h1>
         <p class="instrument-summary">{summary}</p>
 
-        <dl class="instrument-facts">
+        <dl class="detail-facts">
           <div>
             <dt>Role</dt>
             <dd>{role}</dd>
@@ -118,7 +118,7 @@ const {
       </div>
     </header>
 
-    <div class="instrument-body">
+    <div class="detail-body">
       <slot />
     </div>
   </div>

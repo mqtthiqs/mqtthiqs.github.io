@@ -3,13 +3,13 @@ layout: ../../../layouts/Layout.astro
 title: "USRS26 2017-2018 - Enseignement"
 ---
 
-## USRS26: Microcontrôleurs: architecture et communication
+# USRS26: Microcontrôleurs: architecture et communication
 
-### Page du cours 2017-2018
+Page du cours 2017-2018
 
 ---
 
-#### Informations pratiques
+## Informations pratiques
 
 - _Horaires_: Lundi 9:00-12:20 et jeudi 13:30-16:50
 - _Emplacement_: Salle 31.1.01
@@ -23,7 +23,7 @@ title: "USRS26 2017-2018 - Enseignement"
     - Monter la partition correspondant a la carte : `sudo mount -t drvfs D: /mnt/d`
     - Compiler stlink, installer les binaires et ajouter les règles udev: [instructions ici](http://fishpepper.de/2016/09/16/installing-using-st-link-v2-to-flash-stm32-on-linux/)
 
-#### Supports de cours
+## Supports de cours
 
 - **Cours 1**: Introduction aux microcontrôleurs ([PDF](/academia/ens/usrs26/cours1.pdf))
 - **TP 1**: Prise en main des outils de développement ([PDF](/academia/ens/usrs26/tp1.pdf), [code fourni](/academia/ens/usrs26/tp1.zip))
@@ -44,6 +44,6 @@ title: "USRS26 2017-2018 - Enseignement"
 - **Cours 8**: DMA ([PDF](/academia/ens/usrs26/cours8.pdf))
 - **TP 10**: DMA ([PDF](/academia/ens/usrs26/tp10.pdf))
 
-### Bibliographie
+## Bibliographie
 
 [Carmine Noviello, _Mastering STM32_](https://leanpub.com/mastering-stm32)

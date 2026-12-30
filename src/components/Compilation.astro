@@ -9,7 +9,7 @@ interface Props {
   label: string;
   labelUrl?: string;
   date: string;
-  cover?: string | ImageMetadata;
+  cover: string;
 }
 
 const { track, title, url, label, labelUrl, date, cover } = Astro.props;
@@ -19,21 +19,12 @@ const coverModules = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true }
 );
 
-const resolvedCover: ImageMetadata | undefined =
-  typeof cover === 'string'
-    ? coverModules[`../assets/compilations/${cover}`]?.default
-    : cover;
+const resolvedCover = coverModules[`../assets/compilations/${cover}`]?.default;
 ---
 
 <article class="compilation-row">
-  <a href={url} class="compilation-cover-link" aria-label={title}>
-    {
-      resolvedCover ? (
-        <Image src={resolvedCover} alt={title} width={160} height={160} class="compilation-cover" />
-      ) : (
-        <span class="compilation-cover-placeholder" aria-hidden="true" />
-      )
-    }
+  <a href={url} class="card-link compilation-cover-link" aria-label={title}>
+    {resolvedCover && <Image src={resolvedCover} alt={title} width={160} height={160} class="compilation-cover" />}
   </a>
 
   <div class="compilation-main">

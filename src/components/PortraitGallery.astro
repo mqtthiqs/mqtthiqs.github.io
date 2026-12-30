@@ -20,14 +20,12 @@ const resolved = await Promise.all(
     return {
       ...item,
       fullSrc: full.src,
-      fullWidth: full.attributes.width,
-      fullHeight: full.attributes.height,
     };
   })
 );
 ---
 
-<div class="portrait-gallery" data-portrait-gallery>
+<div class="portrait-gallery">
   {
     resolved.map((item, index) => (
       <figure class="portrait-item">

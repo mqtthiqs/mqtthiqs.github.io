@@ -3,7 +3,7 @@ layout: ../../layouts/Layout.astro
 title: Academia
 ---
 
-import TeachingYear from '../../components/TeachingYear.astro';
+import YearGroup from '../../components/YearGroup.astro';
 
 # Academia
 
@@ -13,8 +13,6 @@ Trained in theoretical computer science—specifically programming languages, ty
 
 ## Academic career
 
-<div class="academia-ledger">
-
 | Period | Position | Location |
 | --- | --- | --- |
 | 2016–2020 | **Associate professor** (_Maître de Conférences_), [Cnam](https://www.cnam.fr/) <small>— [SyS team](http://cedric.cnam.fr/index.php/labo/SYS), [Cedric](http://cedric.cnam.fr/) lab</small> | Paris, France |
@@ -23,11 +21,7 @@ Trained in theoretical computer science—specifically programming languages, ty
 | 2013–2014 | **Post-doc**, [Aarhus University](http://cs.au.dk) <small>— supervised by [Olivier Danvy](https://nusgs.nus.edu.sg/thesis-advisors/yncoghm)</small> | Aarhus, Denmark |
 | 2009–2013 | **Ph.D. student & [A.T.E.R.](http://fr.wikipedia.org/wiki/Attach%C3%A9_temporaire_d'enseignement_et_de_recherche)**, [PPS, Université Paris Diderot](http://www.pps.univ-paris-diderot.fr/) & [Università di Bologna](http://www.cse.unibo.it/en) <small>— supervised by [Hugo Herbelin](http://pauillac.inria.fr/~herbelin/) & [Andrea Asperti](https://www.unibo.it/sitoweb/andrea.asperti/en)</small> | Paris & Bologna |
 
-</div>
-
 ## Scientific interests
-
-<div class="academia-ledger academia-ledger--kv">
 
 | Topic | Description |
 | --- | --- |
@@ -36,15 +30,11 @@ Trained in theoretical computer science—specifically programming languages, ty
 | **Program transformations** | Logical interpretation of functional language features, in particular <abbr title="continuation-passing style">CPS</abbr>, defunctionalization, and deforestation. |
 | **Theorem provers** | Implementation of automated and interactive theorem provers, in particular [Rocq](https://rocq-prover.org/) (formerly Coq). |
 
-</div>
-
 ---
 
 ## Research
 
 ### Publications
-
-<div class="academia-ledger">
 
 | Date | Publication | Links |
 | --- | --- | --- |
@@ -56,11 +46,7 @@ Trained in theoretical computer science—specifically programming languages, ty
 | Jan 2012 | _Safe incremental type checking_ <small>— [TLDI 2012](http://www.cis.upenn.edu/~bcpierce/tldi12/) (short paper)</small> | [PDF](/academia/tldi2012.pdf) |
 | 2010 | _Towards typed repositories of proofs_ <small>— [MIPS 2010](http://www.informatik.uni-bremen.de/~autexier/mips2010/) (short paper), with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/)</small> | [PDF](/academia/mips2010.pdf) · [Slides](/academia/mips2010_slides.pdf) |
 
-</div>
-
 ### Theses and technical reports
-
-<div class="academia-ledger">
 
 | Date | Title | Links |
 | --- | --- | --- |
@@ -70,13 +56,9 @@ Trained in theoretical computer science—specifically programming languages, ty
 | 2009 | _Formal proof mining, a structure-oriented approach_ <small>— Technical report</small> | [PDF](/academia/fpm.pdf) |
 | Sep 2008 | _Automatic recognition of mathematical structures in the proof assistant Coq_ <small>— Master's thesis (in French)</small> | [PDF](/academia/rapport.pdf) |
 
-</div>
-
 ### Talks
 
 For recent talks, seminars, and workshops on audio DSP and instrument design, see [Instruments](/instruments/#talks--workshops).
-
-<div class="academia-ledger">
 
 | Date | Talk | Slides |
 | --- | --- | --- |
@@ -95,15 +77,11 @@ For recent talks, seminars, and workshops on audio DSP and instrument design, se
 | Jan 2011 | _A logical framework for incremental type-checking_ <small>— [Type Theory and Realizability Working Group](http://www.pps.jussieu.fr/gdt-types-realisabilite/), PPS, Paris Diderot, with [Yann Régis-Gianas](http://www.pps.jussieu.fr/~yrg/)</small> | [Slides](/academia/gt-tt-rea-2011_slides.pdf) |
 | 2008 | _Efficient and automatic recognition of mathematical structures in Coq_ <small>— Bologna</small> | [Slides](/academia/talk-bologna.pdf) |
 
-</div>
-
 ---
 
 ## Teaching
 
-<div class="teaching-stream">
-
-<TeachingYear year="2018–2019">
+<YearGroup year="2018–2019">
 
 | Code | Course | Program |
 | --- | --- | --- |
@@ -116,9 +94,9 @@ For recent talks, seminars, and workshops on audio DSP and instrument design, se
 | SVP | [_Spécification et Vérification de Programmes_](https://www-master.ufr-info-p6.jussieu.fr:8083/2017/SVP) | Master Info STL, UPMC |
 | USRS22 | [_Sûreté de la programmation_](/academia/ens/usrs22/) | Master 1 SEMS, Cnam |
 
-</TeachingYear>
+</YearGroup>
 
-<TeachingYear year="2017–2018">
+<YearGroup year="2017–2018">
 
 | Code | Course | Program |
 | --- | --- | --- |
@@ -130,9 +108,9 @@ For recent talks, seminars, and workshops on audio DSP and instrument design, se
 | INA136 | [_Programmation réseau en Java_](/academia/ens/ina136/) | SESF I3, Cnam |
 | SVP | [_Spécification et Vérification de Programmes_](https://www-master.ufr-info-p6.jussieu.fr:8083/2017/SVP) | Master Info STL, UPMC |
 
-</TeachingYear>
+</YearGroup>
 
-<TeachingYear year="2016–2017">
+<YearGroup year="2016–2017">
 
 | Code | Course | Program |
 | --- | --- | --- |
@@ -140,25 +118,25 @@ For recent talks, seminars, and workshops on audio DSP and instrument design, se
 | NSY107 | _Intégration des systèmes client-serveur_ | Cnam |
 | NFA035 | [_Programmation Java : bibliothèques et patterns_](http://deptinfo.cnam.fr/new/spip.php?rubrique617) | Cnam |
 
-</TeachingYear>
+</YearGroup>
 
-<TeachingYear year="2015–2016">
+<YearGroup year="2015–2016">
 
 | Code | Course | Program |
 | --- | --- | --- |
 | — | _Introductory Algorithmics_ <small>— for [René Natowicz](https://www.esiee.fr/lecole/corps-professoral)</small> | TA (chargé de TD), [ESIEE](http://esiee.fr/) |
 
-</TeachingYear>
+</YearGroup>
 
-<TeachingYear year="2014">
+<YearGroup year="2014">
 
 | Code | Course | Program |
 | --- | --- | --- |
 | COMP302 | [_COMP302_](http://www.cs.mcgill.ca/~bpientka/cs302/) <small>— Lecture 3: [More algebraic data types](/academia/ens/mcgill-comp302-3.ml); Lecture 4: Introduction to induction proofs and proof of programs</small> | Guest lectures, McGill |
 
-</TeachingYear>
+</YearGroup>
 
-<TeachingYear year="2012–2013">
+<YearGroup year="2012–2013">
 
 | Code | Course | Program |
 | --- | --- | --- |
@@ -166,9 +144,9 @@ For recent talks, seminars, and workshops on audio DSP and instrument design, se
 | PF5 | [_Programmation fonctionnelle_](http://www.pps.univ-paris-diderot.fr/~treinen/teaching/pf5/) | L3 · TP, Paris Diderot |
 | MV6 | [_Machines Virtuelles_](/academia/ens/mv6/) | L3 · Cours/TD, Paris Diderot |
 
-</TeachingYear>
+</YearGroup>
 
-<TeachingYear year="2011–2012">
+<YearGroup year="2011–2012">
 
 | Code | Course | Program |
 | --- | --- | --- |
@@ -176,15 +154,13 @@ For recent talks, seminars, and workshops on audio DSP and instrument design, se
 | PF1 | [_Principes de fonctionnement des machines binaires_](http://www.pps.univ-paris-diderot.fr/~jmr/enseignements/PF1/index2010-2011.html) | L1 · TD, Paris Diderot |
 | AC6 | [_Analyse syntaxique et compilation_](http://www.pps.univ-paris-diderot.fr/~yrg/compil/index.php) | L3 · TD/TP, Paris Diderot |
 
-</TeachingYear>
+</YearGroup>
 
-<TeachingYear year="2010–2011">
+<YearGroup year="2010–2011">
 
 | Code | Course | Program |
 | --- | --- | --- |
 | IF1 | [_Informatique fondamentale_](http://www.liafa.univ-paris-diderot.fr/~picantin/teach.html) | L1 · TP, Paris Diderot |
 | SY5 | [_Systèmes_](http://www.liafa.jussieu.fr/~zielonka/Enseignement/Systemes1/2010/html/index.html) | L3 · TD, Paris Diderot |
 
-</TeachingYear>
-
-</div>
+</YearGroup>

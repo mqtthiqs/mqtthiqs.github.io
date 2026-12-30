@@ -3,21 +3,21 @@ layout: ../../../layouts/Layout.astro
 title: "USRS09 - Enseignement"
 ---
 
-## USRS09: Traitement du Signal
+# USRS09: Traitement du Signal
 
-### Page du cours 2018-2019, intervention “Traitement du signal audio embarqué”
+Page du cours 2018-2019, intervention “Traitement du signal audio embarqué”
 
 ---
 
 STMN 1ère année
 
-### Informations pratiques
+## Informations pratiques
 
 - _Horaire:_ mercredi 19 juin 2019 (9h-12h, 13h-17h) et jeudi 20 juin 2019 (9-12h--13-17h)
 - _Emplacement:_ Salle ?, Enjmin, Angoulême
 - _Evaluation:_ TP noté; examen commun
 
-### Installation
+## Installation
 
 ```text
 Pour cette partie du cours nous allons travailler sur des cartes avec
@@ -42,7 +42,7 @@ devriez voir l'erreur "Couldn't find any ST-Link/V2 devices"
 - éteignez la machine virtuelle avec "vagrant halt".
 ```
 
-### Support
+## Support
 
 - Support de cours ([PDF](/academia/ens/usrs09/cours.pdf))
 - Feuille de TP ([PDF](/academia/ens/usrs09/tp.pdf))

@@ -19,9 +19,3 @@ export function formatDate(date: Date): string {
   const year = date.getUTCFullYear();
   return `${day} ${month} ${year}`;
 }
-
-export function formatMonthYear(date: Date): string {
-  const month = MONTHS[date.getUTCMonth()];
-  const year = date.getUTCFullYear();
-  return `${month} ${year}`;
-}

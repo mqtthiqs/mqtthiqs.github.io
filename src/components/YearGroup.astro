@@ -1,0 +1,15 @@
+---
+interface Props {
+  year: string | number;
+  compact?: boolean;
+}
+
+const { year, compact = false } = Astro.props;
+---
+
+<div class:list={['year-group', { 'year-group--compact': compact }]}>
+  <div class="year-group-marker">{year}</div>
+  <div class="year-group-items">
+    <slot />
+  </div>
+</div>

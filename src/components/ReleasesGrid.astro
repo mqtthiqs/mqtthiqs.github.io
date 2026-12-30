@@ -10,8 +10,8 @@ const releases = (await getCollection('releases')).sort(
 <div class="releases-grid">
   {
     releases.map((release) => (
-      <article class="release-card">
-        <a href={`/releases/${release.id}/`} class="release-link">
+      <article>
+        <a href={`/releases/${release.id}/`} class="card-link release-link">
           <div class="cover-wrap">
             <Image
               src={release.data.cover}

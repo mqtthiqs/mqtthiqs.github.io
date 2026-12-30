@@ -23,8 +23,6 @@ links:
     url: https://grm.tools/en/atelier.html
   - label: INA GRM
     url: https://inagrm.com/
-  - label: Development Diary
-    url: https://soundcloud.com/mqtthiqs/sets/grm-development-diary
 ---
 
 _GRM Tools Atelier_ is the latest evolution of INA GRM's research program initiated in the 1950s by Pierre Schaeffer, continuing the lineage of the _Morphophone_, _Phonogène_, _SYTER_, and the classic _GRM Tools_ plug-in suite with an entirely new codebase and architecture. Built for composers, sound designers, and experimental musicians, it unifies sound generation and transformation inside a single real-time, menu-free modular surface: processors (_Play_, _Gen_, _Band_, _Pitch_, _Time_ etc.) are chained freely and animated by modulators (_Agitation_, _Peak_, _Control_). Every parameter can be animated through Atelier's _polyadic modulation_ engine—where a single modulator generates an independent signal for each connected voice or target—while native multichannel processing scales effortlessly from stereo to 64+ speaker arrays, paired with per-module snapshots, smooth parameter morphing, controlled randomization, and an integrated 32-bit floating-point recorder.

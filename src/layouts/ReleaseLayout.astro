@@ -18,17 +18,17 @@ const formattedDate = formatDate(date);
 ---
 
 <Layout title={title}>
-  <div class="release-page">
-    <a href="/music/" class="pill-link release-back">← Music</a>
+  <div class="detail-page release-page">
+    <a href="/music/" class="pill-link detail-back">← Music</a>
 
-    <header class="release-header">
-      <div class="release-cover-frame">
-        <Image class="release-cover" src={cover} alt={title} width={640} />
+    <header class="detail-header release-header">
+      <div class="detail-media-box">
+        <Image class="detail-media" src={cover} alt={title} width={640} />
       </div>
 
-      <div class="release-meta">
+      <div class="detail-meta">
         <h1>{title}</h1>
-        <dl class="release-facts">
+        <dl class="detail-facts">
           <div>
             <dt>Label</dt>
             <dd>{label}</dd>
@@ -50,7 +50,6 @@ const formattedDate = formatDate(date);
                 src={`https://bandcamp.com/EmbeddedPlayer/album=${bandcamp}/size=small/bgcol=ffffff/linkcol=0077a8/artwork=none/transparent=true/`}
                 title={`Listen to ${title}`}
                 loading="lazy"
-                seamless
               />
             </div>
           )
@@ -58,7 +57,7 @@ const formattedDate = formatDate(date);
       </div>
     </header>
 
-    <div class="release-body">
+    <div class="detail-body release-body">
       <slot />
     </div>
   </div>

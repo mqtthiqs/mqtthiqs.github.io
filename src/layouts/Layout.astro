@@ -1,4 +1,5 @@
 ---
+import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/main.scss';
 
 interface Props {
@@ -42,14 +43,6 @@ const navItems = [
 ];
 
 const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
-
-const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/mqtthiqs' },
-  { label: 'YouTube', href: 'https://www.youtube.com/channel/UC7K02QcN3yUfxS_n08W-i4A' },
-  { label: 'Bandcamp', href: 'https://matthiaspuech.bandcamp.com/' },
-  { label: 'Instagram', href: 'https://www.instagram.com/mqtthiqs/' },
-  { label: 'Email', href: 'mailto:matthias.puech@gmail.com' },
-];
 ---
 
 <!doctype html>
@@ -74,7 +67,7 @@ const socialLinks = [
           <div class="rail-progress-bar" id="railProgress"></div>
         </div>
 
-        <header class="identity">
+        <header>
           <a href="/" class="site-name">Matthias Puech</a>
           <p class="site-roles">
             Composer · Researcher<br />
@@ -97,7 +90,7 @@ const socialLinks = [
                     style={`--item-color: ${item.color};`}
                     aria-current={item.active ? 'page' : undefined}
                   >
-                    <span class="nav-label">{item.label}</span>
+                    <span>{item.label}</span>
                     <span class="nav-key" aria-hidden="true">{item.key}</span>
                   </a>
                 </li>
@@ -107,25 +100,7 @@ const socialLinks = [
           <div class="mobile-nav-indicator" id="mobileNavIndicator" aria-hidden="true"></div>
         </nav>
 
-        <footer class="rail-footer">
-          <ul class="social-list">
-            {
-              socialLinks.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    class="pill-link"
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          <p class="copyright">&copy; 2026 Matthias Puech</p>
-        </footer>
+        <SiteFooter class="rail-footer" />
       </aside>
 
       <main class="stage">
@@ -133,25 +108,7 @@ const socialLinks = [
           <slot />
         </div>
 
-        <footer class="mobile-footer">
-          <ul class="social-list">
-            {
-              socialLinks.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    class="pill-link"
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          <p class="copyright">&copy; 2026 Matthias Puech</p>
-        </footer>
+        <SiteFooter class="mobile-footer" />
       </main>
     </div>
 
@@ -273,7 +230,6 @@ const socialLinks = [
         const match = navLinks.find((link) => link.dataset.key === e.key);
         if (match && !match.classList.contains('active')) {
           match.click();
-          window.location.href = match.href;
         }
       });
 
@@ -302,16 +258,8 @@ const socialLinks = [
 
       // Single-line links get true rounded pill ::after bars; wrapped links sweep line-by-line
       function classifyLinks() {
-        document.querySelectorAll<HTMLAnchorElement>('.content a').forEach((link) => {
-          if (
-            link.classList.contains('release-link') ||
-            link.classList.contains('instrument-card-link') ||
-            link.classList.contains('compilation-cover-link') ||
-            link.querySelector('img')
-          )
-            return;
-          const rects = link.getClientRects();
-          link.classList.toggle('multiline-link', rects.length > 1);
+        document.querySelectorAll<HTMLAnchorElement>('.content a:not(.card-link)').forEach((link) => {
+          link.classList.toggle('multiline-link', link.getClientRects().length > 1);
         });
       }
 
