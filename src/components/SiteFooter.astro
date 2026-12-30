@@ -1,5 +1,6 @@
 ---
 import { SITE, SOCIAL_LINKS } from '../data/site';
+import { externalLinkAttrs } from '../utils/links';
 
 interface Props {
   class: string;
@@ -14,12 +15,7 @@ const year = new Date().getFullYear();
     {
       SOCIAL_LINKS.map((link) => (
         <li>
-          <a
-            href={link.href}
-            class="pill-link"
-            target={link.href.startsWith('http') ? '_blank' : undefined}
-            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-          >
+          <a href={link.href} class="pill-link" {...externalLinkAttrs(link.href)}>
             {link.label}
           </a>
         </li>

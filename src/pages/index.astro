@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { SECTION_COLORS } from '../data/site';
 import { getSortedReleases } from '../utils/collections';
+import { externalLinkAttrs } from '../utils/links';
 /*
  * background-pine.jpg is baked from src/assets/images/background.jpg
  * via `node scripts/bake-landing-image.mjs` using these SVG filter parameters (sRGB):
@@ -114,8 +115,7 @@ const highlights = [
             href={item.href}
             class="landing-highlight card-link"
             style={`--item-color: ${item.color};`}
-            target={item.href.startsWith('http') ? '_blank' : undefined}
-            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            {...externalLinkAttrs(item.href)}
           >
             <span class="landing-highlight-label">{item.label}</span>
             <span class:list={['landing-highlight-title', { 'is-italic': item.italic }]}>

@@ -1,4 +1,6 @@
 ---
+import { externalLinkAttrs } from '../utils/links';
+
 interface Props {
   pub: string;
   url?: string;
@@ -14,7 +16,7 @@ const { pub, url, italic = true, kind, meta } = Astro.props;
   <div class="press-rev-pub">
     {
       url ? (
-        <a href={url}>{italic ? <em>{pub}</em> : pub}</a>
+        <a href={url} {...externalLinkAttrs(url)}>{italic ? <em>{pub}</em> : pub}</a>
       ) : italic ? (
         <em>{pub}</em>
       ) : (

@@ -1,9 +1,20 @@
 ---
-import { marked } from 'marked';
+import { Marked, Renderer } from 'marked';
 import Layout from '../layouts/Layout.astro';
 import YearGroup from '../components/YearGroup.astro';
 import { getSortedNews } from '../utils/collections';
 import { formatDate } from '../utils/dates';
+import { isExternalUrl } from '../utils/links';
+
+const newsMarked = new Marked({
+  renderer: {
+    link(token) {
+      const html = Renderer.prototype.link.call(this, token);
+      if (!isExternalUrl(token.href)) return html;
+      return html.replace('<a ', '<a target="_blank" rel="noopener noreferrer" ');
+    },
+  },
+});
 
 function smartypantsHtml(html: string): string {
   let prevEndedWithOpen = true;
@@ -56,8 +67,8 @@ const newsByYear = news.reduce((acc, post) => {
               </time>
             </div>
             <div class="news-body">
-              <h2 set:html={smartypantsHtml(marked.parseInline(post.data.title) as string)} />
-              <div set:html={smartypantsHtml(marked.parse(post.data.content) as string)} />
+              <h2 set:html={smartypantsHtml(newsMarked.parseInline(post.data.title) as string)} />
+              <div set:html={smartypantsHtml(newsMarked.parse(post.data.content) as string)} />
             </div>
           </article>
         ))}

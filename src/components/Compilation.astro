@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { externalLinkAttrs } from '../utils/links';
 
 interface Props {
   track: string;
@@ -26,7 +27,7 @@ if (!resolvedCover) {
 ---
 
 <article class="compilation-row">
-  <a href={url} class="card-link compilation-cover-link" aria-label={title}>
+  <a href={url} class="card-link compilation-cover-link" aria-label={title} {...externalLinkAttrs(url)}>
     <Image src={resolvedCover} alt={title} width={160} height={160} class="compilation-cover" />
   </a>
 
@@ -34,10 +35,10 @@ if (!resolvedCover) {
     <div class="compilation-heading">
       <span class="compilation-track">“{track}”</span>
       <span class="compilation-in">in</span>
-      <a href={url} class="compilation-title">{title}</a>
+      <a href={url} class="compilation-title" {...externalLinkAttrs(url)}>{title}</a>
     </div>
     <div class="compilation-meta">
-      {labelUrl ? <a href={labelUrl}>{label}</a> : <span>{label}</span>}
+      {labelUrl ? <a href={labelUrl} {...externalLinkAttrs(labelUrl)}>{label}</a> : <span>{label}</span>}
     </div>
   </div>
 
