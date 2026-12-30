@@ -1,18 +1,53 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { marked } from 'marked';
 import Layout from '../layouts/Layout.astro';
 import backgroundImg from '../assets/images/background.jpg';
+import { formatDate } from '../utils/dates';
+
+const latest = (await getCollection('news')).sort(
+  (a, b) =>
+    b.data.date.getTime() - a.data.date.getTime() ||
+    Number(a.id) - Number(b.id)
+)[0];
 ---
 
 <Layout>
-  <figure class="landing-figure">
-    <Image
-      src={backgroundImg}
-      alt="Windswept Mediterranean limestone hillside and pines"
-      width={1800}
-      class="landing-image"
-      loading="eager"
-      fetchpriority="high"
-    />
-  </figure>
+  <div class="landing">
+    <figure class="landing-figure">
+      <Image
+        src={backgroundImg}
+        alt="Windswept Mediterranean limestone hillside and pines"
+        width={1800}
+        class="landing-image"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+
+    <div class="landing-lead">
+      <p class="landing-statement">
+        Lead R&amp;D scientist at INA GRM in Paris, creator of
+        <a href="/instruments/grm-tools-atelier/" class="landing-tint-instruments"><em>GRM Tools Atelier</em></a> —
+        building electronic instruments and composing electroacoustic ecosystems.
+      </p>
+      <a href="/about/" class="landing-more pill-link">About &rarr;</a>
+    </div>
+
+    {
+      latest && (
+        <div class="landing-pulse">
+          <div class="landing-pulse-main">
+            <span class="landing-pulse-dot" aria-hidden="true" />
+            <time class="landing-pulse-date" datetime={latest.data.date.toISOString().slice(0, 10)}>
+              {formatDate(latest.data.date)}
+            </time>
+            <span class="landing-pulse-title" set:html={marked.parseInline(latest.data.title)} />
+          </div>
+          <a href="/news/" class="landing-all pill-link">All news &rarr;</a>
+        </div>
+      )
+    }
+  </div>
 </Layout>
