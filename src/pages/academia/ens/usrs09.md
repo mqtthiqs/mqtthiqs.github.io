@@ -14,7 +14,7 @@ STMN 1ère année
 ## Informations pratiques
 
 - _Horaire:_ mercredi 19 juin 2019 (9h-12h, 13h-17h) et jeudi 20 juin 2019 (9h-12h, 13h-17h)
-- _Emplacement:_ Salle ?, Enjmin, Angoulême
+- _Emplacement:_ Enjmin, Angoulême
 - _Évaluation:_ TP noté; examen commun
 
 ## Installation

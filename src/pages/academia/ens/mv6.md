@@ -33,7 +33,7 @@ Page du cours 2012-2013
 | Date | Résumé | Slides |
 | --- | --- | --- |
 | **31/01** | Introduction aux MV, notion de langage d'expressions (_Myrte_) et de code, interprétation | _pp._ 1-23 |
-| **07/02** | Notion de typage, Présentation et implémentation d'une machine à _a_-pile | _pp._ 23-27 |
+| **07/02** | Notion de typage, Présentation et implémentation d'une machine à pile | _pp._ 23-27 |
 | **14/02** | Compilation d'expressions, Notion d'assembleur, conception d'un code-octet | _pp._ 27-37 |
 | **21/02** | _(pas de cours)_ | |
 | **28/02** | [TP1 (PDF)](/academia/ens/tp1.pdf): machine à pile et compilation | |
