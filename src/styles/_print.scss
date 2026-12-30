@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Print Stylesheet
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  .rail,
+  .mobile-footer,
+  .skip-link,
+  .page-nav,
+  .detail-back,
+  .detail-pager,
+  .release-player,
+  .instrument-video-frame,
+  .portrait-zoom-badge,
+  .lightbox-dialog,
+  .landing-highlight-bar,
+  .instrument-card-bar,
+  .release-bar {
+    display: none !important;
+  }
+
+  .shell {
+    display: block;
+    max-width: none;
+    min-height: 0;
+  }
+
+  .stage,
+  [data-section='home'] .stage,
+  [data-section='about'] .stage {
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .shell a:not(.nav-link):not(.card-link):not(.site-name) {
+    color: inherit;
+    background-image: none;
+    padding-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: rgba(17, 17, 17, 0.3);
+    text-underline-offset: 2px;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .content {
+    h1,
+    h2,
+    h3 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      max-width: none;
+      orphans: 3;
+      widows: 3;
+    }
+
+    blockquote,
+    figure,
+    tr,
+    .news-row,
+    .compilation-row,
+    .press-work-band {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+
+  .year-group-marker,
+  .press-work-label {
+    position: static;
+  }
+
+  [data-section='about'] {
+    .about-layout {
+      grid-template-columns: minmax(0, 1fr) 180px;
+      gap: 28px;
+    }
+
+    .bio-short p,
+    .bio-long p {
+      color: #222222;
+      max-width: none;
+    }
+
+    .portrait-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+
+  .release-caption {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(16, 18, 17, 0.78) 0%, rgba(16, 18, 17, 0) 65%);
+  }
+}
