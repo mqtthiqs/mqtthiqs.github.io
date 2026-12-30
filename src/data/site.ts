@@ -7,12 +7,12 @@ export const SITE = {
 
 export const SECTION_COLORS = {
   home: '#3F5C45',
-  news: '#E03E1A',
-  about: '#0F8A5F',
+  news: '#D33715',
+  about: '#0D8259',
   music: '#0077A8',
   instruments: '#2E47D4',
   academia: '#9E2278',
-  press: '#D47200',
+  press: '#B35C00',
 } as const;
 
 export type SectionId = keyof typeof SECTION_COLORS;
