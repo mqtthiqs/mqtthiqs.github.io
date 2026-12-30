@@ -1,0 +1,29 @@
+@view-transition {
+  navigation: auto;
+}
+
+/* ==========================================================================
+   Tokens & Section Colors
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f7f7f5;
+  --ink: #191c1a;
+  --ink-muted: #606662;
+  --ink-subtle: #6c726e;
+  --rule: #eaeae6;
+  --rule-subtle: #f3f3ef;
+  --section-color: #d33715;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-section='home'],
+[data-section='page']        { --section-color: #3f5c45; }
+[data-section='news']        { --section-color: #d33715; }
+[data-section='about']       { --section-color: #0d8259; }
+[data-section='music']       { --section-color: #0077a8; }
+[data-section='instruments'] { --section-color: #2e47d4; }
+[data-section='academia']    { --section-color: #9e2278; }
+[data-section='press']       { --section-color: #b35c00; }

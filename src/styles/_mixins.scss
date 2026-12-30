@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Mixins
+   ========================================================================== */
+
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin section-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--section-color);
+}
+
+@mixin eyebrow-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--section-color);
+  line-height: 1.35;
+
+  .sep {
+    margin: 0 5px;
+    opacity: 0.45;
+  }
+}

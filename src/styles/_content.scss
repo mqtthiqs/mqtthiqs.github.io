@@ -1,0 +1,480 @@
+@use 'mixins' as *;
+
+/* ==========================================================================
+   Content Typography
+   ========================================================================== */
+
+.content {
+  h1 {
+    margin: 0 0 20px;
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  > h1:first-child:has(+ .page-nav) {
+    margin-bottom: 14px;
+  }
+
+  /* Optional subtitle paragraph directly below page title and above leading rule */
+  > h1:first-child + p:has(+ hr),
+  .course-content > h1:first-child + p:has(+ hr) {
+    margin: -10px 0 20px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--ink-muted);
+  }
+
+  > h1:first-child + .page-nav {
+    margin: 0 0 18px -8px;
+  }
+
+  > h1:first-child + hr,
+  > h1:first-child + p + hr,
+  > h1:first-child + .page-nav + hr,
+  .course-content > h1:first-child + hr,
+  .course-content > h1:first-child + p + hr {
+    margin: 0 0 34px;
+  }
+
+  h2,
+  h3 {
+    scroll-margin-top: 32px;
+  }
+
+  h2 {
+    @include section-label;
+    margin: 3.1rem 0 1.15rem;
+  }
+
+  > h1:first-child + h2,
+  > h1:first-child + .page-nav + h2,
+  hr + h2 {
+    margin-top: 0;
+  }
+
+  h3 {
+    margin: 2rem 0 0.75rem;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+
+  h2 + h3 {
+    margin-top: 0.25rem;
+  }
+
+  p {
+    margin: 0 0 1.05em;
+    max-width: 66ch;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 2.4rem 0 1.8rem;
+  }
+
+  blockquote {
+    position: relative;
+    margin: 0.75rem 0 1.75rem;
+    padding: 0.15rem 0 0.15rem 1.25rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--ink-muted);
+    max-width: 62ch;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--section-color);
+      opacity: 0.35;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1.25em;
+    padding: 0;
+  }
+
+  ul {
+    list-style: none;
+
+    li {
+      position: relative;
+      padding: 2.5px 0 2.5px 18px;
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 13.5px;
+        width: 7px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--section-color);
+        opacity: 0.65;
+      }
+    }
+
+    ul {
+      margin: 0.2rem 0 0;
+    }
+  }
+
+  ol {
+    padding-left: 1.4em;
+
+    li {
+      padding: 3px 0;
+    }
+  }
+
+  pre {
+    white-space: pre-wrap;
+    overflow-x: auto;
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--bg-soft);
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  code {
+    font-size: 0.92em;
+    background: var(--bg-soft);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+  }
+
+  abbr {
+    text-decoration: underline dotted var(--ink-muted);
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+
+  /* ========================================================================
+     Unified Ledger Tables (Music, Instruments, Press, Academia)
+     ======================================================================== */
+
+  table {
+    border-collapse: collapse;
+    margin: 0.5rem 0 1.5rem;
+    width: 100%;
+
+    thead {
+      @include sr-only;
+    }
+
+    td {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule-subtle);
+      text-align: left;
+      vertical-align: baseline;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td:first-child {
+      width: 104px;
+      padding-right: 16px;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+
+    td:nth-child(2) {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+
+      &:not(:last-child) {
+        padding-right: 16px;
+      }
+
+      small {
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+    }
+
+    td:nth-child(3) {
+      white-space: nowrap;
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+  }
+
+  /* Wide-key ledgers: Music Commissions (3-col) & Academia Scientific interests (2-col) */
+  #commissions + table,
+  #scientific-interests + table {
+    td {
+      vertical-align: top;
+    }
+
+    td:first-child {
+      width: 175px;
+      padding-right: 20px;
+      white-space: normal;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    td:nth-child(3) {
+      font-weight: 500;
+    }
+  }
+
+  /* Press Features: Date | Serif Outlet | Muted Description */
+  #features + table {
+    margin-top: 0.25rem;
+
+    td {
+      padding: 8px 0;
+    }
+
+    td:first-child {
+      width: 74px;
+      padding-right: 14px;
+      font-size: 12px;
+    }
+
+    td:nth-child(2) {
+      width: 195px;
+      padding-right: 14px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.32;
+
+      small {
+        font-family: var(--font-sans);
+        font-size: 11px;
+        color: var(--ink-subtle);
+      }
+    }
+
+    td:nth-child(3) {
+      white-space: normal;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+    }
+  }
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 2px;
+
+  .sep {
+    font-size: 11px;
+    color: var(--ink-subtle);
+    opacity: 0.45;
+    user-select: none;
+  }
+}
+
+.page-nav-item {
+  @include section-label;
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    color: var(--section-color);
+    background: color-mix(in srgb, var(--section-color) 10%, transparent);
+  }
+}
+
+/* ==========================================================================
+   Year-Grouped Streams (News, Teaching, Radio Plays)
+   ========================================================================== */
+
+.year-group {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+
+  &:not(:has(+ .year-group)) {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+h1 + .year-group,
+hr + .year-group,
+h2 + .year-group {
+  padding-top: 4px;
+}
+
+.year-group-marker {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  padding-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--section-color);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.year-group-items table {
+  margin: 0;
+
+  td {
+    padding: 7px 0;
+  }
+
+  tr:first-child td {
+    padding-top: 0;
+  }
+
+  tr:last-child td {
+    padding-bottom: 0;
+  }
+
+  td:first-child {
+    width: 72px;
+    padding-right: 14px;
+    font-size: 12px;
+  }
+
+  td:nth-child(2) {
+    padding-right: 14px;
+    line-height: 1.5;
+  }
+
+  td:nth-child(3) {
+    font-size: 12px;
+  }
+}
+
+/* Compact variant for Press Radio plays */
+.year-group--compact {
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+
+  .year-group-marker {
+    position: static;
+    font-size: 12.5px;
+    padding-top: 4px;
+  }
+
+  .year-group-items table {
+    td {
+      padding: 3.5px 0;
+      border-bottom: 0;
+    }
+
+    td:first-child {
+      width: 36px;
+      padding-right: 10px;
+      font-size: 11.5px;
+    }
+
+    td:nth-child(2) {
+      padding-right: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+
+      small {
+        font-size: 12.5px;
+      }
+    }
+  }
+}
+
+/* News entries inside YearGroup */
+.news-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid var(--rule-subtle);
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+.news-date {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-subtle);
+  padding-top: 5px;
+  align-self: start;
+}
+
+.content .news-body {
+  h2 {
+    margin: 0 0 4px;
+    font-family: var(--font-serif);
+    font-size: 19.5px;
+    font-weight: 400;
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.64;
+  }
+}

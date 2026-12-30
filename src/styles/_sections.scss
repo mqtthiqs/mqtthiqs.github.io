@@ -1,0 +1,402 @@
+@use 'mixins' as *;
+
+/* ==========================================================================
+   Music: Releases Grid & Compilations
+   ========================================================================== */
+
+.releases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 0 1.5rem;
+}
+
+.release-link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+
+    .cover-wrap img {
+      transform: scale(1.035);
+    }
+
+    .release-caption {
+      opacity: 1;
+    }
+
+    .release-title,
+    .release-sub {
+      transform: translateY(0);
+    }
+
+    .release-bar {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.cover-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-soft);
+  aspect-ratio: 1 / 1;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.release-caption {
+  position: absolute;
+  inset: 0;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  background: linear-gradient(
+    to top,
+    rgba(16, 18, 17, 0.84) 0%,
+    rgba(16, 18, 17, 0.42) 48%,
+    rgba(16, 18, 17, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 190ms ease;
+}
+
+.release-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.2;
+  color: #ffffff;
+  transform: translateY(5px);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.release-sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.78);
+  transform: translateY(5px);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.release-bar {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #3db8eb;
+  margin-top: 5px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: none) {
+  .release-caption {
+    opacity: 1;
+  }
+
+  .release-title,
+  .release-sub {
+    transform: none;
+  }
+}
+
+.compilation-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-subtle);
+
+  &:not(:has(+ .compilation-row)) {
+    border-bottom: 0;
+  }
+}
+
+.compilation-cover-link {
+  display: block;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+
+  &:hover .compilation-cover,
+  &:focus-visible .compilation-cover {
+    transform: scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--section-color);
+    outline-offset: 2px;
+  }
+}
+
+.compilation-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.compilation-main {
+  min-width: 0;
+}
+
+.compilation-heading {
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.compilation-track {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+.compilation-in {
+  margin: 0 5px;
+  font-size: 13px;
+  color: var(--ink-subtle);
+}
+
+.compilation-title {
+  font-weight: 500;
+}
+
+.compilation-meta {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+
+  a {
+    color: var(--ink-subtle);
+  }
+}
+
+.compilation-date {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Instruments Showcase & Grid
+   ========================================================================== */
+
+.instruments-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0 0 1.5rem;
+}
+
+.instruments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 26px;
+}
+
+.instrument-card-link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+
+    .instrument-thumb img {
+      transform: scale(1.03);
+    }
+
+    .instrument-card-title {
+      color: var(--section-color);
+    }
+
+    .instrument-card-bar {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.instrument-thumb {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  aspect-ratio: 4 / 3;
+  background: var(--bg-soft);
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.instrument-thumb--cover img {
+  object-fit: cover;
+}
+
+.instrument-thumb--contain {
+  background: #fafaf8;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(25, 28, 26, 0.12));
+  }
+}
+
+.instrument-card-body {
+  margin-top: 13px;
+}
+
+.instrument-card-eyebrow {
+  @include eyebrow-label;
+}
+
+.content .instrument-card-title {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color 160ms ease;
+}
+
+.instrument-card-bar {
+  display: block;
+  width: 26px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--section-color);
+  margin: 7px 0 8px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.content .instrument-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+  max-width: 60ch;
+}
+
+.instrument-card--featured {
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--rule);
+
+  .instrument-thumb {
+    aspect-ratio: 2 / 1;
+    background: #14171a;
+  }
+
+  .instrument-card-body {
+    margin-top: 16px;
+  }
+
+  .instrument-card-title {
+    font-size: clamp(25px, 3vw, 31px);
+  }
+
+  .instrument-card-desc {
+    font-size: 14.5px;
+    line-height: 1.62;
+    max-width: 66ch;
+  }
+}
+
+/* ==========================================================================
+   Press: Review Work Bands
+   ========================================================================== */
+
+.press-work-band {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+
+  &:not(:has(+ .press-work-band)) {
+    border-bottom: 0;
+  }
+}
+
+h2 + .press-work-band {
+  padding-top: 2px;
+}
+
+.press-work-label {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+}
+
+.press-work-span {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-subtle);
+}
+
+.press-work-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  align-content: start;
+}
+
+.press-rev-pub {
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.press-rev-kind {
+  font-size: 12px;
+  color: var(--section-color);
+}
+
+.press-rev-meta {
+  margin-top: 1px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-subtle);
+}

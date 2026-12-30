@@ -1,0 +1,399 @@
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  [data-section='about'] .about-layout {
+    grid-template-columns: minmax(0, 1fr) 224px;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    height: auto;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 20px 0;
+  }
+
+  .rail-progress,
+  .rail-footer,
+  .nav-indicator,
+  .nav-hover-indicator,
+  .nav-key {
+    display: none;
+  }
+
+  .site-roles {
+    margin-top: 4px;
+  }
+
+  .rail-nav {
+    margin: 10px -20px 0;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    ul {
+      display: flex;
+      gap: 20px;
+    }
+  }
+
+  .nav-link {
+    width: auto;
+    padding: 10px 0 12px;
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+
+  .mobile-nav-indicator {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--section-color);
+    opacity: 0;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease;
+  }
+
+  .stage {
+    padding: 28px 20px 48px;
+  }
+
+  .content {
+    h2,
+    h3 {
+      scroll-margin-top: 152px;
+    }
+  }
+
+  [data-section='home'] {
+    .stage {
+      min-height: 0;
+      padding: 28px 20px 48px;
+      justify-content: flex-start;
+    }
+
+    .content,
+    .landing {
+      flex: 0 0 auto;
+    }
+
+    .landing-plate {
+      margin: 0;
+      --crop-len: 6px;
+      --crop-gap: 3px;
+    }
+
+    .landing-lead {
+      margin: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .landing-highlights {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+  }
+
+  .mobile-footer {
+    display: block;
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Unified mobile ledger tables */
+  .content table {
+    display: block;
+
+    tbody {
+      display: block;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule-subtle);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &:not(:has(td:nth-child(3))) {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+    }
+
+    td {
+      display: block;
+      padding: 0;
+      border-bottom: 0;
+    }
+
+    td:first-child {
+      width: auto;
+      padding-right: 0;
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    td:nth-child(3) {
+      grid-column: 2;
+      grid-row: 1;
+      white-space: normal;
+    }
+
+    td:nth-child(2) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      padding-right: 0;
+    }
+  }
+
+  .content #commissions + table td:first-child,
+  .content #scientific-interests + table td:first-child {
+    width: auto;
+    padding-right: 0;
+  }
+
+  /* Press Features swaps outlet (left) and date (right) on row 1 */
+  .content #features + table {
+    td:first-child {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+    }
+
+    td:nth-child(2) {
+      width: auto;
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    td:nth-child(3) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+
+  /* Unified year-grouped streams */
+  .year-group {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .year-group-marker {
+    position: static;
+    padding-top: 0;
+  }
+
+  .year-group-items table tr {
+    padding: 8px 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .year-group--compact {
+    gap: 6px;
+    padding: 10px 0;
+
+    .year-group-items table {
+      tr {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 1px 10px;
+        padding: 4px 0;
+        border-bottom: 0;
+      }
+
+      td:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      td:nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+        text-align: left;
+      }
+    }
+  }
+
+  .news-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  /* About */
+  [data-section='about'] {
+    .stage {
+      padding-right: 20px;
+    }
+
+    .about-layout {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .about-aside {
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .portrait-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .portrait-item figcaption {
+      text-align: left;
+      font-size: 11px;
+    }
+
+    .portrait-zoom-badge {
+      opacity: 0.85;
+      transform: none;
+      width: 22px;
+      height: 22px;
+      right: 6px;
+      bottom: 6px;
+    }
+  }
+
+  .lightbox-inner {
+    padding: 56px 16px 48px;
+  }
+
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+
+  /* Music & Instruments */
+  .releases-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .compilation-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 4px 14px;
+    align-items: start;
+  }
+
+  .compilation-cover-link {
+    width: 52px;
+    height: 52px;
+    grid-row: 1 / span 2;
+  }
+
+  .compilation-date {
+    grid-column: 2;
+    font-size: 12px;
+  }
+
+  .instruments-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .instrument-card--featured .instrument-thumb {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Press Reviews */
+  .press-work-band {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .press-work-label {
+    position: static;
+  }
+
+  .press-work-items {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Detail Pages */
+  .detail-page {
+    .detail-header {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+
+      &:not(.detail-header--wide) {
+        .detail-media-box,
+        .instrument-media-frame {
+          max-width: 280px;
+        }
+      }
+    }
+
+    .detail-facts > div {
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .detail-page {
+    .detail-pager {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .detail-pager-link--next {
+      grid-column: 1;
+      align-items: flex-start;
+      text-align: left;
+
+      .detail-pager-bar {
+        transform-origin: left center;
+      }
+    }
+
+    .detail-pager-link--prev + .detail-pager-link--next {
+      padding-top: 18px;
+      border-top: 1px solid var(--rule-subtle);
+    }
+  }
+}

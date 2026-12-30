@@ -1,0 +1,141 @@
+@use 'mixins' as *;
+
+/* ==========================================================================
+   Base & Link Motif
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .lightbox-dialog[open] {
+    animation: none;
+  }
+}
+
+.skip-link {
+  @include sr-only;
+
+  &:focus {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 8px 14px;
+    overflow: visible;
+    clip: auto;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.66;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated rounded pill bar under links on hover */
+.shell a:not(.nav-link):not(.card-link):not(.site-name) {
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 3px;
+  background-image: linear-gradient(rgba(25, 28, 26, 0.1), rgba(25, 28, 26, 0.1));
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 1px);
+  background-size: 100% 1px;
+  transition: color 160ms ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--section-color);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition:
+      transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--section-color);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--section-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.shell a.pill-link {
+  display: inline-block;
+  background-image: none;
+  padding-bottom: 4px;
+}
+
+.shell a.multiline-link {
+  background-image:
+    linear-gradient(var(--section-color), var(--section-color)),
+    linear-gradient(rgba(25, 28, 26, 0.1), rgba(25, 28, 26, 0.1));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 calc(100% - 1px);
+  background-size: 0% 3px, 100% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    color 160ms ease,
+    background-size 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &::after {
+    display: none;
+  }
+
+  &:hover {
+    background-size: 100% 3px, 100% 1px;
+  }
+}
