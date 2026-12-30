@@ -1,24 +1,13 @@
 ---
 interface Props {
   year: string;
-  institution?: string;
-  institutionUrl?: string;
 }
 
-const { year, institution, institutionUrl } = Astro.props;
+const { year } = Astro.props;
 ---
 
 <div class="teaching-year">
-  <div class="teaching-year-marker">
-    <div class="teaching-year-label">{year}</div>
-    {
-      institution && (
-        <div class="teaching-year-inst">
-          {institutionUrl ? <a href={institutionUrl}>{institution}</a> : institution}
-        </div>
-      )
-    }
-  </div>
+  <div class="teaching-year-marker">{year}</div>
   <div class="teaching-year-items">
     <slot />
   </div>

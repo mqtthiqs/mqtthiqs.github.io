@@ -1486,7 +1486,7 @@ body {
 
   .teaching-year {
     display: grid;
-    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-columns: 96px minmax(0, 1fr);
     gap: 20px;
     padding: 18px 0;
     border-bottom: 1px solid var(--rule);
@@ -1506,22 +1506,12 @@ body {
     top: 24px;
     align-self: start;
     padding-top: 2px;
-  }
-
-  .teaching-year-label {
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.02em;
     color: var(--section-color);
     line-height: 1.35;
     white-space: nowrap;
-  }
-
-  .teaching-year-inst {
-    margin-top: 2px;
-    font-size: 12px;
-    line-height: 1.35;
-    color: var(--ink-subtle);
   }
 
   .teaching-year-items table {
@@ -2651,14 +2641,7 @@ body {
 
     .teaching-year-marker {
       position: static;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
       padding-top: 0;
-    }
-
-    .teaching-year-inst {
-      margin-top: 0;
     }
 
     .teaching-year-items table {
