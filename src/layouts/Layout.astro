@@ -1,15 +1,26 @@
 ---
+import type { MarkdownHeading } from 'astro';
+import PageNav from '../components/PageNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/main.scss';
 
 interface Props {
   title?: string;
+  pageNav?: boolean;
+  headings?: MarkdownHeading[];
   frontmatter?: {
     title?: string;
+    pageNav?: boolean;
   };
 }
 
 const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? '';
+const showPageNav = Astro.props.pageNav ?? Astro.props.frontmatter?.pageNav ?? false;
+const pageNavItems = showPageNav
+  ? (Astro.props.headings ?? [])
+      .filter((h) => h.depth === 2)
+      .map((h) => ({ label: h.text, href: `#${h.slug}` }))
+  : [];
 const pathname = Astro.url.pathname;
 
 const navItems = [
@@ -105,6 +116,15 @@ const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
 
       <main class="stage">
         <div class="content">
+          {
+            showPageNav && (
+              <>
+                <h1>{title}</h1>
+                {pageNavItems.length > 0 && <PageNav items={pageNavItems} />}
+                <hr />
+              </>
+            )
+          }
           <slot />
         </div>
 
