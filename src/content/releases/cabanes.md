@@ -18,6 +18,6 @@ Composed, recorded and mixed by Matthias Puech. Mastered by Antoine Richard. Cov
 3. Apparition
 4. Sur le Plancher des Vaches
 5. Silence!
-6. Double Balancier-Spiral a Différentiel
+6. Double Balancier-Spiral à Différentiel
 7. Plis et Failles
 8. Excusez du Beaucoup

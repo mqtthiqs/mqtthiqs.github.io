@@ -11,10 +11,10 @@ LP and DL available [from Hisolat Records](https://hisolat.bandcamp.com/album/th
 
 ## Tracklist
 
-1. Lament 07:22
-2. Make or Break 04:59
-3. The Moth Song (after Erstlaub, CURSED RELIC 01) 06:44
-4. Biome 05:28
+1. Lament
+2. Make or Break
+3. The Moth Song (after Erstlaub, CURSED RELIC 01)
+4. Biome
 
 ## Reviews
 

@@ -13,10 +13,10 @@ All music by Matthias Puech. Artwork by Richard Francés.
 
 ## Tracklist
 
-1. Spring 10:00
-2. Summer 10:00
-3. Fall 10:00
-4. Winter 10:00
+1. Spring
+2. Summer
+3. Fall
+4. Winter
 
 ## Reviews
 

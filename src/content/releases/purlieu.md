@@ -13,11 +13,11 @@ Written and composed by Matthias Puech. Original artwork by Jeremy Turner. Desig
 
 ## Tracklist
 
-1. Compte et Comptine pt.1 06:42
-2. Hurricane Season pt.5 06:26
-3. The Reservoir 04:42
-4. Pulsar 06:56
-5. Purlieu 21:48
+1. Compte et Comptine pt.1
+2. Hurricane Season pt.5
+3. The Reservoir
+4. Pulsar
+5. Purlieu
 
 ## Reviews
 
