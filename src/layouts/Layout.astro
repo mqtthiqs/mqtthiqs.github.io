@@ -61,7 +61,8 @@ const navItems = NAV_ITEMS.map((item) => ({
   active: item.matches(pathname),
 }));
 
-const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
+const activeSection =
+  navItems.find((item) => item.active)?.id ?? (pathname === '/' ? 'home' : 'page');
 ---
 
 <!doctype html>

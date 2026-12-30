@@ -19,7 +19,8 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-[data-section='home']        { --section-color: #3f5c45; }
+[data-section='home'],
+[data-section='page']        { --section-color: #3f5c45; }
 [data-section='news']        { --section-color: #e03e1a; }
 [data-section='about']       { --section-color: #0f8a5f; }
 [data-section='music']       { --section-color: #0077a8; }
