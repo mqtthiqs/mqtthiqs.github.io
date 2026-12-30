@@ -136,7 +136,7 @@ body {
 }
 
 /* Animated rounded pill bar under links on hover */
-.shell a:not(.nav-link):not(.card-link) {
+.shell a:not(.nav-link):not(.card-link):not(.site-name) {
   position: relative;
   color: var(--ink);
   text-decoration: none;
@@ -180,8 +180,7 @@ body {
   }
 }
 
-.shell a.pill-link,
-.shell a.site-name {
+.shell a.pill-link {
   display: inline-block;
   background-image: none;
   padding-bottom: 4px;
@@ -251,6 +250,7 @@ body {
 }
 
 .site-name {
+  display: inline-block;
   font-family: var(--font-serif);
   font-size: 26px;
   font-weight: 400;
@@ -258,10 +258,13 @@ body {
   letter-spacing: -0.015em;
   color: var(--ink);
   line-height: 1.15;
-}
+  text-decoration: none;
 
-.shell a.site-name:hover {
-  color: var(--ink);
+  &:focus-visible {
+    outline: 2px solid var(--section-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
 .site-roles {
