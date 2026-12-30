@@ -1,24 +1,36 @@
 ---
-import type { MarkdownHeading } from 'astro';
+import type { ImageMetadata, MarkdownHeading } from 'astro';
+import { getImage } from 'astro:assets';
 import PageNav from '../components/PageNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import defaultOgImage from '../assets/images/background-pine.jpg';
 import { NAV_ITEMS, SITE } from '../data/site';
 import '../styles/main.scss';
 
 interface Props {
   title?: string;
+  description?: string;
+  ogImage?: ImageMetadata;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
   lang?: string;
   pageNav?: boolean;
   headings?: MarkdownHeading[];
   frontmatter?: {
     title?: string;
+    description?: string;
     lang?: string;
     pageNav?: boolean;
   };
 }
 
 const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? '';
+const description =
+  Astro.props.description ?? Astro.props.frontmatter?.description ?? SITE.description;
 const lang = Astro.props.lang ?? Astro.props.frontmatter?.lang ?? 'en';
+const ogType = Astro.props.ogType ?? 'website';
+const noindex = Astro.props.noindex ?? false;
 const showPageNav = Astro.props.pageNav ?? Astro.props.frontmatter?.pageNav ?? false;
 const pageNavItems = showPageNav
   ? (Astro.props.headings ?? [])
@@ -26,6 +38,23 @@ const pageNavItems = showPageNav
       .map((h) => ({ label: h.text, href: `#${h.slug}` }))
   : [];
 const pathname = Astro.url.pathname;
+const pageTitle = title ? `${SITE.name} : ${title}` : SITE.name;
+const siteOrigin = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(pathname, siteOrigin).href;
+
+const ogSource = Astro.props.ogImage ?? defaultOgImage;
+const ogOptimized = await getImage({
+  src: ogSource,
+  width: Math.min(ogSource.width, 1200),
+  format: 'jpeg',
+  quality: 84,
+});
+const ogImageUrl = new URL(ogOptimized.src, siteOrigin).href;
+const ogImageWidth = ogOptimized.attributes.width;
+const ogImageHeight = ogOptimized.attributes.height;
+const ogImageAlt =
+  Astro.props.ogImageAlt ??
+  (title ? `${title} — ${SITE.name}` : 'Windswept Mediterranean limestone hillside and pines');
 
 const navItems = NAV_ITEMS.map((item) => ({
   ...item,
@@ -47,7 +76,22 @@ const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <title>{title ? `${SITE.name} : ${title}` : SITE.name}</title>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={ogImageUrl} />
+    {ogImageWidth && <meta property="og:image:width" content={String(ogImageWidth)} />}
+    {ogImageHeight && <meta property="og:image:height" content={String(ogImageHeight)} />}
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
   </head>
 
   <body>

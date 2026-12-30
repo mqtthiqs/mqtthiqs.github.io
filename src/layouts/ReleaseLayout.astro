@@ -20,9 +20,10 @@ interface Props {
 const { title, label, medium, date, cover, bandcamp, prev, next } = Astro.props;
 const formattedDate = formatDate(date);
 const bandcampLinkColor = SECTION_COLORS.music.slice(1).toLowerCase();
+const description = `${title} (${medium}) — released by ${label} on ${formattedDate}.`;
 ---
 
-<Layout title={title}>
+<Layout title={title} description={description} ogImage={cover} ogImageAlt={title}>
   <div class="detail-page release-page">
     <a href="/music/" class="pill-link detail-back">← Music</a>
 

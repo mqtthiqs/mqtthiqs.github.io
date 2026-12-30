@@ -1,6 +1,8 @@
 export const SITE = {
   name: 'Matthias Puech',
   email: 'matthias.puech@gmail.com',
+  description:
+    'Matthias Puech — composer, instrument designer, and researcher. R&D lead at INA GRM (GRM Tools Atelier), Eurorack designer, and electronic musician.',
 } as const;
 
 export const SECTION_COLORS = {

@@ -50,7 +50,7 @@ const {
 } = Astro.props;
 ---
 
-<Layout title={title}>
+<Layout title={title} description={summary} ogImage={image} ogImageAlt={imageAlt ?? title}>
   <div class="detail-page instrument-page">
     <a href="/instruments/" class="pill-link detail-back">← Instruments</a>
 

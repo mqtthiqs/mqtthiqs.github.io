@@ -9,9 +9,10 @@ interface Props {
 }
 
 const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? '';
+const description = title ? `Supports de cours et informations pratiques — ${title}.` : undefined;
 ---
 
-<Layout title={title} lang="fr">
+<Layout title={title} description={description} lang="fr">
   <div class="detail-page course-page">
     <a href="/academia/#teaching" class="pill-link detail-back">← Academia</a>
     <div class="course-content">
