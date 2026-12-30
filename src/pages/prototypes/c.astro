@@ -1,0 +1,596 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { marked } from 'marked';
+import Layout from '../../layouts/Layout.astro';
+import PrototypeBar from '../../components/PrototypeBar.astro';
+import backgroundImg from '../../assets/images/background.jpg';
+import portraitLiveImg from '../../assets/images/portrait-100ecs.jpg';
+import { formatDate } from '../../utils/dates';
+
+const [news, releases, instruments] = await Promise.all([
+  getCollection('news'),
+  getCollection('releases'),
+  getCollection('instruments'),
+]);
+
+const latestNews = news
+  .sort(
+    (a, b) =>
+      b.data.date.getTime() - a.data.date.getTime() ||
+      Number(a.id) - Number(b.id)
+  )
+  .slice(0, 3);
+
+const latestRelease = releases.sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+)[0];
+
+const featuredInstrument =
+  instruments.find((item) => item.data.featured) ??
+  instruments.sort((a, b) => a.data.order - b.data.order)[0];
+---
+
+<Layout title="Prototype C — Editorial + Signature">
+  <PrototypeBar active="c" />
+
+  <div class="proto-c">
+    <header class="c-header">
+      <h1 class="c-display">
+        Inventing instruments, composing electronic ecosystems.
+      </h1>
+      <p class="c-sub">
+        Lead R&amp;D scientist at <a href="https://inagrm.com/" class="tint-about">INA GRM</a> in Paris,
+        where the science of signals, the craft of instruments, and the writing of music form a single practice.
+      </p>
+    </header>
+
+    <div class="c-diptych" aria-label="Field landscape and live performance">
+      <figure class="c-diptych-frame c-diptych-main">
+        <Image
+          src={backgroundImg}
+          alt="Windswept Mediterranean limestone hillside and pines"
+          width={1400}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+      <figure class="c-diptych-frame c-diptych-side">
+        <Image
+          src={portraitLiveImg}
+          alt="Matthias Puech performing live with modular synthesizer"
+          width={760}
+          loading="eager"
+        />
+      </figure>
+    </div>
+
+    <div class="c-signal-band">
+      <canvas
+        id="phaseDivider"
+        class="c-signal-canvas"
+        height="34"
+        aria-hidden="true"
+      ></canvas>
+      <div class="c-listen-row">
+        <span class="c-listen-label">Listen</span>
+        <div class="c-listen-links">
+          {
+            latestRelease && (
+              <a href={`/releases/${latestRelease.id}/`} class="pill-link tint-music">
+                <em>{latestRelease.data.title}</em> ({latestRelease.data.label}, {latestRelease.data.date.getUTCFullYear()})
+              </a>
+            )
+          }
+          <span class="c-dot" aria-hidden="true">·</span>
+          <a
+            href="https://soundcloud.com/mqtthiqs/sets/grm-development-diary"
+            class="pill-link tint-instruments"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GRM Development Diary
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="c-pillars" aria-label="Areas of practice">
+      <a href="/music/" class="c-pillar card-link" style="--pillar-color: #0077a8;">
+        <span class="c-pillar-bar" aria-hidden="true"></span>
+        <span class="c-pillar-eyebrow">Music</span>
+        <h2 class="c-pillar-title">Electroacoustic &amp; live works</h2>
+        <p class="c-pillar-desc">
+          Albums on Hallow Ground, Hands in the Dark &amp; NAHAL; Radio France &amp; Louvre-Lens commissions.
+        </p>
+        {
+          latestRelease && (
+            <span class="c-pillar-foot">Latest: <em>{latestRelease.data.title}</em> &rarr;</span>
+          )
+        }
+      </a>
+
+      <a href="/instruments/" class="c-pillar card-link" style="--pillar-color: #2e47d4;">
+        <span class="c-pillar-bar" aria-hidden="true"></span>
+        <span class="c-pillar-eyebrow">Instruments</span>
+        <h2 class="c-pillar-title">Software &amp; modular hardware</h2>
+        <p class="c-pillar-desc">
+          <em>GRM Tools Atelier</em> at INA GRM, 4ms Eurorack modules, and open-source <em>Parasites</em> firmware.
+        </p>
+        {
+          featuredInstrument && (
+            <span class="c-pillar-foot">Featured: <em>{featuredInstrument.data.title}</em> &rarr;</span>
+          )
+        }
+      </a>
+
+      <a href="/academia/" class="c-pillar card-link" style="--pillar-color: #9e2278;">
+        <span class="c-pillar-bar" aria-hidden="true"></span>
+        <span class="c-pillar-eyebrow">Academia</span>
+        <h2 class="c-pillar-title">Logic, types &amp; DSP</h2>
+        <p class="c-pillar-desc">
+          PhD in theoretical computer science; formerly associate professor at Cnam Paris (Coq/Rocq, type theory).
+        </p>
+        <span class="c-pillar-foot">Papers, talks &amp; teaching &rarr;</span>
+      </a>
+    </section>
+
+    <section class="c-bottom" aria-label="Press and recent news">
+      <div class="c-quote-block">
+        <span class="c-block-eyebrow" style="color: #d47200;">Press</span>
+        <blockquote class="c-quote">
+          <p>&ldquo;It is rare for a piece of software to feel like a work of art, but here we are.&rdquo;</p>
+        </blockquote>
+        <p class="c-quote-cite">
+          <em>Sound On Sound</em> — 2026 Gear Of The Year, on <em>GRM Tools Atelier</em>
+          <a href="/press/" class="pill-link tint-press">More press &rarr;</a>
+        </p>
+      </div>
+
+      <div class="c-dispatch-block">
+        <div class="c-dispatch-head">
+          <span class="c-block-eyebrow" style="color: #e03e1a;">Latest</span>
+          <a href="/news/" class="pill-link tint-news">All news &rarr;</a>
+        </div>
+        <ol class="c-dispatch-list">
+          {
+            latestNews.map((item) => (
+              <li>
+                <time datetime={item.data.date.toISOString().slice(0, 10)}>
+                  {formatDate(item.data.date)}
+                </time>
+                <span set:html={marked.parseInline(item.data.title)} />
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const canvas = document.getElementById('phaseDivider') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0;
+    let height = 34;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let pointerInfluence = 0;
+    let targetInfluence = 0;
+
+    function resize() {
+      if (!canvas) return;
+      width = canvas.clientWidth;
+      height = 34;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.floor(height * dpr);
+    }
+
+    function draw(t: number) {
+      if (!ctx || width <= 0) return;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      pointerInfluence += (targetInfluence - pointerInfluence) * 0.04;
+
+      const waves = [
+        { freq: 0.0085, speed: 0.00028, amp: 5.5, phase: 0, alpha: 0.34, lw: 1.1 },
+        { freq: 0.0135, speed: 0.00019, amp: 4.0, phase: 1.8, alpha: 0.2, lw: 1.0 },
+        { freq: 0.0055, speed: 0.00013, amp: 6.5, phase: 3.4, alpha: 0.14, lw: 0.9 },
+      ];
+
+      const midY = height / 2;
+
+      for (const w of waves) {
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 3) {
+          const norm = x / width;
+          const envelope = Math.sin(norm * Math.PI);
+          const drift =
+            Math.sin(x * w.freq + t * w.speed + w.phase + pointerInfluence * 1.6) *
+            Math.cos(x * w.freq * 0.42 - t * w.speed * 0.65);
+          const y = midY + drift * w.amp * (0.25 + 0.75 * envelope);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(63, 92, 69, ${w.alpha})`;
+        ctx.lineWidth = w.lw;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        targetInfluence = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      },
+      { passive: true }
+    );
+
+    if (reducedMotion) {
+      draw(2400);
+    } else {
+      let raf = 0;
+      const tick = (now: number) => {
+        draw(now);
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(raf);
+        else raf = requestAnimationFrame(tick);
+      });
+    }
+  }
+</script>
+
+<style>
+  :global([data-section='home'] .stage) {
+    justify-content: flex-start;
+    max-width: 940px;
+    padding: 36px 56px 88px 64px;
+  }
+
+  .proto-c {
+    animation: gentle-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes gentle-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proto-c {
+      animation: none;
+    }
+  }
+
+  .c-header {
+    margin-bottom: 26px;
+  }
+
+  .c-display {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(27px, 3.2vw, 36px);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 1.14;
+    color: var(--ink);
+  }
+
+  .c-sub {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+
+  .tint-about {
+    --section-color: #0f8a5f;
+  }
+  .tint-music {
+    --section-color: #0077a8;
+  }
+  .tint-instruments {
+    --section-color: #2e47d4;
+  }
+  .tint-press {
+    --section-color: #d47200;
+  }
+  .tint-news {
+    --section-color: #e03e1a;
+  }
+
+  .c-diptych {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .c-diptych-frame {
+    margin: 0;
+    overflow: hidden;
+    background: #161917;
+    aspect-ratio: 16 / 10;
+  }
+
+  .c-diptych-side {
+    aspect-ratio: auto;
+  }
+
+  .c-diptych-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .c-diptych-side img {
+    object-position: center 22%;
+  }
+
+  .c-signal-band {
+    margin-top: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .c-signal-canvas {
+    width: 100%;
+    height: 34px;
+    display: block;
+  }
+
+  .c-listen-row {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 16px;
+    font-size: 13px;
+  }
+
+  .c-listen-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--section-color);
+  }
+
+  .c-listen-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    color: var(--ink-muted);
+  }
+
+  .c-listen-links a {
+    color: var(--ink);
+  }
+
+  .c-dot {
+    color: var(--ink-subtle);
+    opacity: 0.5;
+  }
+
+  .c-pillars {
+    margin-top: 30px;
+    padding-bottom: 34px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .c-pillar {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    padding-top: 2px;
+  }
+
+  .c-pillar-bar {
+    display: block;
+    width: 24px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--pillar-color);
+    margin-bottom: 12px;
+    transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .c-pillar:hover .c-pillar-bar,
+  .c-pillar:focus-visible .c-pillar-bar {
+    width: 48px;
+  }
+
+  .c-pillar:hover .c-pillar-title,
+  .c-pillar:focus-visible .c-pillar-title {
+    color: var(--pillar-color);
+  }
+
+  .c-pillar-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pillar-color);
+  }
+
+  .c-pillar-title {
+    margin: 5px 0 7px;
+    font-family: var(--font-serif);
+    font-size: 19.5px;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.24;
+    color: var(--ink);
+    transition: color 160ms ease;
+  }
+
+  .c-pillar-desc {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+
+  .c-pillar-foot {
+    margin-top: auto;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .c-bottom {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 38px;
+    align-items: start;
+  }
+
+  .c-block-eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .c-quote {
+    margin: 0 0 10px;
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid #d47200;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .c-quote p {
+    margin: 0;
+  }
+
+  .c-quote-cite {
+    margin: 0;
+    padding-left: 19px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .c-quote-cite a {
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .c-dispatch-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .c-dispatch-head .c-block-eyebrow {
+    margin-bottom: 0;
+  }
+
+  .c-dispatch-head a {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .c-dispatch-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    --section-color: #e03e1a;
+  }
+
+  .c-dispatch-list li {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-top: 1px solid var(--rule-subtle);
+  }
+
+  .c-dispatch-list li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .c-dispatch-list time {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-subtle);
+    white-space: nowrap;
+  }
+
+  .c-dispatch-list span {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    :global([data-section='home'] .stage) {
+      padding: 24px 20px 48px;
+    }
+
+    .c-diptych {
+      grid-template-columns: 1fr;
+    }
+
+    .c-diptych-side {
+      aspect-ratio: 16 / 10;
+    }
+
+    .c-pillars {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .c-bottom {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .c-dispatch-list li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

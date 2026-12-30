@@ -1,0 +1,46 @@
+---
+export interface PagerItem {
+  href: string;
+  title: string;
+  meta?: string;
+}
+
+interface Props {
+  prev?: PagerItem | null;
+  next?: PagerItem | null;
+  prevLabel?: string;
+  nextLabel?: string;
+  ariaLabel?: string;
+}
+
+const {
+  prev,
+  next,
+  prevLabel = 'Previous',
+  nextLabel = 'Next',
+  ariaLabel = 'Sibling navigation',
+} = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav class="detail-pager" aria-label={ariaLabel}>
+      {prev && (
+        <a href={prev.href} class="card-link detail-pager-link detail-pager-link--prev">
+          <span class="detail-pager-dir">← {prevLabel}</span>
+          <span class="detail-pager-title">{prev.title}</span>
+          {prev.meta && <span class="detail-pager-meta">{prev.meta}</span>}
+          <span class="detail-pager-bar" aria-hidden="true" />
+        </a>
+      )}
+      {next && (
+        <a href={next.href} class="card-link detail-pager-link detail-pager-link--next">
+          <span class="detail-pager-dir">{nextLabel} →</span>
+          <span class="detail-pager-title">{next.title}</span>
+          {next.meta && <span class="detail-pager-meta">{next.meta}</span>}
+          <span class="detail-pager-bar" aria-hidden="true" />
+        </a>
+      )}
+    </nav>
+  )
+}

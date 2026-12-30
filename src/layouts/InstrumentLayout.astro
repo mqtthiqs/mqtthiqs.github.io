@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Layout from './Layout.astro';
+import DetailPager, { type PagerItem } from '../components/DetailPager.astro';
 
 interface InstrumentLink {
   label: string;
@@ -24,6 +25,8 @@ interface Props {
   imageCredit?: string;
   specs?: string[];
   links?: InstrumentLink[];
+  prev?: PagerItem | null;
+  next?: PagerItem | null;
 }
 
 const {
@@ -42,6 +45,8 @@ const {
   imageCredit,
   specs = [],
   links = [],
+  prev,
+  next,
 } = Astro.props;
 ---
 
@@ -121,5 +126,13 @@ const {
     <div class="detail-body">
       <slot />
     </div>
+
+    <DetailPager
+      prev={prev}
+      next={next}
+      prevLabel="Previous"
+      nextLabel="Next"
+      ariaLabel="Other instruments"
+    />
   </div>
 </Layout>

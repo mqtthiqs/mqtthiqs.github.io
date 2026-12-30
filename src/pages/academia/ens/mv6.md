@@ -1,5 +1,5 @@
 ---
-layout: ../../../layouts/Layout.astro
+layout: ../../../layouts/CourseLayout.astro
 title: "MV6 2013 - Enseignement"
 ---
 

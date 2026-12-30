@@ -1,0 +1,21 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title?: string;
+  frontmatter?: {
+    title?: string;
+  };
+}
+
+const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? '';
+---
+
+<Layout title={title}>
+  <div class="detail-page course-page">
+    <a href="/academia/#teaching" class="pill-link detail-back">← Academia</a>
+    <div class="course-content">
+      <slot />
+    </div>
+  </div>
+</Layout>

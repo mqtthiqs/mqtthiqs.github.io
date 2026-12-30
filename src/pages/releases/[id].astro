@@ -3,14 +3,38 @@ import { getCollection, render } from 'astro:content';
 import ReleaseLayout from '../../layouts/ReleaseLayout.astro';
 
 export async function getStaticPaths() {
-  const releases = await getCollection('releases');
-  return releases.map((release) => ({
-    params: { id: release.id },
-    props: { release },
-  }));
+  const releases = (await getCollection('releases')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+
+  return releases.map((release, index) => {
+    const prevRelease = index > 0 ? releases[index - 1] : null;
+    const nextRelease = index < releases.length - 1 ? releases[index + 1] : null;
+
+    return {
+      params: { id: release.id },
+      props: {
+        release,
+        prev: prevRelease
+          ? {
+              href: `/releases/${prevRelease.id}/`,
+              title: prevRelease.data.title,
+              meta: `${prevRelease.data.label} · ${prevRelease.data.date.getUTCFullYear()}`,
+            }
+          : null,
+        next: nextRelease
+          ? {
+              href: `/releases/${nextRelease.id}/`,
+              title: nextRelease.data.title,
+              meta: `${nextRelease.data.label} · ${nextRelease.data.date.getUTCFullYear()}`,
+            }
+          : null,
+      },
+    };
+  });
 }
 
-const { release } = Astro.props;
+const { release, prev, next } = Astro.props;
 const { Content } = await render(release);
 ---
 
@@ -21,6 +45,8 @@ const { Content } = await render(release);
   date={release.data.date}
   cover={release.data.cover}
   bandcamp={release.data.bandcamp}
+  prev={prev}
+  next={next}
 >
   <Content />
 </ReleaseLayout>

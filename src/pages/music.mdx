@@ -5,8 +5,19 @@ title: Music
 
 import ReleasesGrid from "../components/ReleasesGrid.astro";
 import Compilation from "../components/Compilation.astro";
+import PageNav from "../components/PageNav.astro";
 
 # Music
+
+<PageNav
+  items={[
+    { label: "Releases", href: "#releases" },
+    { label: "Commissions", href: "#commissions" },
+    { label: "Live performances", href: "#live-performances" },
+    { label: "Compilations", href: "#compilations" },
+    { label: "DJ Work", href: "#dj-work" },
+  ]}
+/>
 
 ---
 

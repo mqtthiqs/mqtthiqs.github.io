@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Layout from './Layout.astro';
+import DetailPager, { type PagerItem } from '../components/DetailPager.astro';
 import { formatDate } from '../utils/dates';
 
 interface Props {
@@ -11,9 +12,11 @@ interface Props {
   date: Date;
   cover: ImageMetadata;
   bandcamp?: string | number;
+  prev?: PagerItem | null;
+  next?: PagerItem | null;
 }
 
-const { title, label, medium, date, cover, bandcamp } = Astro.props;
+const { title, label, medium, date, cover, bandcamp, prev, next } = Astro.props;
 const formattedDate = formatDate(date);
 ---
 
@@ -60,5 +63,13 @@ const formattedDate = formatDate(date);
     <div class="detail-body release-body">
       <slot />
     </div>
+
+    <DetailPager
+      prev={prev}
+      next={next}
+      prevLabel="Newer"
+      nextLabel="Older"
+      ariaLabel="Other releases"
+    />
   </div>
 </Layout>

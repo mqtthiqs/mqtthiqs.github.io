@@ -3,14 +3,38 @@ import { getCollection, render } from 'astro:content';
 import InstrumentLayout from '../../layouts/InstrumentLayout.astro';
 
 export async function getStaticPaths() {
-  const instruments = await getCollection('instruments');
-  return instruments.map((instrument) => ({
-    params: { id: instrument.id },
-    props: { instrument },
-  }));
+  const instruments = (await getCollection('instruments')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return instruments.map((instrument, index) => {
+    const prevInstrument = index > 0 ? instruments[index - 1] : null;
+    const nextInstrument = index < instruments.length - 1 ? instruments[index + 1] : null;
+
+    return {
+      params: { id: instrument.id },
+      props: {
+        instrument,
+        prev: prevInstrument
+          ? {
+              href: `/instruments/${prevInstrument.id}/`,
+              title: prevInstrument.data.title,
+              meta: `${prevInstrument.data.maker} · ${prevInstrument.data.years}`,
+            }
+          : null,
+        next: nextInstrument
+          ? {
+              href: `/instruments/${nextInstrument.id}/`,
+              title: nextInstrument.data.title,
+              meta: `${nextInstrument.data.maker} · ${nextInstrument.data.years}`,
+            }
+          : null,
+      },
+    };
+  });
 }
 
-const { instrument } = Astro.props;
+const { instrument, prev, next } = Astro.props;
 const { Content } = await render(instrument);
 ---
 
@@ -30,6 +54,8 @@ const { Content } = await render(instrument);
   imageCredit={instrument.data.imageCredit}
   specs={instrument.data.specs}
   links={instrument.data.links}
+  prev={prev}
+  next={next}
 >
   <Content />
 </InstrumentLayout>

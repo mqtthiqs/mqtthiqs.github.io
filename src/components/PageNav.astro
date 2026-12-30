@@ -1,0 +1,24 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  items: NavItem[];
+  label?: string;
+}
+
+const { items, label = 'On this page' } = Astro.props;
+---
+
+<nav class="page-nav" aria-label={label}>
+  {
+    items.map((item, index) => (
+      <>
+        {index > 0 && <span class="sep" aria-hidden="true">·</span>}
+        <a href={item.href} class="pill-link">{item.label}</a>
+      </>
+    ))
+  }
+</nav>
