@@ -4,9 +4,10 @@ title: About
 ---
 
 import PortraitGallery from '../components/PortraitGallery.astro';
+import portraitStudio from '../assets/images/portrait-studio.JPEG';
 import portrait100ecs from '../assets/images/portrait-100ecs.jpg';
-import portraitModulaire from '../assets/images/portrait-modulaire.jpg';
-import portrait2 from '../assets/images/portrait2.jpg';
+import portraitBraga1 from '../assets/images/portrait-braga1.JPEG';
+import portraitBraga2 from '../assets/images/portrait-braga2.JPEG';
 
 # About
 
@@ -52,19 +53,24 @@ This formal, systemic approach to sound and software grows directly out of his c
       <PortraitGallery
         items={[
           {
+            src: portraitStudio,
+            alt: 'Matthias Puech in his studio',
+            credit: 'Photo: Elise Al Kayar',
+          },
+          {
             src: portrait100ecs,
-            alt: 'Matthias Puech performing live with modular synthesizer',
+            alt: 'Matthias Puech performing with modular synthesizer',
             credit: 'Photo: Nils Maisonneuve',
           },
           {
-            src: portraitModulaire,
-            alt: 'Matthias Puech with modular synthesizer',
-            credit: 'Photo: Nils Maisonneuve',
-          },
-          {
-            src: portrait2,
+            src: portraitBraga1,
             alt: 'Matthias Puech live performance',
-            credit: 'Photo: jjgfree',
+            credit: 'Photo: Hugo Sousa / gnration',
+          },
+          {
+            src: portraitBraga2,
+            alt: 'Matthias Puech live performance',
+            credit: 'Photo: Hugo Sousa / gnration',
           },
         ]}
       />
