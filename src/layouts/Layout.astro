@@ -2,19 +2,23 @@
 import type { MarkdownHeading } from 'astro';
 import PageNav from '../components/PageNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { NAV_ITEMS, SITE } from '../data/site';
 import '../styles/main.scss';
 
 interface Props {
   title?: string;
+  lang?: string;
   pageNav?: boolean;
   headings?: MarkdownHeading[];
   frontmatter?: {
     title?: string;
+    lang?: string;
     pageNav?: boolean;
   };
 }
 
 const title = Astro.props.title ?? Astro.props.frontmatter?.title ?? '';
+const lang = Astro.props.lang ?? Astro.props.frontmatter?.lang ?? 'en';
 const showPageNav = Astro.props.pageNav ?? Astro.props.frontmatter?.pageNav ?? false;
 const pageNavItems = showPageNav
   ? (Astro.props.headings ?? [])
@@ -23,41 +27,16 @@ const pageNavItems = showPageNav
   : [];
 const pathname = Astro.url.pathname;
 
-const navItems = [
-  { id: 'news', href: '/news/', label: 'News', key: '1', color: '#E03E1A', active: pathname.startsWith('/news') },
-  { id: 'about', href: '/about/', label: 'About', key: '2', color: '#0F8A5F', active: pathname.startsWith('/about') },
-  {
-    id: 'music',
-    href: '/music/',
-    label: 'Music',
-    key: '3',
-    color: '#0077A8',
-    active: pathname.startsWith('/music') || pathname.startsWith('/releases'),
-  },
-  {
-    id: 'instruments',
-    href: '/instruments/',
-    label: 'Instruments',
-    key: '4',
-    color: '#2E47D4',
-    active: pathname.startsWith('/instruments'),
-  },
-  {
-    id: 'academia',
-    href: '/academia/',
-    label: 'Academia',
-    key: '5',
-    color: '#9E2278',
-    active: pathname.startsWith('/academia'),
-  },
-  { id: 'press', href: '/press/', label: 'Press', key: '6', color: '#D47200', active: pathname.startsWith('/press') },
-];
+const navItems = NAV_ITEMS.map((item) => ({
+  ...item,
+  active: item.matches(pathname),
+}));
 
 const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
 ---
 
 <!doctype html>
-<html lang="en" data-section={activeSection}>
+<html lang={lang} data-section={activeSection}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -68,10 +47,11 @@ const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <title>{title ? `Matthias Puech : ${title}` : 'Matthias Puech'}</title>
+    <title>{title ? `${SITE.name} : ${title}` : SITE.name}</title>
   </head>
 
   <body>
+    <a href="#main-content" class="skip-link card-link">Skip to content</a>
     <div class="shell">
       <aside class="rail">
         <div class="rail-progress" aria-hidden="true">
@@ -114,7 +94,7 @@ const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
         <SiteFooter class="rail-footer" />
       </aside>
 
-      <main class="stage">
+      <main class="stage" id="main-content">
         <div class="content">
           {
             showPageNav && (
@@ -194,6 +174,10 @@ const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
           } catch {}
           return;
         }
+        if (railNav && railNav.scrollWidth > railNav.clientWidth) {
+          activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+
         const target = getTargetMetrics(activeLink);
         if (!target) return;
 
@@ -243,12 +227,13 @@ const activeSection = navItems.find((item) => item.active)?.id ?? 'home';
 
       // Keyboard 1-6 navigation
       window.addEventListener('keydown', (e) => {
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
         if (document.querySelector('dialog[open]')) return;
-        const tag = (e.target as HTMLElement)?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const targetEl = e.target as HTMLElement | null;
+        const tag = targetEl?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || targetEl?.isContentEditable) return;
         const match = navLinks.find((link) => link.dataset.key === e.key);
-        if (match && !match.classList.contains('active')) {
+        if (match && window.location.pathname !== match.getAttribute('href')) {
           match.click();
         }
       });

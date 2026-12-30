@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { SECTION_COLORS } from '../data/site';
+import { getSortedReleases } from '../utils/collections';
 /*
  * background-pine.jpg is baked from src/assets/images/background.jpg
  * via `node scripts/bake-landing-image.mjs` using these SVG filter parameters (sRGB):
@@ -19,9 +20,7 @@ import Layout from '../layouts/Layout.astro';
  */
 import backgroundImg from '../assets/images/background-pine.jpg';
 
-const latestRelease = (await getCollection('releases')).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
-)[0];
+const latestRelease = (await getSortedReleases())[0];
 
 const highlights = [
   {
@@ -29,14 +28,14 @@ const highlights = [
     title: 'GRM Tools Atelier',
     italic: true,
     href: '/instruments/grm-tools-atelier/',
-    color: '#2e47d4',
+    color: SECTION_COLORS.instruments,
   },
   {
     label: 'Hardware',
     title: 'Ensemble Oscillator',
     italic: true,
     href: '/instruments/ensemble-oscillator/',
-    color: '#2e47d4',
+    color: SECTION_COLORS.instruments,
   },
   ...(latestRelease
     ? [
@@ -45,7 +44,7 @@ const highlights = [
           title: latestRelease.data.title,
           italic: true,
           href: `/releases/${latestRelease.id}/`,
-          color: '#0077a8',
+          color: SECTION_COLORS.music,
         },
       ]
     : []),
@@ -54,7 +53,7 @@ const highlights = [
     title: '4ms Podcast',
     italic: true,
     href: 'https://www.youtube.com/watch?v=unhspriyUZE',
-    color: '#d47200',
+    color: SECTION_COLORS.press,
   },
 ];
 ---
@@ -102,7 +101,7 @@ const highlights = [
     </div>
 
     <div class="landing-lead">
-      <p class="landing-statement">Inventing music, composing instruments.</p>
+      <h1 class="landing-statement">Inventing music, composing instruments.</h1>
       <a href="/about/" class="landing-more pill-link">About &rarr;</a>
     </div>
 

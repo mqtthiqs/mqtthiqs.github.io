@@ -1,15 +1,33 @@
 ---
-import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import Layout from '../layouts/Layout.astro';
 import YearGroup from '../components/YearGroup.astro';
+import { getSortedNews } from '../utils/collections';
 import { formatDate } from '../utils/dates';
 
-const news = (await getCollection('news')).sort(
-  (a, b) =>
-    b.data.date.getTime() - a.data.date.getTime() ||
-    Number(a.id) - Number(b.id)
-);
+function smartypantsHtml(html: string): string {
+  let prevEndedWithOpen = true;
+  return html.replace(/(<[^>]+>)|([^<]+)/g, (_match, tag?: string, text?: string) => {
+    if (tag) {
+      prevEndedWithOpen = !tag.startsWith('</');
+      return tag;
+    }
+    const raw = text ?? '';
+    const converted = raw
+      .replace(/(&quot;|")/g, (_q, _g, offset: number) => {
+        const prev = offset === 0 ? (prevEndedWithOpen ? ' ' : 'x') : raw[offset - 1];
+        return /[\s(\[—–]/.test(prev) ? '“' : '”';
+      })
+      .replace(/(&#39;|')/g, (_q, _g, offset: number) => {
+        const prev = offset === 0 ? (prevEndedWithOpen ? ' ' : 'x') : raw[offset - 1];
+        return /[\s(\[—–]/.test(prev) ? '‘' : '’';
+      });
+    prevEndedWithOpen = /[\s(\[—–]$/.test(raw);
+    return converted;
+  });
+}
+
+const news = await getSortedNews();
 
 const newsByYear = news.reduce((acc, post) => {
   const year = post.data.date.getUTCFullYear();
@@ -35,8 +53,8 @@ const newsByYear = news.reduce((acc, post) => {
               </time>
             </div>
             <div class="news-body">
-              <h2 set:html={marked.parseInline(post.data.title)} />
-              <div set:html={marked.parse(post.data.content)} />
+              <h2 set:html={smartypantsHtml(marked.parseInline(post.data.title) as string)} />
+              <div set:html={smartypantsHtml(marked.parse(post.data.content) as string)} />
             </div>
           </article>
         ))}

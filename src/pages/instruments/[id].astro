@@ -1,11 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import InstrumentLayout from '../../layouts/InstrumentLayout.astro';
+import { getSortedInstruments } from '../../utils/collections';
 
 export async function getStaticPaths() {
-  const instruments = (await getCollection('instruments')).sort(
-    (a, b) => a.data.order - b.data.order
-  );
+  const instruments = await getSortedInstruments();
 
   return instruments.map((instrument, index) => {
     const prevInstrument = index > 0 ? instruments[index - 1] : null;

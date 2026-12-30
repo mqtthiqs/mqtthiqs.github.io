@@ -20,11 +20,14 @@ const coverModules = import.meta.glob<{ default: ImageMetadata }>(
 );
 
 const resolvedCover = coverModules[`../assets/compilations/${cover}`]?.default;
+if (!resolvedCover) {
+  throw new Error(`Compilation cover not found: src/assets/compilations/${cover}`);
+}
 ---
 
 <article class="compilation-row">
   <a href={url} class="card-link compilation-cover-link" aria-label={title}>
-    {resolvedCover && <Image src={resolvedCover} alt={title} width={160} height={160} class="compilation-cover" />}
+    <Image src={resolvedCover} alt={title} width={160} height={160} class="compilation-cover" />
   </a>
 
   <div class="compilation-main">

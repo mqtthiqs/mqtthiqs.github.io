@@ -1,10 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getSortedInstruments } from '../utils/collections';
 
-const allInstruments = (await getCollection('instruments')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const allInstruments = await getSortedInstruments();
 
 const featured = allInstruments.find((item) => item.data.featured);
 const others = allInstruments.filter((item) => item !== featured);
@@ -31,7 +29,7 @@ const others = allInstruments.filter((item) => item !== featured);
               <span class="sep" aria-hidden="true">·</span>
               <span>{featured.data.years}</span>
             </div>
-            <h2 class="instrument-card-title">{featured.data.title}</h2>
+            <h3 class="instrument-card-title">{featured.data.title}</h3>
             <span class="instrument-card-bar" aria-hidden="true" />
             <p class="instrument-card-desc">{featured.data.summary}</p>
           </div>
@@ -58,7 +56,7 @@ const others = allInstruments.filter((item) => item !== featured);
                 <span class="sep" aria-hidden="true">·</span>
                 <span>{item.data.years}</span>
               </div>
-              <h2 class="instrument-card-title">{item.data.title}</h2>
+              <h3 class="instrument-card-title">{item.data.title}</h3>
               <span class="instrument-card-bar" aria-hidden="true" />
               <p class="instrument-card-desc">{item.data.summary}</p>
             </div>

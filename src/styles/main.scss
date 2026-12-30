@@ -86,6 +86,40 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .lightbox-dialog[open] {
+    animation: none;
+  }
+}
+
+.skip-link {
+  @include sr-only;
+
+  &:focus {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 8px 14px;
+    overflow: visible;
+    clip: auto;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
 }
 
 html,
@@ -130,12 +164,19 @@ body {
     pointer-events: none;
   }
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     color: var(--section-color);
 
     &::after {
       transform: scaleX(1);
     }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--section-color);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
@@ -288,13 +329,20 @@ body {
   color: var(--ink-muted);
   transition: color 150ms ease;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     color: var(--item-color);
 
     .nav-key {
       color: var(--item-color);
       opacity: 0.8;
     }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--item-color);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   &.active {
@@ -595,6 +643,7 @@ body {
     margin: 0;
     max-width: none;
     font-family: var(--font-serif);
+    font-weight: 400;
     font-style: italic;
     font-size: clamp(22px, 2.5vw, 28px);
     letter-spacing: -0.015em;
@@ -1628,8 +1677,14 @@ h2 + .year-group {
   border: 1px solid var(--rule);
   text-decoration: none;
 
-  &:hover .compilation-cover {
+  &:hover .compilation-cover,
+  &:focus-visible .compilation-cover {
     transform: scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--section-color);
+    outline-offset: 2px;
   }
 }
 
@@ -2270,7 +2325,12 @@ h2 + .press-work-band {
     margin: 10px -20px 0;
     padding: 0 20px;
     overflow-x: auto;
+    scrollbar-width: none;
     position: relative;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
     ul {
       display: flex;
@@ -2307,7 +2367,7 @@ h2 + .press-work-band {
   .content {
     h2,
     h3 {
-      scroll-margin-top: 124px;
+      scroll-margin-top: 152px;
     }
   }
 
@@ -2501,8 +2561,8 @@ h2 + .press-work-band {
 
     .portrait-gallery {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .portrait-item figcaption {
