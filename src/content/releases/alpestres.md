@@ -50,7 +50,7 @@ _Alpestres_ appeared in several 2018 top lists: [Souffle Continu](https://www.fa
 
 - [_Orb Mag_](https://www.orbmag.com/music/premiere/matthias-puech-sculpte-au-fond-de-la-fontaine-un-visage-denfant/) (Oct 2018)
 
-- [_Tiny Mix Tape_](https://www.tinymixtapes.com/news/modular-mountaineer-matthias-puech-release-alpestres-premieres-track-un-incontro-notturno) (Oct 2018)
+- [_Tiny Mix Tapes_](https://www.tinymixtapes.com/news/modular-mountaineer-matthias-puech-release-alpestres-premieres-track-un-incontro-notturno) (Oct 2018)
 
 > Alpestres plays like the inverse of René Daumal’s great, unfinished Mount Analogue novel: the book positing an actual climb up an allegorical mountain vs. a soundtrack to an imaginary summit of the Alps (which I hear are real).
 

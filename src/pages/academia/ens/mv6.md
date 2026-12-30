@@ -49,7 +49,7 @@ Page du cours 2012-2013
 
 ## Notes
 
-- **07/03** Erratum: les slides 52 et 53 contenaient une petite erreur sur la représentation des en-tête de blocs. Les 32 (ou 64) bits d'un bloc sont utilisés entièrement par les 3 champs tag, color, wosize. C'est corrigé dans le PDF en ligne.
+- **07/03** Erratum: les slides 52 et 53 contenaient une petite erreur sur la représentation des en-têtes de blocs. Les 32 (ou 64) bits d'un bloc sont utilisés entièrement par les 3 champs tag, color, wosize. C'est corrigé dans le PDF en ligne.
 - **28/03** Erratum: coquille corrigée slide 74: appterm m n = apply m; return _n-m_
 
 ## Projet

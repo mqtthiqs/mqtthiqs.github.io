@@ -13,9 +13,9 @@ STMN 2ème année
 
 ## Informations pratiques
 
-- _Horaire:_ mercredi 20 mars 2017 (10h-13h; 14h-18h) et jeudi 21 mars 2017 (9-12h, 14-17h)
+- _Horaire:_ mercredi 20 mars 2019 (10h-13h; 14h-18h) et jeudi 21 mars 2019 (9-12h, 14-17h)
 - _Emplacement:_ Salle de réunion, Enjmin, Angoulême
-- _Evaluation:_ dernière partie de TP noté; examen commun
+- _Évaluation:_ dernière partie de TP noté; examen commun
 
 ## Supports de cours
 

@@ -20,7 +20,7 @@ Page du cours 2017-2018
   - _Windows_: (merci à Alan Vidal)
     - Installer le sous-système [Debian](https://www.microsoft.com/store/productId/9MSVKQC78PK6)
     - Installer `unzip`, `make`, `cmake`, `git`, `libusb-1.0-0-dev`
-    - Monter la partition correspondant a la carte : `sudo mount -t drvfs D: /mnt/d`
+    - Monter la partition correspondant à la carte : `sudo mount -t drvfs D: /mnt/d`
     - Compiler stlink, installer les binaires et ajouter les règles udev: [instructions ici](http://fishpepper.de/2016/09/16/installing-using-st-link-v2-to-flash-stm32-on-linux/)
 
 ## Supports de cours

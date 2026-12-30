@@ -13,9 +13,9 @@ STMN 1ère année
 
 ## Informations pratiques
 
-- _Horaire:_ mercredi 19 juin 2019 (9h-12h, 13h-17h) et jeudi 20 juin 2019 (9-12h--13-17h)
+- _Horaire:_ mercredi 19 juin 2019 (9h-12h, 13h-17h) et jeudi 20 juin 2019 (9h-12h, 13h-17h)
 - _Emplacement:_ Salle ?, Enjmin, Angoulême
-- _Evaluation:_ TP noté; examen commun
+- _Évaluation:_ TP noté; examen commun
 
 ## Installation
 
@@ -29,9 +29,9 @@ carte). Voici comment l'obtenir:
 (https://www.virtualbox.org/wiki/Downloads) et son Extension Pack
 (lien sur la même page)
 - installez Vagrant 2.0.3 (https://www.vagrantup.com/downloads.html)
-- téléchargez et décompresser le .zip à l'adresse
+- téléchargez et décompressez le .zip à l'adresse
 https://gitlab.cnam.fr/gitlab/puechm/stm32-dsp-template/repository/archive.zip
-- placez-vous dans le répertoire extrait, et lancer la commande
+- placez-vous dans le répertoire extrait, et lancez la commande
 "vagrant up" (cela crée et lance la machine virtuelle de
 développement)
 - une fois que c'est terminé, connectez-vous à la machine virtuelle

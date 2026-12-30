@@ -25,7 +25,7 @@ Composed, performed and recorded by Matthias Puech. Mastered by James Plotkin. C
 
 - The Wire Magazine, [Issue 448](https://www.thewire.co.uk/issues/448) (Jun 2021)
 
-- Revue et Corrigée, [Issue 128](https://revue-et-corrigee.net/?v=parutions&parution_id=130) (Jun 2021)
+- Revue & Corrigée, [Issue 128](https://revue-et-corrigee.net/?v=parutions&parution_id=130) (Jun 2021)
 
 - [Headphone Commute](https://headphonecommute.com/2021/05/26/matthias-puech-hollow/) (May 2021)
 
