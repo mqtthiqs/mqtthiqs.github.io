@@ -10,7 +10,7 @@ availability: Commercial Eurorack hardware manufactured by Xaoc Devices; open-so
 format: 10 HP Eurorack module · 45 mm depth · Quad digital LFO (28 h – 500 Hz)
 image: ../../assets/instruments/batumi.jpg
 imageAlt: Xaoc Devices Batumi quadruple low-frequency oscillator module
-imageFit: cover
+imageFit: contain
 imageCredit: "Photo: Xaoc Devices"
 specs:
   - Quad digital LFO
