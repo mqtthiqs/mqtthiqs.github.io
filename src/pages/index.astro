@@ -2,7 +2,22 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import backgroundImg from '../assets/images/background.jpg';
+/*
+ * background-pine.jpg is baked from src/assets/images/background.jpg
+ * via `node scripts/bake-landing-image.mjs` using these SVG filter parameters (sRGB):
+ *
+ * #mineral-duotone:
+ *   feColorMatrix       type="saturate" values="0.5"
+ *   feComponentTransfer gamma amplitude="1.15" exponent="0.78" offset="-0.02"
+ *   feComponentTransfer table R="0.095 0.34 0.945" G="0.140 0.42 0.940" B="0.110 0.36 0.915"
+ *   feColorMatrix       type="saturate" values="0.6"
+ *
+ * #film-grain (overlay, opacity: 0.4):
+ *   feTurbulence        type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"
+ *   feColorMatrix       type="saturate" values="0"
+ *   feComponentTransfer linear slope="2.2" intercept="-0.6", A discrete="1"
+ */
+import backgroundImg from '../assets/images/background-pine.jpg';
 
 const latestRelease = (await getCollection('releases')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -46,30 +61,6 @@ const highlights = [
 
 <Layout>
   <div class="landing">
-    <!-- Pine duotone darkroom transfer curve & subtle film grain -->
-    <svg class="landing-svg-defs" aria-hidden="true" width="0" height="0">
-      <defs>
-        <filter id="mineral-duotone" color-interpolation-filters="sRGB">
-          <feColorMatrix type="saturate" values="0" />
-          <feComponentTransfer>
-            <feFuncR type="gamma" amplitude="1.15" exponent="0.78" offset="-0.02" />
-            <feFuncG type="gamma" amplitude="1.15" exponent="0.78" offset="-0.02" />
-            <feFuncB type="gamma" amplitude="1.15" exponent="0.78" offset="-0.02" />
-          </feComponentTransfer>
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues="0.095 0.34 0.945" />
-            <feFuncG type="table" tableValues="0.140 0.42 0.940" />
-            <feFuncB type="table" tableValues="0.110 0.36 0.915" />
-          </feComponentTransfer>
-        </filter>
-
-        <filter id="film-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-      </defs>
-    </svg>
-
     <div class="landing-plate">
       <!-- Top trim margin: plate index and registration target -->
       <div class="plate-margin plate-margin--top" aria-hidden="true">
@@ -99,7 +90,6 @@ const highlights = [
             loading="eager"
             fetchpriority="high"
           />
-          <span class="landing-grain" aria-hidden="true"></span>
         </figure>
       </div>
 

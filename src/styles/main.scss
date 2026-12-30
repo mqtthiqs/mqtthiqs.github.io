@@ -385,13 +385,6 @@ body {
     animation: landing-fade 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .landing-svg-defs {
-    position: absolute;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-  }
-
   /* Technical print proof frame around hero photograph */
   .landing-plate {
     --mark: rgba(25, 28, 26, 0.22);
@@ -576,16 +569,6 @@ body {
     width: 100%;
     height: auto;
     display: block;
-    filter: url(#mineral-duotone);
-  }
-
-  .landing-grain {
-    position: absolute;
-    inset: 0;
-    filter: url(#film-grain);
-    opacity: 0.14;
-    mix-blend-mode: overlay;
-    pointer-events: none;
   }
 
   .landing-lead {
