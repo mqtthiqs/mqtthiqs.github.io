@@ -5,6 +5,7 @@ import YearGroup from '../components/YearGroup.astro';
 import { getSortedNews } from '../utils/collections';
 import { formatDate } from '../utils/dates';
 import { isExternalUrl } from '../utils/links';
+import { newsAnchor } from '../utils/news';
 
 const newsMarked = new Marked({
   renderer: {
@@ -60,7 +61,7 @@ const newsByYear = news.reduce((acc, post) => {
     [...newsByYear.entries()].map(([year, items]) => (
       <YearGroup year={year}>
         {items.map((post) => (
-          <article class="news-row">
+          <article class="news-row" id={newsAnchor(post.data.date, post.data.title)}>
             <div class="news-date">
               <time datetime={post.data.date.toISOString().slice(0, 10)}>
                 {formatDate(post.data.date).replace(` ${year}`, '')}
