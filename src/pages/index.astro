@@ -1,53 +1,139 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { marked } from 'marked';
 import Layout from '../layouts/Layout.astro';
 import backgroundImg from '../assets/images/background.jpg';
-import { formatDate } from '../utils/dates';
 
-const latest = (await getCollection('news')).sort(
-  (a, b) =>
-    b.data.date.getTime() - a.data.date.getTime() ||
-    Number(a.id) - Number(b.id)
+const latestRelease = (await getCollection('releases')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
 )[0];
+
+const highlights = [
+  {
+    label: 'Software',
+    title: 'GRM Tools Atelier',
+    italic: true,
+    href: '/instruments/grm-tools-atelier/',
+    color: '#2e47d4',
+  },
+  {
+    label: 'Hardware',
+    title: 'Ensemble Oscillator',
+    italic: true,
+    href: '/instruments/ensemble-oscillator/',
+    color: '#2e47d4',
+  },
+  ...(latestRelease
+    ? [
+        {
+          label: 'Music',
+          title: latestRelease.data.title,
+          italic: true,
+          href: `/releases/${latestRelease.id}/`,
+          color: '#0077a8',
+        },
+      ]
+    : []),
+  {
+    label: 'Interview',
+    title: '4ms Podcast',
+    italic: true,
+    href: 'https://www.youtube.com/watch?v=unhspriyUZE',
+    color: '#d47200',
+  },
+];
 ---
 
 <Layout>
   <div class="landing">
-    <figure class="landing-figure">
-      <Image
-        src={backgroundImg}
-        alt="Windswept Mediterranean limestone hillside and pines"
-        width={1800}
-        class="landing-image"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </figure>
+    <!-- Pine duotone darkroom transfer curve & subtle film grain -->
+    <svg class="landing-svg-defs" aria-hidden="true" width="0" height="0">
+      <defs>
+        <filter id="mineral-duotone" color-interpolation-filters="sRGB">
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncR type="gamma" amplitude="1.15" exponent="0.78" offset="-0.02" />
+            <feFuncG type="gamma" amplitude="1.15" exponent="0.78" offset="-0.02" />
+            <feFuncB type="gamma" amplitude="1.15" exponent="0.78" offset="-0.02" />
+          </feComponentTransfer>
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.095 0.34 0.945" />
+            <feFuncG type="table" tableValues="0.140 0.42 0.940" />
+            <feFuncB type="table" tableValues="0.110 0.36 0.915" />
+          </feComponentTransfer>
+        </filter>
+
+        <filter id="film-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="landing-plate">
+      <!-- Top trim margin: plate index and registration target -->
+      <div class="plate-margin plate-margin--top" aria-hidden="true">
+        <span class="plate-meta">FIG. 01</span>
+
+        <svg class="plate-reg" viewBox="0 0 12 12" width="9" height="9">
+          <circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="0.85" />
+          <path d="M6 0.5V11.5M0.5 6H11.5" stroke="currentColor" stroke-width="0.85" />
+        </svg>
+      </div>
+
+      <!-- Photo frame with hanging offset corner cut marks & midpoint datum ticks -->
+      <div class="plate-body">
+        <span class="crop crop--tl" aria-hidden="true"></span>
+        <span class="crop crop--tr" aria-hidden="true"></span>
+        <span class="crop crop--bl" aria-hidden="true"></span>
+        <span class="crop crop--br" aria-hidden="true"></span>
+        <span class="datum datum--l" aria-hidden="true"></span>
+        <span class="datum datum--r" aria-hidden="true"></span>
+
+        <figure class="landing-figure">
+          <Image
+            src={backgroundImg}
+            alt="Windswept Mediterranean limestone hillside and pines"
+            width={1800}
+            class="landing-image"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <span class="landing-grain" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <!-- Bottom trim margin: center datum and aspect spec -->
+      <div class="plate-margin plate-margin--bottom" aria-hidden="true">
+        <span class="plate-center-tick"></span>
+
+        <span class="plate-meta">2:1</span>
+      </div>
+    </div>
 
     <div class="landing-lead">
-      <p class="landing-statement">
-        Lead R&amp;D scientist at INA GRM in Paris, creator of
-        <a href="/instruments/grm-tools-atelier/" class="landing-tint-instruments"><em>GRM Tools Atelier</em></a> —
-        building electronic instruments and composing electroacoustic ecosystems.
-      </p>
+      <p class="landing-statement">Inventing music, composing instruments.</p>
       <a href="/about/" class="landing-more pill-link">About &rarr;</a>
     </div>
 
-    {
-      latest && (
-        <div class="landing-pulse">
-          <div class="landing-pulse-main">
-            <span class="landing-pulse-dot" aria-hidden="true" />
-            <time class="landing-pulse-date" datetime={latest.data.date.toISOString().slice(0, 10)}>
-              {formatDate(latest.data.date)}
-            </time>
-            <span class="landing-pulse-title" set:html={marked.parseInline(latest.data.title)} />
-          </div>
-          <a href="/news/" class="landing-all pill-link">All news &rarr;</a>
-        </div>
-      )
-    }
+    <nav class="landing-highlights" aria-label="Highlights">
+      {
+        highlights.map((item) => (
+          <a
+            href={item.href}
+            class="landing-highlight card-link"
+            style={`--item-color: ${item.color};`}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            <span class="landing-highlight-label">{item.label}</span>
+            <span class:list={['landing-highlight-title', { 'is-italic': item.italic }]}>
+              {item.title}
+            </span>
+            <span class="landing-highlight-bar" aria-hidden="true" />
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </Layout>
