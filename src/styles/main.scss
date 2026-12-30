@@ -13,7 +13,7 @@
   --ink-muted: #606662;
   --ink-subtle: #858b87;
   --rule: #eaeae6;
-  --rule-subtle: #f0f0ec;
+  --rule-subtle: #f3f3ef;
   --section-color: #e03e1a;
   --font-serif: 'Newsreader', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -107,7 +107,7 @@ body {
   color: var(--ink);
   text-decoration: none;
   padding-bottom: 3px;
-  background-image: linear-gradient(rgba(25, 28, 26, 0.16), rgba(25, 28, 26, 0.16));
+  background-image: linear-gradient(rgba(25, 28, 26, 0.1), rgba(25, 28, 26, 0.1));
   background-repeat: no-repeat;
   background-position: 0 calc(100% - 1px);
   background-size: 100% 1px;
@@ -149,7 +149,7 @@ body {
 .shell a.multiline-link {
   background-image:
     linear-gradient(var(--section-color), var(--section-color)),
-    linear-gradient(rgba(25, 28, 26, 0.16), rgba(25, 28, 26, 0.16));
+    linear-gradient(rgba(25, 28, 26, 0.1), rgba(25, 28, 26, 0.1));
   background-repeat: no-repeat;
   background-position: 0 100%, 0 calc(100% - 1px);
   background-size: 0% 3px, 100% 1px;
@@ -702,6 +702,10 @@ body {
     color: var(--ink);
   }
 
+  > h1:first-child:has(+ .page-nav) {
+    margin-bottom: 14px;
+  }
+
   /* Optional subtitle paragraph directly below page title and above leading rule */
   > h1:first-child + p:has(+ hr),
   .course-content > h1:first-child + p:has(+ hr) {
@@ -713,7 +717,7 @@ body {
   }
 
   > h1:first-child + .page-nav {
-    margin: -8px 0 18px;
+    margin: 0 0 18px -8px;
   }
 
   > h1:first-child + hr,
@@ -731,9 +735,11 @@ body {
 
   h2 {
     @include section-label;
-    margin: 2.4rem 0 1.15rem;
+    margin: 3.1rem 0 1.15rem;
   }
 
+  > h1:first-child + h2,
+  > h1:first-child + .page-nav + h2,
   hr + h2 {
     margin-top: 0;
   }
@@ -981,24 +987,35 @@ body {
 .page-nav {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-
-  a {
-    color: var(--ink-muted);
-
-    &:hover {
-      color: var(--section-color);
-    }
-  }
+  align-items: center;
+  gap: 4px 2px;
 
   .sep {
+    font-size: 11px;
     color: var(--ink-subtle);
     opacity: 0.45;
     user-select: none;
+  }
+}
+
+.page-nav-item {
+  @include section-label;
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    color: var(--section-color);
+    background: color-mix(in srgb, var(--section-color) 10%, transparent);
   }
 }
 
@@ -1019,6 +1036,7 @@ body {
   }
 }
 
+h1 + .year-group,
 hr + .year-group,
 h2 + .year-group {
   padding-top: 4px;
@@ -1887,9 +1905,7 @@ h2 + .press-work-band {
     grid-template-columns: 256px minmax(0, 1fr);
     gap: 36px;
     align-items: start;
-    padding-bottom: 32px;
-    margin-bottom: 30px;
-    border-bottom: 1px solid var(--rule);
+    margin-bottom: 36px;
   }
 
   .detail-header--wide {
@@ -1962,9 +1978,7 @@ h2 + .press-work-band {
     }
 
     h2 {
-      margin: 2.4rem 0 1.05rem;
-      padding-top: 1.8rem;
-      border-top: 1px solid var(--rule);
+      margin: 3rem 0 1.05rem;
     }
   }
 
@@ -2106,6 +2120,15 @@ h2 + .press-work-band {
 
 /* Instrument specifics */
 .instrument-page {
+  .detail-header {
+    padding-bottom: 26px;
+    margin-bottom: 32px;
+  }
+
+  .detail-header--wide {
+    gap: 28px;
+  }
+
   .instrument-media-frame {
     margin: 0;
   }
@@ -2117,6 +2140,10 @@ h2 + .press-work-band {
     }
 
     .detail-media {
+      width: auto;
+      max-width: 100%;
+      max-height: 380px;
+      margin: 0 auto;
       filter: drop-shadow(0 8px 18px rgba(25, 28, 26, 0.12));
     }
   }
@@ -2130,15 +2157,15 @@ h2 + .press-work-band {
 
   .instrument-eyebrow {
     @include eyebrow-label;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .detail-meta h1 {
-    margin-bottom: 10px;
+    margin: 0 0 14px;
   }
 
   .instrument-summary {
-    margin: 0 0 20px;
+    margin: 0 0 24px;
     font-family: var(--font-serif);
     font-size: 17px;
     line-height: 1.52;
@@ -2148,18 +2175,18 @@ h2 + .press-work-band {
 
   ul.instrument-specs {
     list-style: none;
-    margin: 18px 0 0;
+    margin: 22px 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
 
     li {
-      padding: 3px 10px;
+      padding: 4.5px 12px;
       border-radius: 999px;
       background: var(--bg-soft);
       font-size: 12px;
-      line-height: 1.45;
+      line-height: 1.35;
       color: var(--ink-muted);
 
       &::before {
@@ -2172,7 +2199,7 @@ h2 + .press-work-band {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 20px;
-    margin-top: 18px;
+    margin-top: 20px;
     font-size: 13.5px;
     font-weight: 500;
   }

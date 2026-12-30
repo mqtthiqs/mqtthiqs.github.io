@@ -17,7 +17,7 @@ const { items, label = 'On this page' } = Astro.props;
     items.map((item, index) => (
       <>
         {index > 0 && <span class="sep" aria-hidden="true">·</span>}
-        <a href={item.href} class="pill-link">{item.label}</a>
+        <a href={item.href} class="page-nav-item card-link">{item.label}</a>
       </>
     ))
   }
