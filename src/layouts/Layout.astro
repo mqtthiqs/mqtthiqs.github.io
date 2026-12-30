@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import PageNav from '../components/PageNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import defaultOgImage from '../assets/images/background-pine.jpg';
-import { NAV_ITEMS, SITE } from '../data/site';
+import { NAV_ITEMS, SECTION_COLORS, SITE } from '../data/site';
 import '../styles/main.scss';
 
 interface Props {
@@ -110,7 +110,7 @@ const activeSection =
         </div>
 
         <header>
-          <a href="/" class="site-name">Matthias Puech</a>
+          <a href="/" class="site-name" style={`--item-color: ${SECTION_COLORS.home};`}>Matthias Puech</a>
           <p class="site-roles">
             Composer · Researcher<br />
             Instrument designer

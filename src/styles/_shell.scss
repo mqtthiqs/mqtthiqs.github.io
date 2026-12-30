@@ -40,6 +40,8 @@
 }
 
 .site-name {
+  --item-color: #3f5c45;
+  position: relative;
   display: inline-block;
   font-family: var(--font-serif);
   font-size: 26px;
@@ -49,10 +51,35 @@
   color: var(--ink);
   line-height: 1.15;
   text-decoration: none;
+  transition: color 150ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    top: 50%;
+    width: 3.5px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--item-color);
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity 140ms ease;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--item-color);
+
+    &::before {
+      opacity: 0.35;
+    }
+  }
 
   &:focus-visible {
-    outline: 2px solid var(--section-color);
-    outline-offset: 3px;
+    outline: 2px solid var(--item-color);
+    outline-offset: 4px;
     border-radius: 2px;
   }
 }
