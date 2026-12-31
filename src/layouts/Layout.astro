@@ -99,6 +99,16 @@ const activeSection =
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          data-goatcounter="https://mqtthiqs.goatcounter.com/count"
+          async
+          src="https://gc.zgo.at/count.js"
+        />
+      )
+    }
   </head>
 
   <body>
