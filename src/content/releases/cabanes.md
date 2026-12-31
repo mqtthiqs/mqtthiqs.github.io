@@ -21,3 +21,7 @@ Composed, recorded and mixed by Matthias Puech. Mastered by Antoine Richard. Cov
 6. Double Balancier-Spiral à Différentiel
 7. Plis et Failles
 8. Excusez du Beaucoup
+
+## Reviews
+
+- [_The Attic_](https://theatticmag.com/news/2478/staff-picks-_-june-2025.html) (Staff Picks, Jun 2025)
