@@ -26,8 +26,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p .gemini
-          gh issue list --state all --limit 50 --json number,state,title,body > .gemini/existing-issues.json
+          mkdir -p .workflow-tmp
+          gh issue list --state all --limit 50 --json number,state,title,body > .workflow-tmp/existing-issues.json
 
       - name: Scan the web for notable new mentions with Gemini CLI
         uses: google-github-actions/run-gemini-cli@v0
@@ -40,13 +40,13 @@ jobs:
           settings: |-
             {
               "model": {
-                "maxSessionTurns": 25
+                "maxSessionTurns": 60
               }
             }
           prompt: |-
             Perform a monthly web scan for notable new content about Matthias Puech, his music, and his development work (notably GRM Tools Atelier) to suggest additions for his personal website (mqtthiqs.github.io).
 
-            1. Read the current website files in `src/` (`src/data/news.yaml`, `src/pages/press.mdx`, `src/pages/music.mdx`, `src/pages/instruments.mdx`, `src/content/instruments/`, and `src/content/releases/`) and `.gemini/existing-issues.json` so you know everything already listed on the site or already suggested in an earlier GitHub issue.
+            1. Read the current website files in `src/` (`src/data/news.yaml`, `src/pages/press.mdx`, `src/pages/music.mdx`, `src/pages/instruments.mdx`, `src/content/instruments/`, and `src/content/releases/`) and `.workflow-tmp/existing-issues.json` so you know everything already listed on the site or already suggested in an earlier GitHub issue.
             2. Search the web (`google_web_search`) for recent/new content (focusing on the last 1-2 months and anything newer than the latest entries on the site) covering:
                - "Matthias Puech" (new releases, compilations, concerts, festivals, residencies, radio plays, interviews, podcasts, reviews, articles, awards)
                - "GRM Tools Atelier" (reviews, press features, awards, workshops, masterclasses, notable coverage)
@@ -54,17 +54,17 @@ jobs:
             3. Verify candidate URLs with `web_fetch` so you never suggest dead or hallucinated links.
             4. Assess editorial importance for a personal composer/developer website:
                - Include: new releases/compilations, substantive reviews, interviews, podcasts, concerts/festivals/residencies/workshops/talks, awards, or notable press features.
-               - Exclude: items already on the site or in `.gemini/existing-issues.json`, routine forum chatter, store/retail/secondhand listings, or low-substance social reposts.
+               - Exclude: items already on the site or in `.workflow-tmp/existing-issues.json`, routine forum chatter, store/retail/secondhand listings, or low-substance social reposts.
             5. Do NOT edit website files directly.
-            6. If one or more genuinely notable new items are found, write a concise Markdown report to `.gemini/mentions-report.md` listing each item's title, date (`D Mon YYYY` format, e.g. `24 Nov 2026`), verified URL, why it is notable, which site file it belongs in (`src/data/news.yaml`, `src/pages/press.mdx`, `src/pages/music.mdx`, `src/pages/instruments.mdx`, or `src/content/instruments/`), and a ready-to-paste snippet matching the site's formatting.
-            7. If nothing genuinely notable is found, do NOT create `.gemini/mentions-report.md`.
+            6. If one or more genuinely notable new items are found, write a concise Markdown report to `.workflow-tmp/mentions-report.md` listing each item's title, date (`D Mon YYYY` format, e.g. `24 Nov 2026`), verified URL, why it is notable, which site file it belongs in (`src/data/news.yaml`, `src/pages/press.mdx`, `src/pages/music.mdx`, `src/pages/instruments.mdx`, or `src/content/instruments/`), and a ready-to-paste snippet matching the site's formatting.
+            7. If nothing genuinely notable is found, do NOT create `.workflow-tmp/mentions-report.md`.
 
       - name: Open GitHub Issue if notable mentions were found
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -s .gemini/mentions-report.md ]; then
+          if [ -s .workflow-tmp/mentions-report.md ]; then
             gh issue create \
               --title "Monthly web mentions ($(date -u '+%b %Y'))" \
-              --body-file .gemini/mentions-report.md
+              --body-file .workflow-tmp/mentions-report.md
           fi

@@ -36,8 +36,8 @@ jobs:
       - name: Check external links
         id: scan
         run: |
-          node scripts/check-links.mjs .gemini/broken-links.json
-          COUNT=$(node -e "const r=JSON.parse(require('fs').readFileSync('.gemini/broken-links.json','utf8')); console.log(r.broken.length + r.malformed.length);")
+          node scripts/check-links.mjs .workflow-tmp/broken-links.json
+          COUNT=$(node -e "const r=JSON.parse(require('fs').readFileSync('.workflow-tmp/broken-links.json','utf8')); console.log(r.broken.length + r.malformed.length);")
           echo "issue_count=$COUNT" >> "$GITHUB_OUTPUT"
 
       - name: Fetch open GitHub issues for deduplication
@@ -45,8 +45,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p .gemini
-          gh issue list --state all --limit 50 --json number,state,title,body > .gemini/existing-issues.json
+          mkdir -p .workflow-tmp
+          gh issue list --state all --limit 50 --json number,state,title,body > .workflow-tmp/existing-issues.json
 
       - name: Search and fix broken links with Gemini CLI
         if: steps.scan.outputs.issue_count != '0'
@@ -60,21 +60,21 @@ jobs:
           settings: |-
             {
               "model": {
-                "maxSessionTurns": 30
+                "maxSessionTurns": 60
               }
             }
           prompt: |-
             You are running a monthly external link maintenance pass on the personal Astro website repository (mqtthiqs.github.io).
 
-            1. Read `.gemini/broken-links.json` (which lists all currently broken or malformed external links and their exact `src/` file and line locations) and `.gemini/existing-issues.json` (existing GitHub issues).
+            1. Read `.workflow-tmp/broken-links.json` (which lists all currently broken or malformed external links and their exact `src/` file and line locations) and `.workflow-tmp/existing-issues.json` (existing GitHub issues).
             2. For each broken or malformed URL:
                - Try to determine whether the content moved to a new URL, changed between `http://` and `https://`, or has an obvious URL typo, using web search (`google_web_search`) and verifying candidate replacement URLs with `web_fetch`.
                - ONLY apply an automatic edit inside `src/` when a replacement is an immediate, high-confidence match to the exact intended page/resource and has been verified to load cleanly.
-               - Never invent URLs, never remove content, and do not modify files outside `src/`.
+               - Never invent URLs, never remove content, and do not modify repository files outside `src/` (other than writing `.workflow-tmp/unfixable-links.md` below).
             3. For every broken link that you could NOT fix with high confidence:
-               - Check `.gemini/existing-issues.json`: skip links that were already reported in a previous issue (whether open or closed) so we don't spam duplicates every month for permanently defunct historical links.
-               - If there are any NEWLY broken unfixable links (not previously reported), write a concise Markdown report to `.gemini/unfixable-links.md` listing each broken URL, its error/status, the source file(s) and line numbers, and what you checked.
-               - If all broken links were either fixed or already reported in an earlier issue, do NOT create `.gemini/unfixable-links.md`.
+               - Check `.workflow-tmp/existing-issues.json`: skip links that were already reported in a previous issue (whether open or closed) so we don't spam duplicates every month for permanently defunct historical links.
+               - If there are any NEWLY broken unfixable links (not previously reported), write a concise Markdown report to `.workflow-tmp/unfixable-links.md` listing each broken URL, its error/status, the source file(s) and line numbers, and what you checked.
+               - If all broken links were either fixed or already reported in an earlier issue, do NOT create `.workflow-tmp/unfixable-links.md`.
 
       - name: Verify Astro build and commit fixes
         id: commit
@@ -98,10 +98,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -s .gemini/unfixable-links.md ]; then
+          if [ -s .workflow-tmp/unfixable-links.md ]; then
             gh issue create \
               --title "Broken external links report ($(date -u '+%Y-%m-%d'))" \
-              --body-file .gemini/unfixable-links.md
+              --body-file .workflow-tmp/unfixable-links.md
           fi
 
   deploy:
