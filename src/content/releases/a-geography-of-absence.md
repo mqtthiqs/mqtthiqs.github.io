@@ -27,16 +27,37 @@ Composed, performed and recorded by Matthias Puech. Mastered by James Plotkin. C
 
 - Revue & Corrigée, [Issue 128](https://revue-et-corrigee.net/?v=parutions&parution_id=130) (Jun 2021)
 
-- [Headphone Commute](https://headphonecommute.com/2021/05/26/matthias-puech-hollow/) (May 2021)
+<details>
+<summary>
+
+[Headphone Commute](https://headphonecommute.com/2021/05/26/matthias-puech-hollow/) (May 2021)
+
+</summary>
 
 > The sound is raw, dark, and full of disquiet, raising the goosebumps along tepid flesh. […] A wonderful exploration of deep textures, reminding us, once again, that “modular” doesn’t always mean bleeps and bloops.
 
-- [The Quietus](https://thequietus.com/quietus-reviews/quietus-international/sourdure-gazo-heimat-sch-french-music/) (David McKenna, May 2021)
+</details>
+
+<details>
+<summary>
+
+[The Quietus](https://thequietus.com/quietus-reviews/quietus-international/sourdure-gazo-heimat-sch-french-music/) (David McKenna, May 2021)
+
+</summary>
 
 > […] field recordings rub up against sounds produced by synths he has designed and developed himself, like the Oscillator Ensemble and the Tapographic Delay, creating eerie, pockmarked landscapes full of crackling texture and distant bass. On ‘Tunnel Vision’ you’re submerged in a wave of demonic cowbells, and ‘Homeostasis’ brings in a piston-like beat and takes you to the edge of a rain-lashed precipice.
 
+</details>
+
 - Rock Decibels (May 2021)
 
-- [Avant Music News](https://avantmusicnews.com/2021/05/09/amn-reviews-matthias-puech-a-geography-of-absence-nahal-recordings/) (Michael Eisenberg, May 2021)
+<details>
+<summary>
+
+[Avant Music News](https://avantmusicnews.com/2021/05/09/amn-reviews-matthias-puech-a-geography-of-absence-nahal-recordings/) (Michael Eisenberg, May 2021)
+
+</summary>
 
 > This very creative amalgam of natural and machine is really the secret sauce of this record. The synergies are quite unique and expressive and may be attributed to Puech also being a synthesizer builder. […] Throughout this 37 minute release, the 7 pieces flow nicely and very organically into each other.
+
+</details>

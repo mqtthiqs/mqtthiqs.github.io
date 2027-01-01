@@ -41,12 +41,26 @@ The _Tapographic Delay_ is an expressive multi-tap delay instrument meant to be 
 
 ## Press
 
-- [_Sound On Sound_](https://www.soundonsound.com/reviews/4ms-tapographic-delay) (Paul Nagle, UK, May 2018)
+<details>
+<summary>
+
+[_Sound On Sound_](https://www.soundonsound.com/reviews/4ms-tapographic-delay) (Paul Nagle, UK, May 2018)
+
+</summary>
 
 > I’ve been a huge fan of delay ever since getting my first tape echo in the late 1970s. As such, it’s still a thrill when someone produces yet another take on the theme. With its long delay time and ability to store multiple complex patterns then morph between them, the Tapographic Delay could be your go-to module for intricate grooves. That it can also generate dense and shimmering reverbs and filter effects too is a bonus. Admittedly, some features have been simplified to keep the interface clear of clutter, but the choices have produced a unique, performance-oriented instrument that puts control where it counts. Caution: can be seriously addictive.
 
+</details>
+
 - _Electronic Musician_ — Mod Squad (Gino Robair, US, Apr 2018)
 
-- [_Synthtopia_](https://www.synthtopia.com/content/2017/02/01/4ms-intos-tapographic-delay-stereo-triggered-sampler-eurorack-modules/) — NAMM 2017 preview (Feb 2017)
+<details>
+<summary>
+
+[_Synthtopia_](https://www.synthtopia.com/content/2017/02/01/4ms-intos-tapographic-delay-stereo-triggered-sampler-eurorack-modules/) — NAMM 2017 preview (Feb 2017)
+
+</summary>
 
 > The Tapographic Delay is a unique audio effect module that lets you tap in patterns for echoed repeats. Delay patterns can include up to 31 repeats and can be saved. As the video demonstrates, though, it’s a very deep module, with convolution options, clocking, morphing, resonant filter effects and more.
+
+</details>

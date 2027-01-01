@@ -110,6 +110,106 @@
     }
   }
 
+  details {
+    margin: 0 0 0.3rem;
+    transition: margin-bottom 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    &[open]:not(.is-closing) {
+      margin-bottom: 1.15rem;
+
+      > summary {
+        &::before {
+          transform: rotate(90deg);
+        }
+
+        &::after {
+          content: 'Hide';
+          color: var(--ink-subtle);
+          border-color: var(--rule);
+          background: transparent;
+        }
+      }
+    }
+
+    > summary {
+      position: relative;
+      list-style: none;
+      cursor: pointer;
+      padding: 4px 8px 4px 18px;
+      border-radius: 5px;
+      transition: background 140ms ease;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 10.5px;
+        width: 0;
+        height: 0;
+        border-left: 5.5px solid var(--section-color);
+        border-top: 4px solid transparent;
+        border-bottom: 4px solid transparent;
+        transition: transform 160ms ease;
+      }
+
+      &::after {
+        content: 'Quote';
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        border: 1px solid var(--rule);
+        background: var(--bg-soft);
+        font-family: var(--font-sans);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        line-height: 1.5;
+        vertical-align: 1px;
+        color: var(--section-color);
+        transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+
+      p {
+        display: inline;
+        margin: 0;
+        max-width: none;
+      }
+
+      &:hover {
+        background: var(--bg-soft);
+
+        &::after {
+          border-color: color-mix(in srgb, var(--section-color) 40%, var(--rule));
+          background: var(--bg);
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--section-color);
+        outline-offset: 2px;
+      }
+    }
+
+    > blockquote {
+      margin: 0.55rem 0 0 18px;
+      padding-bottom: 0.25rem;
+    }
+  }
+
+  ul:has(+ details) {
+    margin-bottom: 0.3rem;
+  }
+
+  details + ul {
+    margin-top: 0.3rem;
+  }
+
   ul,
   ol {
     margin: 0 0 1.25em;

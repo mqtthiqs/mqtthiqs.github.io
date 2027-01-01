@@ -18,10 +18,24 @@ LP and DL available [from Hisolat Records](https://hisolat.bandcamp.com/album/th
 
 ## Reviews
 
-- Revue & Corrigée (Cyrille Lanoë, Oct 2017)
+<details>
+<summary>
+
+Revue & Corrigée (Cyrille Lanoë, Oct 2017)
+
+</summary>
 
 > La missive est toute en ondulation et lorgne souvent vers des sonorités électroacoustiques proche de Pierre Henry, voire du krautrock […] « Lament » démarre avec du field recordings pour aller vers un traitement en filtres stratifiés, pour une musique modulaire aux électroniques triées sur le volet. Un début encourageant.
 
-- [_Stray Landings_](https://straylandings.co.uk/_content/reviews/2017-02-20-threshold/) (Georges McVicar, Feb 2017)
+</details>
+
+<details>
+<summary>
+
+[_Stray Landings_](https://straylandings.co.uk/_content/reviews/2017-02-20-threshold/) (Georges McVicar, Feb 2017)
+
+</summary>
 
 > Yet *Threshold* displays a sonic world that is neither steely nor robotic. These sounds are living, breathing and growing. […] The world that *Threshold* presents is one where the natural and artificial are symbiotic.
+
+</details>

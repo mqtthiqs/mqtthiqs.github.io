@@ -44,14 +44,35 @@ _Parasites_ is a series of four free, open-source alternative firmwares for Euro
 
 ## Press
 
-- [_Synthtopia_](https://www.synthtopia.com/content/2016/09/07/mutable-warps-parasites-v1-0-demo/) — _Warps Parasite_ (Sep 2016)
+<details>
+<summary>
+
+[_Synthtopia_](https://www.synthtopia.com/content/2016/09/07/mutable-warps-parasites-v1-0-demo/) — _Warps Parasite_ (Sep 2016)
+
+</summary>
 
 > The Warps module is designed to blend and combine two audio signals in musically interesting ways. The Warps Parasite firmware is an alternative firmware for Warps. It adds the following features to the module: an easy interface to switch between 9 modes, each determining a different function for the module. […] New features include: a dual variable-rate delay, a binaural panner with doppler-effect simulation, a dual bit-mangler and a Chebyschev waveshaper.
 
-- [_Synthtopia_](https://www.synthtopia.com/content/2015/08/22/mutable-instruments-frames-gets-new-features-with-free-parasite/) — _Frames Parasite_ (Aug 2015)
+</details>
+
+<details>
+<summary>
+
+[_Synthtopia_](https://www.synthtopia.com/content/2015/08/22/mutable-instruments-frames-gets-new-features-with-free-parasite/) — _Frames Parasite_ (Aug 2015)
+
+</summary>
 
 > This set of videos demonstrates Frames Parasite – a free alternative firmware for the Mutable Instruments Frames 4-channel analog VCA Eurorack module. […] If you own a Frames, you can easily install the firmware. All you need is to play a .wav file into the module: a laptop and a patch cable will do.
 
-- [_Synthtopia_](https://www.synthtopia.com/content/2015/06/22/parasite-brings-new-features-to-mutable-instruments-clouds-eurorack-module/) — _Clouds Parasite_ (Jun 2015)
+</details>
+
+<details>
+<summary>
+
+[_Synthtopia_](https://www.synthtopia.com/content/2015/06/22/parasite-brings-new-features-to-mutable-instruments-clouds-eurorack-module/) — _Clouds Parasite_ (Jun 2015)
+
+</summary>
 
 > Matthias Puech has released a ‘parasite’ for the Mutable Instrument Clouds – an alternative firmware, based on the original open-source firmware – that brings new features to the module.
+
+</details>

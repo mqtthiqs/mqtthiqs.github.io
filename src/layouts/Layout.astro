@@ -321,6 +321,104 @@ const activeSection =
         });
       }
 
+      // Smooth fold/unfold animation for <details> blocks
+      function initAnimatedDetails() {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+        document.querySelectorAll<HTMLDetailsElement>('.content details').forEach((details) => {
+          const summary = details.querySelector<HTMLElement>(':scope > summary');
+          if (!summary) return;
+
+          let anim: Animation | null = null;
+          let contentAnims: Animation[] = [];
+          let isClosing = false;
+          let isExpanding = false;
+
+          const getContentEls = () =>
+            Array.from(details.children).filter((el): el is HTMLElement => el !== summary);
+
+          const cancelAll = () => {
+            anim?.cancel();
+            contentAnims.forEach((a) => a.cancel());
+            anim = null;
+            contentAnims = [];
+          };
+
+          summary.addEventListener('click', (e) => {
+            if ((e.target as HTMLElement | null)?.closest('a')) return;
+            if (reducedMotion.matches) return;
+            e.preventDefault();
+
+            const startHeight = details.getBoundingClientRect().height;
+            cancelAll();
+            details.style.overflow = 'hidden';
+
+            if (!details.open || isClosing) {
+              isClosing = false;
+              isExpanding = true;
+              details.classList.remove('is-closing');
+              details.open = true;
+              details.style.height = '';
+              const endHeight = details.getBoundingClientRect().height;
+
+              anim = details.animate(
+                { height: [`${startHeight}px`, `${endHeight}px`] },
+                { duration: 240, easing }
+              );
+              contentAnims = getContentEls().map((el) =>
+                el.animate(
+                  [
+                    { opacity: 0, transform: 'translateY(-4px)' },
+                    { opacity: 1, transform: 'translateY(0)' },
+                  ],
+                  { duration: 220, easing }
+                )
+              );
+
+              anim.onfinish = () => {
+                isExpanding = false;
+                anim = null;
+                contentAnims = [];
+                details.style.height = '';
+                details.style.overflow = '';
+                updateProgress();
+              };
+            } else if (details.open || isExpanding) {
+              isExpanding = false;
+              isClosing = true;
+              details.classList.add('is-closing');
+              const endHeight = summary.getBoundingClientRect().height;
+
+              anim = details.animate(
+                { height: [`${startHeight}px`, `${endHeight}px`] },
+                { duration: 200, easing }
+              );
+              contentAnims = getContentEls().map((el) =>
+                el.animate(
+                  [
+                    { opacity: 1, transform: 'translateY(0)' },
+                    { opacity: 0, transform: 'translateY(-4px)' },
+                  ],
+                  { duration: 160, easing }
+                )
+              );
+
+              anim.onfinish = () => {
+                isClosing = false;
+                anim = null;
+                contentAnims = [];
+                details.open = false;
+                details.classList.remove('is-closing');
+                details.style.height = '';
+                details.style.overflow = '';
+                updateProgress();
+              };
+            }
+          });
+        });
+      }
+
       window.addEventListener('scroll', updateProgress, { passive: true });
       window.addEventListener('resize', () => {
         const activeLink = document.querySelector<HTMLElement>('.nav-link.active');
@@ -334,6 +432,7 @@ const activeSection =
         initIndicators();
         updateProgress();
         classifyLinks();
+        initAnimatedDetails();
       });
     </script>
   </body>

@@ -21,6 +21,13 @@ Written and composed by Matthias Puech. Original artwork by Jeremy Turner. Desig
 
 ## Reviews
 
-- Boomkat (Jul 2018)
+<details>
+<summary>
+
+Boomkat (Jul 2018)
+
+</summary>
 
 > Panatype’s 4th physical release is an absorbing suite of electronica uniquely gelling ideas from 4th world ambience, Artificial Intelligence and Virtual Reality in four lushly detailed scenes. […] Using mostly modular synth, coupled with self-built devices, Puech plots out his imaginary world in electronic filigree. As with nature, Puech’s music can veer from modest beauty to barely controlled attacks on the senses.
+
+</details>
