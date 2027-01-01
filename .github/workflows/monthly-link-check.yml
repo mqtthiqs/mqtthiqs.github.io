@@ -40,16 +40,37 @@ jobs:
           COUNT=$(node -e "const r=JSON.parse(require('fs').readFileSync('.workflow-tmp/broken-links.json','utf8')); console.log(r.broken.length + r.malformed.length);")
           echo "issue_count=$COUNT" >> "$GITHUB_OUTPUT"
 
-      - name: Fetch open GitHub issues for deduplication
+      - name: Filter out previously reported links
+        id: filter
         if: steps.scan.outputs.issue_count != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p .workflow-tmp
-          gh issue list --state all --limit 50 --json number,state,title,body > .workflow-tmp/existing-issues.json
+          gh issue list --state all --limit 100 --json number,state,title,body > .workflow-tmp/existing-issues.json
+          NEW_COUNT=$(node -e "
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('.workflow-tmp/broken-links.json', 'utf8'));
+            const issues = JSON.parse(fs.readFileSync('.workflow-tmp/existing-issues.json', 'utf8'));
+            const issuesText = issues.map(i => (i.title || '') + '\n' + (i.body || '')).join('\n');
+            const newBrokenAll = report.broken.filter(b => !issuesText.includes(b.url));
+            const newMalformed = report.malformed.filter(m => !issuesText.includes(m.raw));
+            const MAX_PER_RUN = 10;
+            const newBroken = newBrokenAll.slice(0, MAX_PER_RUN);
+            fs.writeFileSync('.workflow-tmp/new-broken-links.json', JSON.stringify({
+              checkedAt: report.checkedAt,
+              totalNewBroken: newBrokenAll.length,
+              deferredCount: Math.max(0, newBrokenAll.length - newBroken.length),
+              malformed: newMalformed,
+              broken: newBroken,
+            }, null, 2));
+            console.error('Filtered broken links: ' + report.broken.length + ' total -> ' + newBrokenAll.length + ' new (' + newBroken.length + ' in this batch), ' + newMalformed.length + ' new malformed.');
+            console.log(newBroken.length + newMalformed.length);
+          ")
+          echo "new_issue_count=$NEW_COUNT" >> "$GITHUB_OUTPUT"
 
       - name: Search and fix broken links with Gemini CLI
-        if: steps.scan.outputs.issue_count != '0'
+        if: steps.scan.outputs.issue_count != '0' && steps.filter.outputs.new_issue_count != '0'
         uses: google-github-actions/run-gemini-cli@v0
         env:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
@@ -61,21 +82,21 @@ jobs:
             {
               "model": {
                 "name": "gemini-3.5-flash-lite",
-                "maxSessionTurns": 60
+                "maxSessionTurns": 25
               }
             }
           prompt: |-
             You are running a monthly external link maintenance pass on the personal Astro website repository (mqtthiqs.github.io).
 
-            1. Read `.workflow-tmp/broken-links.json` (which lists all currently broken or malformed external links and their exact `src/` file and line locations) and `.workflow-tmp/existing-issues.json` (existing GitHub issues).
-            2. For each broken or malformed URL:
-               - Try to determine whether the content moved to a new URL, changed between `http://` and `https://`, or has an obvious URL typo, using web search (`google_web_search`) and verifying candidate replacement URLs with `web_fetch`.
+            1. Read `.workflow-tmp/new-broken-links.json` (which has already been deduplicated against existing GitHub issues and capped to a small batch of newly broken or malformed external links, with exact `src/` file and line locations).
+            2. For each broken or malformed URL in that file:
+               - Do at most ONE targeted `google_web_search` to check whether the content moved to a new URL, changed between `http://` and `https://`, or has an obvious URL typo.
+               - Only call `web_fetch` on a candidate URL when it looks like a strong, exact match for the original resource (avoid fetching speculative or unrelated pages).
                - ONLY apply an automatic edit inside `src/` when a replacement is an immediate, high-confidence match to the exact intended page/resource and has been verified to load cleanly.
                - Never invent URLs, never remove content, and do not modify repository files outside `src/` (other than writing `.workflow-tmp/unfixable-links.md` below).
-            3. For every broken link that you could NOT fix with high confidence:
-               - Check `.workflow-tmp/existing-issues.json`: skip links that were already reported in a previous issue (whether open or closed) so we don't spam duplicates every month for permanently defunct historical links.
-               - If there are any NEWLY broken unfixable links (not previously reported), write a concise Markdown report to `.workflow-tmp/unfixable-links.md` listing each broken URL, its error/status, the source file(s) and line numbers, and what you checked.
-               - If all broken links were either fixed or already reported in an earlier issue, do NOT create `.workflow-tmp/unfixable-links.md`.
+            3. For every link in `.workflow-tmp/new-broken-links.json` that you could NOT fix with high confidence:
+               - Write a concise Markdown report to `.workflow-tmp/unfixable-links.md` listing each broken URL, its error/status, the source file(s) and line numbers, and what you checked.
+               - If all links in the batch were fixed, do NOT create `.workflow-tmp/unfixable-links.md`.
 
       - name: Verify Astro build and commit fixes
         id: commit
